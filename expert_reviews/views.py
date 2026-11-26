@@ -11,7 +11,7 @@ from django.db import transaction, IntegrityError
 from diagnoses.models import DiagnosisCase
 from users.models import User
 from users.forms import FarmerAccountForm
-from .models import ExpertMessage, ExpertProfile, ExpertReferral, ExpertReview
+from .models import ExpertProfile, ExpertReferral, ExpertReview
 from .forms import ExpertMessageForm, ExpertProfileForm, RequestReviewForm
 from .services import notify, notify_assignment, notify_coordinators
 from notifications.models import Notification

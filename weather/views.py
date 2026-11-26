@@ -16,7 +16,6 @@ from .case_state import attempt_key, record_attempt, provider_failure_status
 
 from diagnoses.models import DiagnosisCase
 
-from .models import WeatherContext
 from .services import (
     case_weather_values,
     registered_weather_location,

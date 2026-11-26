@@ -1,6 +1,6 @@
 from django import forms
 from django.utils.translation import gettext_lazy as _
-from .coordinates import saved_coordinates, save_coordinates
+from .coordinates import saved_coordinates
 from .geography import country_choices, structured_values, formatted_address, contains
 from .models import AdministrativeArea
 

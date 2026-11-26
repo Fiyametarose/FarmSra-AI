@@ -2,7 +2,7 @@ from django import forms
 from django.utils.translation import gettext_lazy as _
 
 from users.models import User
-from .models import ExpertMessage, ExpertProfile, ExpertReferral
+from .models import ExpertMessage, ExpertProfile
 
 
 class RequestReviewForm(forms.Form):

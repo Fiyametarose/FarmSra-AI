@@ -1,5 +1,5 @@
 import urllib.request
-from django.core.management.base import BaseCommand, CommandError
+from django.core.management.base import BaseCommand
 from django.db import transaction
 from weather.geography import fetch_json, consistent_parent
 from weather.models import AdministrativeArea

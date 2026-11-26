@@ -2,7 +2,6 @@
 import json
 import logging
 import urllib.request
-from django.core.cache import cache
 from .models import AdministrativeArea
 
 logger = logging.getLogger(__name__)

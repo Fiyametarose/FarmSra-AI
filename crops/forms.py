@@ -25,10 +25,6 @@ class CropForm(forms.ModelForm):
             if len(farms) == 1:
                 self.initial['farm'] = farms[0].pk
 
-    def clean(self):
-        values = super().clean()
-        return values
-
     def save(self, commit=True):
         crop = super().save(commit=False)
         # Retain legacy address/coordinates for audit; normal UI always references a farm.

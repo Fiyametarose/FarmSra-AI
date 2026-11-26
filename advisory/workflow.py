@@ -15,8 +15,6 @@ from .context import build_case_context, retrieval_query_texts
 from .models import AdvisoryGenerationJob, AdvisoryResult, AdvisoryVersion
 from .uncertainty import POLICY, uncertain_context, uncertain_queries, obsolete_fallback
 from .services import (
-    SECTION_LABELS,
-    format_advisory,
     generate_advisory_payload,
     retrieve_evidence,
 )
@@ -99,16 +97,6 @@ def _context_key(case, language, context):
         ensure_ascii=False, sort_keys=True, separators=(",", ":"),
     )
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
-
-
-def _safe_kind(case):
-    if case.is_spider_mite:
-        return "spider_mite"
-    if case.is_uncertain:
-        return None
-    if case.predicted_class.endswith("healthy"):
-        return "healthy"
-    return None
 
 
 def enqueue_for_case(case, farmer, language=None):

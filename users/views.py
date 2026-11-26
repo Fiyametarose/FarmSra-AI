@@ -3,11 +3,10 @@ from django.contrib.auth import login
 from django.contrib.auth.views import LoginView, LogoutView
 from django.shortcuts import redirect, render
 from django.urls import reverse
-from django.utils.translation import get_language
 from django.views.decorators.http import require_POST
 from django.views.i18n import set_language as django_set_language
 
-from .models import User, normalize_language
+from .models import User
 from .forms import EmailAuthenticationForm, FarmerRegistrationForm, FarmerAccountForm, FarmerLocationForm
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
