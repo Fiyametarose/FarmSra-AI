@@ -44,6 +44,13 @@ docs/reference/*.docx
 # Generated local QA evidence, browser profiles, downloads and reports
 /.artifacts/
 
+# Private defense study materials are distributed outside the source repository.
+/docs/reference/CODEBASE_STUDY_GUIDE.md
+/docs/reference/PRODUCTION_CODE_REFERENCE.md
+/docs/reports/MAINTAINABILITY_REVIEW.md
+/FarmSra-AI-Study-Pack/
+/FarmSra-AI-Five-Hour-Study-Pack.zip
+
 # Private case-level verification reports: retain locally, do not publish.
 /docs/reports/ADVISORY_WEATHER_CONSISTENCY.md
 /docs/reports/CURRENT_WEATHER_RETRIEVAL.md
