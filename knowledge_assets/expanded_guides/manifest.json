@@ -1,0 +1,109 @@
+[
+  {
+    "filename": "tomato_bacterial_spot.md",
+    "crop": "tomato",
+    "condition": "Tomato_Bacterial_spot",
+    "sources": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/bacterial-spot-of-tomato-and-pepper"
+    ]
+  },
+  {
+    "filename": "tomato_early_blight.md",
+    "crop": "tomato",
+    "condition": "Tomato_Early_blight",
+    "sources": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+    ]
+  },
+  {
+    "filename": "tomato_late_blight.md",
+    "crop": "tomato",
+    "condition": "Tomato_Late_blight",
+    "sources": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+    ]
+  },
+  {
+    "filename": "tomato_leaf_mold.md",
+    "crop": "tomato",
+    "condition": "Tomato_Leaf_Mold",
+    "sources": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+    ]
+  },
+  {
+    "filename": "tomato_septoria_leaf_spot.md",
+    "crop": "tomato",
+    "condition": "Tomato_Septoria_leaf_spot",
+    "sources": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesspots.html",
+      "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/tomato-leaf-spot-diseases"
+    ]
+  },
+  {
+    "filename": "tomato_target_spot.md",
+    "crop": "tomato",
+    "condition": "Tomato__Target_Spot",
+    "sources": [
+      "https://ask.ifas.ufl.edu/publication/PP351"
+    ]
+  },
+  {
+    "filename": "tomato_yellow_leaf_curl_virus.md",
+    "crop": "tomato",
+    "condition": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+    "sources": [
+      "https://extension.uga.edu/publications/detail.html?number=B1507",
+      "https://extension.uga.edu/publications/detail.html?number=B1312"
+    ]
+  },
+  {
+    "filename": "tomato_mosaic_virus.md",
+    "crop": "tomato",
+    "condition": "Tomato__Tomato_mosaic_virus",
+    "sources": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-viruses"
+    ]
+  },
+  {
+    "filename": "potato_early_blight.md",
+    "crop": "potato",
+    "condition": "Potato___Early_blight",
+    "sources": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+    ]
+  },
+  {
+    "filename": "potato_late_blight.md",
+    "crop": "potato",
+    "condition": "Potato___Late_blight",
+    "sources": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
+      "https://ishpotato.cipotato.org/wp-content/uploads/2018/05/PS-farmers-manual.pdf"
+    ]
+  },
+  {
+    "filename": "maize_gray_leaf_spot.md",
+    "crop": "maize",
+    "condition": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+    "sources": [
+      "https://cropprotectionnetwork.org/encyclopedia/gray-leaf-spot-of-corn"
+    ]
+  },
+  {
+    "filename": "maize_common_rust.md",
+    "crop": "maize",
+    "condition": "Corn_(maize)___Common_rust_",
+    "sources": [
+      "https://cropprotectionnetwork.org/encyclopedia/common-rust-of-corn"
+    ]
+  },
+  {
+    "filename": "maize_northern_leaf_blight.md",
+    "crop": "maize",
+    "condition": "Corn_(maize)___Northern_Leaf_Blight",
+    "sources": [
+      "https://cropprotectionnetwork.org/publications/an-overview-of-northern-corn-leaf-blight"
+    ]
+  }
+]

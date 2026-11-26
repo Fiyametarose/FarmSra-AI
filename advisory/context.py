@@ -29,6 +29,7 @@ def _follow_up_context(root, case):
         "follow_ups": [
             {
                 "observed_at": item.observed_at.isoformat(),
+                "crop_condition": item.condition,
                 "symptoms": _bounded(item.symptoms, 500),
                 "notes": _bounded(item.notes, 500),
                 "actions_taken": _bounded(item.actions_taken, 500),
@@ -64,6 +65,8 @@ def _weather_history(case, family_ids, current):
         {
             "case_reference": str(item.diagnosis.reference),
             "location": item.location_name,
+            "latitude": item.latitude, "longitude": item.longitude,
+            "location_precision": item.location_precision,
             "observed_at": item.observed_at.isoformat(),
             "temperature": item.temperature,
             "humidity": item.humidity,
@@ -129,7 +132,27 @@ def build_case_context(user, case):
     ):
         raise PermissionDenied
 
+    linked_farm = (case.registered_crop.farm if case.registered_crop and
+                   case.registered_crop.growing_location_mode == 'farm' and case.registered_crop.farm_id else None)
+    if linked_farm and linked_farm.farmer_id != user.pk:
+        raise PermissionDenied
+    if case.registered_crop and case.registered_crop.farmer_id != user.pk:
+        raise PermissionDenied
+    growing_location = linked_farm.location if linked_farm else (case.registered_crop.location if case.registered_crop else None)
+    if not case.registered_crop:
+        active_farms = list(user.farms.filter(archived_at__isnull=True)[:2])
+        growing_location = (active_farms[0].location if len(active_farms) == 1 else
+                            (user.farm_location if not user.farms.exists() else None))
+    location_snapshot = case.growing_location_snapshot
+    if location_snapshot.get('version') == 1:
+        growing_location = location_snapshot.get('name')
     weather = getattr(case, "weather_context", None)
+    from weather.services import current_case_coordinates, weather_matches_point
+    current_point = current_case_coordinates(case)
+    coordinates_unavailable = current_point is None
+    location_mismatch = bool(weather and not weather_matches_point(weather, current_point))
+    if location_mismatch:
+        weather = None
     weather_timing = None
     if weather is not None:
         capture_window = timedelta(minutes=settings.CASE_WEATHER_AUTO_CAPTURE_MAX_AGE_MINUTES)
@@ -156,11 +179,15 @@ def build_case_context(user, case):
         **_tracking_context(user, case, root, family_ids),
         "crop": case.crop,
         "image_reference": case.image.name if case.image else None,
-        "case_location": _bounded(case.location, 500) or None,
-        "farm_location": _bounded(user.farm_location, 500) or None,
+        "case_location": _bounded(growing_location if location_snapshot.get('version') == 1 or case.registered_crop else (case.location if case.location_source != 'browser_geolocation' else ''), 500) or None,
+        "farm_location": _bounded(growing_location, 500) or None,
         "registered_crop": None if case.registered_crop is None else {
             "name": case.registered_crop.name,
-            "location": _bounded(case.registered_crop.location, 500) or None,
+            "location": _bounded(growing_location, 500) or None,
+            "growing_location_mode": case.registered_crop.growing_location_mode,
+            "farm": location_snapshot.get('farm') if location_snapshot.get('version') == 1 else (None if linked_farm is None else {'name':linked_farm.name, 'location':linked_farm.location,
+                        'latitude':linked_farm.latitude, 'longitude':linked_farm.longitude,
+                        'country':linked_farm.country, 'admin_area_id':linked_farm.admin_area_id}),
             "planting_date": (
                 case.registered_crop.planting_date.isoformat()
                 if case.registered_crop.planting_date else None
@@ -174,6 +201,11 @@ def build_case_context(user, case):
         "weather": None if weather is None else {
             "location": weather.location_name,
             "location_source": weather.location_source,
+            "latitude": weather.latitude,
+            "longitude": weather.longitude,
+            "location_precision": weather.location_precision,
+            "coordinate_source": weather.coordinate_source,
+            "accuracy_note": 'Approximate administrative-area weather, not an exact farm observation.' if weather.location_precision=='administrative' else None,
             "location_source_label": str(weather.get_location_source_display()),
             "provider": weather.provider,
             "observed_at": weather.observed_at.isoformat(),
@@ -188,6 +220,13 @@ def build_case_context(user, case):
             "snapshot_id": _snapshot_id(case, weather),
             "previous_observations": _weather_history(case, family_ids, weather),
         },
+        "weather_location_mismatch": location_mismatch,
+        "weather_coordinates_unavailable": coordinates_unavailable,
+        "weather_location_note": (
+            'Current growing-location coordinates are unavailable; saved weather cannot be verified for this location.'
+            if coordinates_unavailable else
+            ('Saved weather belongs to an earlier coordinate and is not current growing-location weather.' if location_mismatch else None)
+        ),
         "history": [
             {
                 "crop": previous.crop,

@@ -33,6 +33,7 @@ def complete_case(case_id, farmer_id, claimed_at, prediction):
         predicted_class_index=prediction.class_index,
         model_confidence=prediction.confidence,
         model_identifier=prediction.model_identifier,
+        inference_image_sha256=getattr(prediction, 'image_sha256', ''),
         updated_at=completed_at,
         completed_at=completed_at,
     )

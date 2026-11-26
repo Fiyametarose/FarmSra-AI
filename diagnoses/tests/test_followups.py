@@ -14,7 +14,7 @@ from advisory.models import AdvisoryGenerationJob, AdvisoryVersion, Recommendati
 from advisory.workflow import execute_job
 from diagnoses.inference import Prediction
 from diagnoses.models import CaseFollowUp, DiagnosisCase
-from diagnoses.tests.test_forms import image_upload
+from diagnoses.tests.fixtures import image_upload
 
 User = get_user_model()
 SECTIONS = {
@@ -55,7 +55,7 @@ class FollowUpTests(TestCase):
 
     def post_follow_up(self, with_image=False, **extra):
         data = {
-            "symptoms": "Spots spreading to new leaves", "notes": "Worse after rain",
+            "condition": "worsening", "symptoms": "Spots spreading to new leaves", "notes": "Worse after rain",
             "actions_taken": "Removed leaves",
             "observed_at": timezone.localtime().strftime("%Y-%m-%dT%H:%M"),
             "request_token": "11111111-1111-1111-1111-111111111111",
@@ -68,7 +68,8 @@ class FollowUpTests(TestCase):
     # Actions
     def test_detail_creates_not_started_actions_only(self):
         response = self.client.get(reverse("case-detail", args=[self.case.id]))
-        self.assertContains(response, "Recommended Action Tracking")
+        self.assertNotContains(response, "Recommended Action Tracking")
+        self.assertNotContains(response, 'id="action-tracking"')
         actions = RecommendationAction.objects.filter(advisory_version=self.version)
         self.assertEqual({a.section_key for a in actions}, {"immediate_actions", "monitoring"})
         self.assertEqual({a.status for a in actions}, {"not_started"})
@@ -118,7 +119,7 @@ class FollowUpTests(TestCase):
         })
         self.assertEqual(response.status_code, 400)
         self.assertEqual(self.case.follow_ups.count(), 0)
-        empty = self.post_follow_up(symptoms="", notes="", actions_taken="")
+        empty = self.post_follow_up(condition="", symptoms="", notes="", actions_taken="")
         self.assertEqual(empty.status_code, 400)
         future = (timezone.localtime() + timezone.timedelta(days=2)).strftime("%Y-%m-%dT%H:%M")
         self.assertEqual(self.post_follow_up(observed_at=future).status_code, 400)
@@ -224,7 +225,7 @@ class FollowUpTests(TestCase):
         detail = self.client.get(reverse("case-detail", args=[self.case.id]))
         action.refresh_from_db()
         self.assertEqual(action.status, "in_progress")
-        self.assertContains(detail, "Action history from other advisory versions")
+        self.assertNotContains(detail, "Action history from other advisory versions")
         new_actions = RecommendationAction.objects.filter(advisory_version=job.advisory_version)
         self.assertEqual({a.status for a in new_actions}, {"not_started"})
 
@@ -256,9 +257,15 @@ class FollowUpTests(TestCase):
     def test_symptoms_only_reassessment_records_new_weather_in_advisory_context(self, resolve, weather):
         from weather.models import WeatherContext, WeatherSnapshot
         from weather.services import persist_weather_snapshot
-        resolve.return_value = ({"name": "Nakuru", "lat": 0.3, "lon": 36.0}, None)
+        resolve.return_value = ({"name": "Nakuru", "lat": 0.3, "lon": 36.0, "precision": "farm"}, None)
         self.case.location = "Nakuru"
         self.case.save(update_fields=["location"])
+        # This scenario supplies known current coordinates, not just a mocked
+        # geocoder result that cannot be verified by a subsequent context read.
+        from weather.coordinates import save_coordinates
+        self.farmer.town = "Nakuru"
+        self.farmer.save(update_fields=["town"])
+        save_coordinates(self.farmer, 0.3, 36.0, "map_confirmed", "farm")
         earlier = timezone.now().replace(microsecond=0) - timezone.timedelta(days=1)
         persist_weather_snapshot(self.case, {
             "location_name": "Nakuru", "location_source": "explicit", "latitude": 0.3,
@@ -275,7 +282,11 @@ class FollowUpTests(TestCase):
         url = reverse("case-reassess", args=[self.case.id, follow_up.id])
         self.client.post(url)
         self.client.post(url)
-        self.assertEqual(weather.call_count, 1)
+        # Reassessment forces a lookup; enqueue validates through the provider
+        # cache. A repeated reassessment POST does neither again.
+        self.assertEqual(weather.call_count, 2)
+        self.assertTrue(weather.call_args_list[0].kwargs['force_refresh'])
+        self.assertFalse(weather.call_args_list[1].kwargs['force_refresh'])
         self.assertEqual(WeatherSnapshot.objects.filter(diagnosis=self.case).count(), 2)
         self.assertEqual(WeatherContext.objects.get(diagnosis=self.case).temperature, 27)
         used = AdvisoryGenerationJob.objects.get().advisory_version.context_snapshot["weather"]

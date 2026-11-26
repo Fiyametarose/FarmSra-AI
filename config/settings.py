@@ -10,6 +10,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 DEBUG = os.getenv("DJANGO_DEBUG", "true").lower() == "true"
+LOCAL_DEMO_PRESENTATION = os.getenv("LOCAL_DEMO_PRESENTATION", "false").lower() == "true"
+LOCAL_DEMO_TRANSLATIONS_FILE = os.getenv("LOCAL_DEMO_TRANSLATIONS_FILE", "")
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 if not SECRET_KEY:
     if not DEBUG:
@@ -140,8 +142,9 @@ LOGOUT_REDIRECT_URL = "welcome"
 
 MODEL_ARTIFACTS_DIR = BASE_DIR / "model_artifacts"
 try:
+    # Provisional presentation boundary; not an empirically calibrated diagnostic cutoff.
     DIAGNOSIS_CONFIDENCE_THRESHOLD = float(
-        os.getenv("DIAGNOSIS_CONFIDENCE_THRESHOLD", "0.70")
+        os.getenv("DIAGNOSIS_CONFIDENCE_THRESHOLD", "0.50")
     )
 except ValueError as exc:
     raise ImproperlyConfigured(
@@ -169,6 +172,11 @@ if CASE_WEATHER_AUTO_CAPTURE_MAX_AGE_MINUTES < 0:
         "CASE_WEATHER_AUTO_CAPTURE_MAX_AGE_MINUTES must be a non-negative integer."
     )
 CHROMA_DB_DIR = BASE_DIR / "chroma_db"
+
+# Open-Meteo current observations normally update in 15-minute intervals.
+WEATHER_CACHE_SECONDS = max(60, int(os.getenv('WEATHER_CACHE_SECONDS', '600')))
+WEATHER_REFRESH_MIN_SECONDS = max(30, int(os.getenv('WEATHER_REFRESH_MIN_SECONDS', '60')))
+WEATHER_STALE_AFTER_MINUTES = max(15, int(os.getenv('WEATHER_STALE_AFTER_MINUTES', '60')))
 # Development-only retrieval over imported educational-prototype guidance. It is never a
 # substitute for the governed expert-approval workflow and is off unless explicitly enabled.
 RAG_EDUCATIONAL_PROTOTYPE_MODE = os.getenv("RAG_EDUCATIONAL_PROTOTYPE_MODE", "false").lower() == "true"
@@ -186,3 +194,14 @@ EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS", "true").lower() == "true"
 EMAIL_TIMEOUT = int(os.getenv("EMAIL_TIMEOUT", "10"))
 DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "FarmSra AI <no-reply@localhost>")
 APP_BASE_URL = os.getenv("APP_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
+
+# Open-Meteo supplies cities/weather; OSM address lookup is a bounded fallback.
+WEATHER_ADDRESS_GEOCODER_URL = os.getenv("WEATHER_ADDRESS_GEOCODER_URL", "https://photon.komoot.io/api/")
+
+# Browser referrers identify this application's own origin to authorized tile providers.
+SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
+FARM_MAP_TILE_URL = os.getenv('FARM_MAP_TILE_URL', 'https://tile.openstreetmap.org/{z}/{x}/{y}.png')
+FARM_MAP_ATTRIBUTION = os.getenv('FARM_MAP_ATTRIBUTION', '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors')
+FARM_MAP_MAX_ZOOM = int(os.getenv('FARM_MAP_MAX_ZOOM', '19'))
+# Additional imported countries can override dataset terminology without fictitious levels.
+FARM_ADMIN_HIERARCHIES = {}

@@ -1,73 +1,33 @@
-{% extends "base.html" %}
-{% load i18n %}
+{% extends "base.html" %}{% load i18n %}
 {% block nav_my_crops %}active{% endblock %}
 {% block breadcrumb %}{% trans "My Crops" %}{% endblock %}
-
 {% block content %}
-  <div style="max-width: 1080px; margin: 0 auto;">
-    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
-      <div>
-        <h1 style="font-size: 2rem; font-weight: 800; color: var(--text); margin: 0 0 0.35rem 0;">{% trans "My Crops" %}</h1>
-        <p style="font-size: 0.95rem; color: var(--muted); margin: 0;">{% trans "Manage your registered fields, monitor planting dates, and link health diagnoses." %}</p>
-      </div>
-      <a class="button button-primary" href="{% url 'crop-add' %}" style="padding: 0.65rem 1.25rem; font-weight: 700;">
-        + {% trans "Register New Crop" %}
-      </a>
-    </div>
-
-    {% if crops %}
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem;">
-        {% for crop in crops %}
-          <div class="card crop-card" style="border-radius: 14px; border: 1px solid var(--border); background: var(--surface); padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
-            <div>
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
-                <div>
-                  <span class="badge" style="background: var(--brand-soft); color: var(--brand); font-size: 0.75rem; border-radius: 9999px; padding: 0.2rem 0.6rem; font-weight: 700; text-transform: uppercase;">
-                    {{ crop.get_species_display }}
-                  </span>
-                  <h2 style="font-size: 1.3rem; font-weight: 800; color: var(--text); margin: 0.35rem 0 0 0;">{{ crop.name }}</h2>
-                </div>
-                <span class="badge badge-success" style="font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 9999px;">
-                  {{ crop.get_status_display }}
-                </span>
-              </div>
-
-              <div style="font-size: 0.88rem; color: var(--muted); margin-bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.35rem;">
-                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                  <span>📅</span>
-                  <span>{% if crop.planting_date %}{% trans "Planted" %}: {{ crop.planting_date|date:"d M Y" }}{% else %}{% trans "Planting date not recorded" %}{% endif %}</span>
-                </div>
-                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                  <span>📍</span>
-                  <span>{{ crop.location_description|default:user.town|default:"Farm Location" }}</span>
-                </div>
-              </div>
-            </div>
-
-            <div style="display: flex; gap: 0.75rem; padding-top: 1rem; border-top: 1px solid var(--border);">
-              <a href="{% url 'crop-detail' crop.id %}" class="button button-outline" style="flex: 1; text-align: center; padding: 0.5rem; font-size: 0.85rem; font-weight: 600;">
-                {% trans "Details" %} →
-              </a>
-              <a href="{% url 'case-upload' crop.species %}" class="button button-primary" style="flex: 1; text-align: center; padding: 0.5rem; font-size: 0.85rem; font-weight: 600;">
-                ⌗ {% trans "Diagnose" %}
-              </a>
-            </div>
-          </div>
-        {% endfor %}
-      </div>
-    {% else %}
-      <div class="card empty-state" style="text-align: center; padding: 3.5rem 1.5rem; border-radius: 16px; border: 1px dashed var(--border); background: var(--surface);">
-        <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem auto;">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-        </div>
-        <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--text); margin: 0 0 0.5rem 0;">{% trans "No crops registered yet" %}</h2>
-        <p style="font-size: 0.95rem; color: var(--muted); margin: 0 0 1.5rem 0; max-width: 480px; margin-left: auto; margin-right: auto;">
-          {% trans "Register your tomato, potato, or maize crops to organize field records and track diagnostic history over time." %}
-        </p>
-        <a class="button button-primary" href="{% url 'crop-add' %}" style="padding: 0.75rem 1.75rem; font-weight: 700;">
-          + {% trans "Register Your First Crop" %}
-        </a>
-      </div>
-    {% endif %}
-  </div>
+<div class="registration-list">
+<div class="registration-heading"><div><h1>{% trans "My Crops" %}</h1><p>{% trans "Manage crops under their registered farms." %}</p></div>
+<a class="btn-secondary" href="{% url 'crop-add' %}{% if selected_farm and not selected_farm.archived_at %}?farm={{ selected_farm.pk }}{% endif %}">{% trans "Add Crop" %}</a></div>
+<form method="get" class="card registration-filters">
+<div><label for="filter-farm">{% trans "Farm" %}</label><select id="filter-farm" name="farm"><option value="">{% trans "All farms" %}</option>{% for farm in farms %}<option value="{{ farm.pk }}" {% if selected_farm.pk == farm.pk %}selected{% endif %}>{{ farm.name|default:_("Registered farm") }} — {{ farm.location }}{% if farm.archived_at %} ({% trans "Archived" %}){% endif %}</option>{% endfor %}</select></div>
+<div><label for="filter-species">{% trans "Species" %}</label><select id="filter-species" name="species"><option value="">{% trans "All species" %}</option>{% for value,label in species_choices %}<option value="{{ value }}" {% if selected_species == value %}selected{% endif %}>{% trans label %}</option>{% endfor %}</select></div>
+<div><label for="filter-state">{% trans "Registration status" %}</label><select id="filter-state" name="state"><option value="active" {% if selected_state == 'active' %}selected{% endif %}>{% trans "Active registrations" %}</option><option value="all" {% if selected_state == 'all' %}selected{% endif %}>{% trans "All registrations" %}</option><option value="archived" {% if selected_state == 'archived' %}selected{% endif %}>{% trans "Archived" %}</option></select></div>
+<button class="btn-secondary" type="submit">{% trans "Filter" %}</button><a href="{% url 'crop-list' %}">{% trans "Clear filters" %}</a>
+</form>
+{% if archived_count %}<p role="status">{% blocktrans count count=archived_count %}{{ count }} archived crop is preserved.{% plural %}{{ count }} archived crops are preserved.{% endblocktrans %} <a href="{% url 'crop-list' %}?state=archived">{% trans "View archived crops" %}</a></p>{% endif %}
+<div class="registration-cards">
+{% for crop in crops %}
+<section class="card registration-entry" data-crop-id="{{ crop.pk }}">
+<h2>{{ crop.name }}</h2><p>{% trans crop.get_species_display %}{% if crop.archived_at %} <strong>{% trans "Archived" %}</strong>{% endif %}</p>
+<p>{% trans "Planting date" %}: {% if crop.planting_date %}{{ crop.planting_date|date:"d M Y" }}{% else %}{% trans "Planting date not recorded" %}{% endif %}</p>
+{% if crop.farm and crop.farm.farmer_id == user.pk %}<p>{% trans "Farm" %}: <strong>{{ crop.farm.name|default:_("Registered farm") }}</strong><br>{{ crop.farm.location }}{% if crop.farm.archived_at %} ({% trans "Archived" %}){% endif %}</p>
+{% else %}<p role="status">{% trans "Farm assignment needs correction. Edit this crop to select one of your farms." %}</p>{% endif %}
+<div class="registration-actions">
+<a href="{% url 'crop-detail' crop.pk %}">{% trans "View" %}</a>
+<a href="{% url 'crop-edit' crop.pk %}">{% trans "Edit" %}</a>
+{% if not crop.archived_at and crop.farm and crop.farm.farmer_id == user.pk and not crop.farm.archived_at %}<a href="{% url 'case-upload' crop.species %}?registered_crop={{ crop.pk }}">{% trans "Diagnose" %}</a>{% endif %}
+{% if crop.archived_at %}<a href="{% url 'crop-restore' crop.pk %}">{% trans "Restore crop" %}</a>{% else %}<a class="farm-delete-action" href="{% url 'crop-delete' crop.pk %}">{% trans "Delete crop" %}</a>{% endif %}
+</div></section>
+{% empty %}<section class="card registration-entry"><h2>{% trans "No crops match these filters." %}</h2>
+{% if not has_registered_crops %}<p>{% trans "A farm registration does not register crops automatically. Add each crop under its growing farm." %}</p>{% endif %}
+<a class="btn-secondary" href="{% url 'crop-add' %}">{% trans "Add Crop" %}</a> <a href="{% url 'crop-list' %}">{% trans "Clear filters" %}</a></section>
+{% endfor %}
+</div></div>
 {% endblock %}

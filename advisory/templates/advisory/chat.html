@@ -8,7 +8,7 @@
     <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
       <div>
         <h1 style="font-size: 1.8rem; font-weight: 800; margin: 0 0 0.25rem; color: var(--ink);">{% trans "AI Assistant" %}</h1>
-        <p style="margin: 0; color: var(--muted); font-size: 0.92rem;">{% trans "Ask follow-up questions about this case. Answers use your case details and cited agricultural sources." %}</p>
+        <p style="margin: 0; color: var(--muted); font-size: 0.92rem;">{% trans "Ask follow-up questions about your crop or diagnosis." %}</p>
       </div>
       <a href="{% url 'case-detail' case.id %}" class="button button-outline" style="font-size: 0.85rem; padding: 0.5rem 1rem;">← {% trans "Back to Case" %}</a>
     </div>
@@ -16,15 +16,15 @@
     <section class="chat-panel" aria-label="{% trans 'Case summary' %}">
       <div class="chat-summary">
         <div><span>{% trans "Crop" %}:</span> <strong>{{ case.get_crop_display }}</strong></div>
-        <div><span>{% trans "Predicted condition" %}:</span> <strong>{{ case.display_prediction }}</strong></div>
-        <div><span>{% trans "Model Confidence" %}:</span> <strong>{{ case.confidence_percent }}%</strong></div>
+        <div><span>{% trans "Predicted condition" %}:</span> <strong>{{ case.localized_prediction }}</strong></div>
+        <div><span>{% trans "Model Confidence" %}:</span> <strong>{% if case.confidence_percent != None %}{{ case.confidence_percent }}%{% else %}{% trans "Unavailable" %}{% endif %}</strong></div>
         <div><span>{% trans "Case" %}:</span> {{ case.reference }}</div>
         {% if case.symptoms %}<div><span>{% trans "Symptoms" %}:</span> {{ case.symptoms|truncatechars:160 }}</div>{% endif %}
-        {% if case.weather_context %}<div><span>{% trans "Weather snapshot" %}:</span> {{ case.weather_context.location_name }}, {{ case.weather_context.observed_at|date:"d M Y, H:i" }}</div>{% endif %}
+        {% if chat_weather %}<div><span>{% trans "Weather snapshot" %}:</span> {{ chat_weather.location }}, {{ chat_weather.observed_at }}</div>{% endif %}
       </div>
       {% if case.is_uncertain %}
         <div class="callout-box callout-warning" style="margin-top: 0.85rem;">
-          {% blocktrans with threshold=confidence_threshold_percent %}Model uncertainty: the confidence is below the {{ threshold }}% reliability threshold, so this result is uncertain.{% endblocktrans %}
+          {% blocktrans with threshold=confidence_threshold_percent %}Model uncertainty: the confidence is below the provisional {{ threshold }}% threshold, so this result is uncertain.{% endblocktrans %}
         </div>
       {% endif %}
     </section>
@@ -42,24 +42,8 @@
             <span>{% if message.role == 'farmer' %}{% trans "You" %}{% else %}{% trans "AI Assistant" %}{% endif %}</span>
             <span>{{ message.language|upper }}</span>
             <span>{{ message.created_at|date:"d M Y, H:i" }}</span>
-            {% if message.kind == 'excerpts' %}<span class="badge badge-yellow">{% trans "Source excerpts" %}</span>{% endif %}
-            {% if message.kind == 'notice' %}<span class="badge badge-yellow">{% trans "Notice" %}</span>{% endif %}
           </div>
           <div>{{ message.content|linebreaksbr }}</div>
-          {% if message.role == 'assistant' %}
-            {% if message.sources %}
-              <ul class="chat-sources">
-                {% for source in message.sources %}
-                  <li>
-                    {% if source.url %}<a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.title }} ↗</a>{% else %}<strong>{{ source.title }}</strong>{% endif %}
-                    <div style="color: var(--muted);">{{ source.publisher }}{% if source.date %} · {{ source.date }}{% endif %}</div>
-                    {% if source.evidence_tier == 'educational_prototype' %}<div style="font-size: 0.75rem; color: #8a5a00;">{% trans "Educational prototype evidence, not professionally verified" %}</div>{% endif %}
-                  </li>
-                {% endfor %}
-              </ul>
-            {% endif %}
-            <div class="chat-warning">{% trans "AI guidance, not a confirmed diagnosis. Verify any chemical product on the official local label with local extension services." %}</div>
-          {% endif %}
         </article>
         {% endlanguage %}
       {% empty %}
@@ -75,7 +59,7 @@
       {% csrf_token %}
       {{ form.token }}
       <label for="{{ form.question.id_for_label }}" style="font-weight: 700; font-size: 0.9rem;">{% trans "Your question" %}</label>
-      <p style="margin: 0.25rem 0 0.5rem; font-size: 0.8rem; color: var(--muted);">{% blocktrans with limit=max_question_chars %}You can write in English, Swahili or Amharic. Up to {{ limit }} characters. Replies use the language selected in the top bar.{% endblocktrans %}</p>
+      <p style="margin: 0.25rem 0 0.5rem; font-size: 0.8rem; color: var(--muted);">{% blocktrans with limit=max_question_chars %}You can write in English, Swahili or Amharic. Up to {{ limit }} characters. Replies follow your question's language; ambiguous messages use conversation or interface language.{% endblocktrans %}</p>
       {{ form.question }}
       {% for field_error in form.question.errors %}<div class="form-errors">{{ field_error }}</div>{% endfor %}
       {% for field_error in form.token.errors %}<div class="form-errors">{{ field_error }}</div>{% endfor %}

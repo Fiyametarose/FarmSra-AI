@@ -11,6 +11,9 @@ from .models import User, normalize_language
 from .forms import EmailAuthenticationForm, FarmerRegistrationForm, FarmerAccountForm, FarmerLocationForm
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
+from django.contrib import messages
+from django.utils.translation import gettext as _, override
+from .forms import SettingsPreferencesForm
 
 def farmer_required(view_func):
     @login_required
@@ -70,10 +73,12 @@ def register(request):
     form = FarmerRegistrationForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         user = form.save(commit=False)
-        user.preferred_language = normalize_language(get_language())
+        user.preferred_language = form.cleaned_data['preferred_language']
         user.save()
         login(request, user, backend="users.backends.EmailBackend")
-        return redirect("dashboard")
+        response = redirect("farm-add")
+        response.set_cookie(settings.LANGUAGE_COOKIE_NAME, user.preferred_language)
+        return response
     return render(request, "users/register.html", {"form": form})
 
 
@@ -90,32 +95,43 @@ def workspace_unavailable(request):
 
 @farmer_required
 def settings_account(request):
-    form = FarmerAccountForm(request.POST or None, instance=request.user)
+    form = FarmerAccountForm(request.POST if request.method=='POST' else None, instance=request.user)
     if request.method == "POST" and form.is_valid():
         form.save()
+        messages.success(request,_('Account changes saved.'))
         return redirect("settings-account")
     return render(request, "users/settings_account.html", {"form": form})
 
 @farmer_required
 def settings_location(request):
+    if request.method == 'GET':
+        return redirect('farm-list')
     form = FarmerLocationForm(request.POST or None, instance=request.user)
     if request.method == "POST" and form.is_valid():
         form.save()
-        return redirect("settings-location")
+        from crops.farms import sync_profile_farm
+        sync_profile_farm(request.user)
+        return redirect("farm-list")
     return render(request, "users/settings_location.html", {"form": form})
 
 
 @farmer_required
 def settings_preferences(request):
-    if request.method == "POST":
-        lang = request.POST.get("language")
-        if lang in User.Language.values:
-            request.user.preferred_language = lang
-            request.user.save(update_fields=["preferred_language"])
-            response = redirect("settings-preferences")
-            response.set_cookie(settings.LANGUAGE_COOKIE_NAME, lang)
-            return response
-    return render(request, "users/settings_preferences.html")
+    return preferences_page(request,'settings-preferences')
+
+
+def preferences_page(request,route_name):
+    # Called only through the existing role-protected settings endpoints.
+    form=SettingsPreferencesForm(request.POST if request.method=='POST' else None,initial={'language':request.user.preferred_language})
+    if request.method=='POST' and form.is_valid():
+        lang=form.cleaned_data['language']
+        request.user.preferred_language=lang
+        request.user.save(update_fields=['preferred_language'])
+        with override(lang):messages.success(request,_('Preferences saved.'))
+        response=redirect(route_name)
+        response.set_cookie(settings.LANGUAGE_COOKIE_NAME,lang)
+        return response
+    return render(request,'users/settings_preferences.html',{'form':form})
 
 
 @farmer_required

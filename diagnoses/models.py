@@ -2,6 +2,7 @@ import uuid
 
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 def case_image_path(instance, filename):
@@ -15,19 +16,21 @@ def follow_up_image_path(instance, filename):
 
 
 class DiagnosisCase(models.Model):
+    growing_location_snapshot = models.JSONField(default=dict, blank=True, editable=False)
+    inference_image_sha256 = models.CharField(max_length=64, blank=True)
     class LocationSource(models.TextChoices):
-        BROWSER_GEOLOCATION = "browser_geolocation", "Browser coordinates (unverified)"
+        BROWSER_GEOLOCATION = "browser_geolocation", _("Browser coordinates (unverified)")
 
     class Crop(models.TextChoices):
-        TOMATO = "tomato", "Tomato"
-        POTATO = "potato", "Potato"
-        MAIZE = "maize", "Maize"
+        TOMATO = "tomato", _("Tomato")
+        POTATO = "potato", _("Potato")
+        MAIZE = "maize", _("Maize")
 
     class Status(models.TextChoices):
-        PENDING = "pending", "Pending"
-        PROCESSING = "processing", "Processing"
-        COMPLETED = "completed", "Completed"
-        FAILED = "failed", "Failed"
+        PENDING = "pending", _("Pending")
+        PROCESSING = "processing", _("Processing")
+        COMPLETED = "completed", _("Completed")
+        FAILED = "failed", _("Failed")
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     farmer = models.ForeignKey(
@@ -79,6 +82,13 @@ class DiagnosisCase(models.Model):
         return round(self.model_confidence * 100, 1)
 
     @property
+    def weather_location_mismatch(self):
+        from weather.services import current_case_coordinates
+        point = current_case_coordinates(self)
+        weather = getattr(self, 'weather_context', None)
+        return bool(point and weather and (abs(weather.latitude-point['lat']) > 1e-7 or abs(weather.longitude-point['lon']) > 1e-7))
+
+    @property
     def display_prediction(self):
         label = self.predicted_class
         prefixes = {
@@ -93,6 +103,14 @@ class DiagnosisCase(models.Model):
     @property
     def is_spider_mite(self):
         return self.predicted_class == "Tomato_Spider_mites_Two_spotted_spider_mite"
+
+    @property
+    def localized_prediction(self):
+        from django.utils.translation import get_language
+        from .labels import DISEASE_LABELS
+        if (get_language() or 'en').split('-')[0] == 'en':
+            return self.display_prediction
+        return str(DISEASE_LABELS.get(self.predicted_class,self.display_prediction))
 
     @property
     def is_uncertain(self):
@@ -121,11 +139,17 @@ class DiagnosisCase(models.Model):
 
 
 class CaseFollowUp(models.Model):
+    class Condition(models.TextChoices):
+        IMPROVING = 'improving', _('Improving')
+        UNCHANGED = 'unchanged', _('No change')
+        WORSENING = 'worsening', _('Getting worse')
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     diagnosis = models.ForeignKey(
         DiagnosisCase, on_delete=models.CASCADE, related_name="follow_ups"
     )
     symptoms = models.TextField(blank=True)
+    condition = models.CharField(max_length=12, choices=Condition, blank=True, default='')
     image = models.ImageField(upload_to=follow_up_image_path, null=True, blank=True)
     observed_at = models.DateTimeField()
     notes = models.TextField(blank=True)

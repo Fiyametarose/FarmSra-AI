@@ -1,0 +1,19 @@
+{% load i18n static %}
+<fieldset class="farm-geography"><legend>{% trans "Location" %}</legend>
+<div id="location-selector" data-mode="administrative" data-areas-url="{% url 'weather:areas' %}"
+ data-region="{% trans 'Region' %}" data-county="{% trans 'County' %}" data-zone="{% trans 'Zone' %}" data-subcounty="{% trans 'Subcounty' %}"
+ data-woreda="{% trans 'Woreda' %}" data-ward="{% trans 'Ward' %}" data-locality="{% trans 'Kebele' %}" data-village="{% trans 'Locality / Village' %}" data-area="{% trans 'Area' %}" data-district="{% trans 'District' %}"
+ data-choose="{% trans 'Select an area' %}" data-choose-region="{% trans 'Select a region' %}" data-choose-zone="{% trans 'Select a zone' %}"
+ data-choose-woreda="{% trans 'Select a woreda' %}" data-choose-kebele="{% trans 'Select a kebele' %}"
+ data-choose-county="{% trans 'Select a county' %}" data-choose-subcounty="{% trans 'Select a subcounty' %}" data-choose-ward="{% trans 'Select a ward' %}" data-choose-locality="{% trans 'Select a locality' %}"
+ data-unavailable="{% trans 'No more detailed locations are available. You can save the current selection.' %}" data-failed="{% trans 'Location options could not be loaded. Retry or save the current valid selection.' %}">
+<label for="id_country">{% trans "Country" %}</label>{{ form.country }}{{ form.country.errors }}
+{{ form.area_id }}{{ form.area_id.errors }}
+<div id="administrative-selectors" class="coordinate-inputs"></div>
+<p id="geography-status" role="status" class="weather-note"></p>
+<details class="weather-note"><summary>{% trans "Geographic data sources and currency" %}</summary>
+<div id="geography-provenance"></div><p>OCHA / HDX · geoBoundaries · GeoNames</p></details>
+</div></fieldset>
+{{ form.location_config|json_script:"location-selector-config" }}
+<script src="{% static 'js/search-combobox.js' %}" defer></script>
+<script src="{% static 'js/location-selectors.js' %}" defer></script>

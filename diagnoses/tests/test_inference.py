@@ -6,7 +6,7 @@ import numpy as np
 from django.test import SimpleTestCase, override_settings
 
 from diagnoses.inference import ModelUnavailableError, load_artifacts, predict, preprocess_image
-from diagnoses.tests.test_forms import image_upload
+from diagnoses.tests.fixtures import image_upload
 
 
 class InferenceAdapterTests(SimpleTestCase):

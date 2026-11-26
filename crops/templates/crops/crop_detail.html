@@ -3,36 +3,37 @@
 {% block nav_my_crops %}active{% endblock %}
 {% block breadcrumb %}<a href="{% url 'crop-list' %}">{% trans "My Crops" %}</a> / {{ crop.name }}{% endblock %}
 {% block content %}
+<p><a href="{% url 'weather:crop-location' crop.pk %}">{% trans "Select farm coordinates on map" %}</a></p>
 <div class="page-heading">
-  <a class="button button-secondary float-right" href="{% url 'crop-edit' crop.id %}">Edit {% trans "Crop" %}</a>
+  <a class="button button-secondary float-right" href="{% url 'crop-edit' crop.id %}">{% trans "Edit Crop" %}</a>
   <span class="pill">{{ crop.get_species_display }}</span>
-  <h1>{{ crop.name }}</h1>
-  <p>{{ crop.get_status_display }} · Registered {{ crop.created_at|date:"d M Y" }}</p>
+  <h1>{{ crop.name }}</h1><a href="{% url 'crop-archive' crop.pk %}">{% trans "Archive crop" %}</a>
+  <p>{{ crop.get_status_display }} · {% trans "Registered" %} {{ crop.created_at|date:"d M Y" }}</p>
 </div>
 <div class="dashboard-grid">
   <section class="card">
-    <h2>{% trans "Crop" %} Details</h2>
-    <p><strong>Species:</strong> {{ crop.get_species_display }}</p>
-    <p><strong>Planting Date:</strong> {{ crop.planting_date|default:"Not specified" }}</p>
-    <p><strong>Location:</strong> {{ crop.location|default:"Not specified" }}</p>
-    <p><strong>Status:</strong> {{ crop.get_status_display }}</p>
-    <p><strong>Notes:</strong> {{ crop.notes|default:"None" }}</p>
+    <h2>{% trans "Crop Details" %}</h2>
+    <p><strong>{% trans "Species" %}:</strong> {{ crop.get_species_display }}</p>
+    <p><strong>{% trans "Planting Date" %}:</strong> {{ crop.planting_date|default:_("Not specified") }}</p>
+    <p><strong>{% trans "Location" %}:</strong> {% if crop.growing_location_mode == "farm" and crop.farm.farmer_id == user.pk %}{{ crop.farm.name }}: {{ crop.farm.location }}{% else %}{{ crop.location }}{% endif %}</p>
+    <p><strong>{% trans "Status" %}:</strong> {{ crop.get_status_display }}</p>
+    <p><strong>{% trans "Notes" %}:</strong> {{ crop.notes|default:_("None") }}</p>
   </section>
   <section class="card">
-    <h2>Diagnoses</h2>
+    <h2>{% trans "Diagnoses" %}</h2>
     {% if diagnoses %}
       <div class="case-list">
       {% for case in diagnoses %}
         <a href="{% url 'case-detail' case.id %}">
           <strong>{{ case.reference }}</strong>
-          <span>{{ case.display_prediction }}</span>
+          <span>{{ case.localized_prediction }}</span>
           <time>{{ case.created_at|date:"d M Y" }}</time>
         </a>
       {% endfor %}
       </div>
     {% else %}
       <div class="empty">
-        <p>No diagnoses associated with this crop.</p>
+        <p>{% trans "No diagnoses associated with this crop." %}</p>
         <a class="button button-secondary" href="{% url 'select-crop' %}">⌗ {% trans "Start Diagnosis" %}</a>
       </div>
     {% endif %}

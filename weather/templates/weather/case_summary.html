@@ -1,0 +1,55 @@
+{% load i18n weather_display %}
+{% if case_weather.visible %}
+<section class="card" id="case-weather" data-weather-status="{{ case_weather.status }}" style="padding:1rem 1.25rem; margin-bottom:1.25rem; border-radius:14px; font-size:.88rem;">
+  <h2 style="font-size:1.05rem; margin:0 0 .4rem;">{% trans "Current Weather" %}</h2>
+  <p style="margin:.25rem 0;"><strong>{% trans "Growing location" %}:</strong> {{ case_weather.location }}</p>
+  {% if case_weather.weather %}
+    {% with weather=case_weather.weather %}
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(105px,1fr)); gap:.65rem; margin:.75rem 0;">
+      <div><strong>{{ weather.temperature|default_if_none:"—" }} °C</strong><br>{% trans "Temperature" %}</div>
+      <div><strong>{{ weather.humidity|default_if_none:"—" }} %</strong><br>{% trans "Relative humidity" %}</div>
+      {% if weather.precipitation is not None %}<div><strong>{{ weather.precipitation }} mm</strong><br>{% trans "Precipitation" %}</div>{% endif %}
+      {% if weather.wind_speed is not None %}<div><strong>{{ weather.wind_speed }} km/h</strong><br>{% trans "Wind speed" %}</div>{% endif %}
+    </div>
+    <p style="margin:.35rem 0;">{% trans weather.condition %} · {% trans "Last observed" %}: {% weather_time weather.observed_at case %} · {{ weather.provider }} · {% if case_weather.cached %}{% trans "Cached observation" %}{% else %}{% trans "Latest provider observation" %}{% endif %}</p>
+    {% if weather.location_precision == 'administrative' %}<p style="margin:.35rem 0;">{% trans "Approximate administrative-area weather, not an exact farm observation." %} {% trans "Weather reference area" %}: {{ weather.location_name }}</p>{% endif %}
+    <p style="font-size:.8rem; color:var(--muted); margin:.35rem 0;">{% trans "Weather can influence disease risk but cannot confirm a disease." %}</p>
+    {% endwith %}
+  {% else %}
+    <p role="status">
+    {% if case_weather.status == 'coordinates_unavailable' %}{% trans "The growing location is saved, but verified weather coordinates are unavailable." %}
+    {% elif case_weather.status == 'pending' %}{% trans "Weather retrieval is in progress." %}
+    {% elif case_weather.status == 'provider_timeout' %}{% trans "The weather provider did not respond. Please retry." %}
+    {% elif case_weather.status == 'provider_failure' %}{% trans "Weather is currently unavailable for this case location." %}
+    {% elif case_weather.status == 'persistence_failure' %}{% trans "Weather was retrieved but could not be saved. Please retry." %}
+    {% elif case_weather.status == 'location_mismatch' %}{% trans "Saved weather belongs to a different growing location and is shown only in history." %}
+    {% else %}{% trans "Current weather is unavailable. Previous observations remain in Weather History." %}{% endif %}
+    </p>
+  {% endif %}
+  {% if case.status == 'completed' and case_weather.point %}
+  <form action="{% url 'weather:refresh-case-weather' case.id %}" method="post" data-weather-refresh style="margin-top:.6rem;">
+    {% csrf_token %}<button class="btn-secondary" style="padding:.5rem .8rem;" type="submit">{% trans "Refresh Weather" %}</button>
+    <span role="status" data-weather-loading hidden>{% trans "Refreshing weather…" %}</span>
+  </form>
+  <script>
+  document.querySelector('[data-weather-refresh]').addEventListener('submit', function(event) {
+    if (this.dataset.pending) { event.preventDefault(); return; }
+    this.dataset.pending = '1';
+    this.querySelector('button').disabled = true;
+    this.querySelector('[data-weather-loading]').hidden = false;
+  });
+  </script>
+  {% endif %}
+  {% if case_weather.historical %}
+  <details style="margin-top:.6rem;"><summary>{% trans "Weather History" %}</summary>
+    <ul>{% for item in case_weather.historical %}<li>{% weather_time item.observed_at case %} · {{ item.location_name }} · {{ item.temperature|default_if_none:"—" }} °C · {{ item.humidity|default_if_none:"—" }} % · {{ item.precipitation|default_if_none:"—" }} mm · {{ item.wind_speed|default_if_none:"—" }} km/h · {% trans item.condition %} · {{ item.provider }} · {% if item.location_precision == 'administrative' %}{% trans "Approximate administrative area" %}{% elif item.location_precision == 'farm' %}{% trans "Registered farm coordinates" %}{% else %}{% trans "Precision not recorded" %}{% endif %}</li>{% endfor %}</ul>
+  </details>
+  {% endif %}
+  {% if case_weather.weather and advisory_version or case_weather.weather and advisory %}
+  <form method="post" action="{% url 'generate-advisory' case.id %}" style="margin-top:.75rem; display:flex; align-items:center; flex-wrap:wrap; gap:.6rem;">
+    {% csrf_token %}<button class="btn-primary" style="width:auto; padding:.6rem 1rem;" type="submit">{% trans "Generate New Advisory" %}</button>
+    <small style="color:var(--muted);">{% trans "Earlier advisory versions remain unchanged." %}</small>
+  </form>
+  {% endif %}
+</section>
+{% endif %}

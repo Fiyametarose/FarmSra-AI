@@ -1,60 +1,55 @@
 {% load i18n tz %}
-{% if weather %}
-    <div id="weather-widget" data-lat="{{ lat|stringformat:'s' }}" data-lon="{{ lon|stringformat:'s' }}" data-name="{{ town }}" data-source="{{ source }}" style="background: rgba(var(--primary-rgb), 0.05); padding: 1rem; border-radius: 8px;">
-        {% if stale %}
-        <div role="alert" style="background: #fff8e1; color: #8a5a00; border: 1px solid #ffe0a3; padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.82rem; margin-bottom: 0.75rem;">
-            {% trans "Showing the last successful observation. Live weather could not be refreshed, so these values may be out of date." %}
-        </div>
-        {% endif %}
-        <div style="display: flex; align-items: center; gap: 1rem;">
-            <div style="font-size: 2rem;">🌡</div>
-            <div>
-                <strong style="display: block;">{{ town }}</strong>
-                <span>{{ weather.temperature }}°C, {% trans weather.condition %}</span>
-                <div style="font-size: 0.85rem; color: gray;">
-                    {% trans "Humidity:" %} {{ weather.humidity }}% |
-                    {% trans "Wind:" %} {{ weather.wind_speed }} km/h |
-                    {% trans "Precip:" %} {{ weather.precipitation }} mm
-                </div>
-            </div>
-        </div>
-
-        <dl style="display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.75rem; font-size: 0.8rem; color: gray; margin: 0.75rem 0 0;">
-            <dt>{% trans "Location source" %}</dt>
-            <dd style="margin: 0;">{% if source == 'device_gps' %}{% trans "Browser coordinates (unverified)" %}{% elif source == 'farm_profile' %}{% trans "Farm profile (approximate town-level location)" %}{% else %}{% trans "Selected location" %}{% endif %}</dd>
-            {% if observed_label %}<dt>{% trans "Observed" %}</dt><dd style="margin: 0;">{{ observed_label }}</dd>{% endif %}
-            {% if last_update %}<dt>{% trans "Last successful update" %}</dt><dd style="margin: 0;">{% timezone "UTC" %}{{ last_update|date:"d M Y, H:i" }} UTC{% endtimezone %}</dd>{% endif %}
-        </dl>
-
-        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
-            <strong style="font-size: 0.85rem;">{% trans "3-Day Forecast" %}</strong>
-            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: 0.5rem; font-size: 0.85rem;">
-                {% for day in weather.forecast %}
-                <div style="background: var(--surface); padding: 0.5rem; border-radius: 4px; text-align: center;">
-                    <strong style="display: block;">{{ day.date }}</strong>
-                    <span>{{ day.temp_max }}° / {{ day.temp_min }}°</span>
-                    <div style="color: gray;">{% trans day.condition %}</div>
-                    <div style="color: gray; font-size: 0.75rem;">{% if day.precip %}{{ day.precip }} mm{% else %}0 mm{% endif %}</div>
-                </div>
-                {% empty %}
-                <div style="grid-column: 1 / -1; color: gray;">{% trans "No forecast is available." %}</div>
-                {% endfor %}
-            </div>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem;">
-            <button type="button" class="button button-secondary button-small" onclick="fetchWeatherManual()">{% trans "Change location" %}</button>
-            <button type="button" class="button button-secondary button-small" onclick="useDeviceLocation()">{% trans "Use my current location" %}</button>
-        </div>
-        <div style="font-size: 0.7rem; color: gray; margin-top: 0.5rem; text-align: right;">
-            {% trans "Weather data provided by" %} {{ weather.provider }}
-        </div>
+<div id="weather-widget" class="weather-widget" data-location-status="{{ location_status }}">
+  <label class="weather-selector-label" for="weather-crop">{% trans "Weather location" %}</label>
+  <select id="weather-crop" class="weather-selector" onchange="loadWeather(this.value)">
+    {% for farm in farms %}
+    <option value="farm:{{ farm.pk }}" {% if selected_farm.pk == farm.pk %}selected{% endif %}>{{ farm.name|default:_("Registered farm") }} — {{ farm.location }}</option>
+    {% endfor %}
+    {% for crop in crops %}
+    {% if crop.growing_location_mode == 'explicit' %}
+    <option value="crop:{{ crop.pk }}" {% if selected_crop.pk == crop.pk %}selected{% endif %}>{{ crop.name }}</option>
+    {% endif %}
+    {% endfor %}
+    {% if not farms %}<option value="profile" {% if not selected_crop and not selected_farm %}selected{% endif %}>{% trans "Registered farm profile" %}</option>{% endif %}
+  </select>
+  {% if town %}<p class="weather-location">{{ town }}</p>{% endif %}
+  {% if picker_url %}<a class="weather-note" href="{{ picker_url }}">{% trans "Select farm coordinates on map" %}</a>{% endif %}
+  <p><a class="weather-note" href="{% url 'farm-list' %}">{% trans "Manage farms" %}</a></p>
+  {% if source == 'farm_profile' %}<p class="weather-note">{% trans "Registered farm fallback (approximate town-level weather)." %}</p>{% endif %}
+  {% if weather_location and weather_location != town %}<p class="weather-note">{% trans "Weather location" %}: {{ weather_location }}</p>{% endif %}
+  {% if precision and precision != 'farm' %}<p class="weather-note">{% trans "Approximate weather for the selected administrative area; this is not an exact farm observation." %}</p>{% endif %}
+  {% if coordinate_source == 'map_confirmed' %}<p class="weather-note">{% trans "Using farmer-confirmed farm coordinates." %}</p>{% endif %}
+  {% if latitude is not None and longitude is not None %}<p class="weather-note">{% trans "Weather coordinates" %}: {{ latitude|floatformat:"6u" }}, {{ longitude|floatformat:"6u" }}</p>{% endif %}
+  {% if weather %}
+    <div class="weather-current">
+      <p class="weather-eyebrow">{% trans "Current conditions" %}</p>
+      <p class="weather-temperature">{{ weather.temperature|default_if_none:"—" }} <span>°C</span></p>
+      <p class="weather-condition">{% trans weather.condition %}</p>
     </div>
-{% else %}
-    <div id="weather-widget" data-lat="{{ lat|stringformat:'s' }}" data-lon="{{ lon|stringformat:'s' }}" data-name="{{ town }}" data-source="{{ source }}" role="alert" style="padding: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: gray;">
-        <em>{% trans "Weather is currently unavailable from the provider for" %} {{ town|default:_("your location") }}. {% trans "No earlier observation is available to show." %}</em>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;">
-            <button type="button" class="button button-secondary button-small" onclick="refreshWeather()">{% trans "Try again" %}</button>
-            <button type="button" class="button button-secondary button-small" onclick="fetchWeatherManual()">{% trans "Try another city" %}</button>
-        </div>
-    </div>
-{% endif %}
+    <dl class="weather-metrics">
+      <div><dt>{% trans "Humidity" %}</dt><dd>{{ weather.humidity|default_if_none:"—" }}%</dd></div>
+      <div><dt>{% trans "Precipitation" %}</dt><dd>{{ weather.precipitation|default_if_none:"—" }} mm</dd></div>
+      <div><dt>{% trans "Wind speed" %}</dt><dd>{{ weather.wind_speed|default_if_none:"—" }} km/h</dd></div>
+    </dl>
+    <dl class="weather-times">
+      <div><dt>{% trans "Observed" %}</dt><dd>{{ observed_label|date:"d M Y, H:i T" }}</dd></div>
+      <div><dt>{% trans "Last successful update" %}</dt><dd>{{ last_update|date:"d M Y, H:i T" }}</dd></div>
+    </dl>
+    {% if weather.forecast %}
+    <details class="weather-forecast">
+      <summary>{% trans "3-Day Forecast" %}</summary>
+      {% for day in weather.forecast %}
+      <div class="weather-forecast-day">
+        <strong>{{ day.date }}</strong>
+        <span>{{ day.temp_max|default_if_none:"—" }} / {{ day.temp_min|default_if_none:"—" }} °C</span>
+        <span>{% trans day.condition %} · {{ day.precip|default_if_none:"—" }} mm</span>
+      </div>
+      {% endfor %}
+    </details>
+    {% endif %}
+    <p class="weather-note weather-provider">{% trans "Weather data provided by" %} {{ weather.provider }}</p>
+  {% else %}
+    <p class="weather-unavailable" role="status">{% if error %}{{ error }}{% else %}{% trans "Weather is currently unavailable for this registered location. Try again later." %}{% endif %}</p>
+  {% endif %}
+  <p class="weather-note">{% trans "Weather can influence disease risk but cannot confirm a disease." %}</p>
+</div>

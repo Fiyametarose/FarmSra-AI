@@ -7,25 +7,41 @@ msgstr ""
 "PO-Revision-Date: 2023-01-01 00:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: am\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: diagnoses/templates/diagnoses/dashboard.html:4 templates/base.html:126
+#: templates/base.html:37 templates/base.html:75
+#: weather/templates/weather/location_picker.html:26
 msgid "Dashboard"
 msgstr "ዳሽቦርድ"
 
+#: crops/templates/crops/crop_detail.html:4
+#: crops/templates/crops/crop_list.html:3
+#: crops/templates/crops/crop_list.html:6 templates/base.html:42
 msgid "My Crops"
 msgstr "የእኔ ሰብሎች"
 
+#: diagnoses/templates/diagnoses/analyzing.html:5
+#: diagnoses/templates/diagnoses/case_detail.html:4
+#: diagnoses/templates/diagnoses/select_crop.html:4
+#: diagnoses/templates/diagnoses/upload.html:4 templates/base.html:46
 msgid "Diagnose Crop"
-msgstr "ሰብል መመርመር"
+msgstr "ሰብል መርምር"
 
 msgid "History"
 msgstr "ታሪክ"
 
+#: templates/base.html:67 templates/base.html:92
+#: users/templates/users/settings_base.html:3
+#: users/templates/users/settings_location.html:4
 msgid "Settings"
 msgstr "ቅንብሮች"
 
+#: diagnoses/templates/diagnoses/dashboard.html:12
 msgid "Welcome back"
 msgstr "እንኳን በደህና መጡ"
 
@@ -33,20 +49,39 @@ msgid "Your registered crops"
 msgstr "የተመዘገቡ ሰብሎች"
 
 msgid "Recent diagnoses"
-msgstr "የቅርብ ጊዜ ምርመራዎች"
+msgstr "የቅርብ ጊዜ የምርመራ ውጤቶች"
 
+#: diagnoses/templates/diagnoses/dashboard.html:200
 msgid "Local Weather"
 msgstr "የአካባቢ አየር ሁኔታ"
 
+#: diagnoses/templates/diagnoses/dashboard.html:64
+#: notifications/templates/notifications/inbox.html:12
+#: notifications/templates/notifications/inbox.html:5 templates/base.html:146
+#: templates/base.html:62 templates/base.html:87
+#: users/templates/users/settings_base.html:14
+#: users/templates/users/settings_location.html:29
+#: users/templates/users/settings_notifications.html:2
+#: users/templates/users/settings_notifications.html:3
 msgid "Notifications"
 msgstr "ማሳወቂያዎች"
 
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:11
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:4
+#: expert_reviews/templates/expert_reviews/case_detail.html:4
+#: expert_reviews/templates/expert_reviews/history.html:15
+#: templates/base.html:79
 msgid "Assigned Cases"
 msgstr "የተመደቡ ጉዳዮች"
 
+#: expert_reviews/templates/expert_reviews/dashboard.html:23
+#: expert_reviews/templates/expert_reviews/history.html:11
+#: expert_reviews/templates/expert_reviews/history.html:4
+#: templates/base.html:83
 msgid "Review History"
 msgstr "የግምገማ ታሪክ"
 
+#: templates/base.html:124
 msgid "Workspace"
 msgstr "የስራ ቦታ"
 
@@ -62,32 +97,42 @@ msgstr "በመጫን ላይ..."
 msgid "Failed to load weather."
 msgstr "የአየር ሁኔታ መጫን አልተሳካም።"
 
+#: users/templates/users/welcome.html:3
 msgid "Understand Your Crop's Health"
 msgstr "የሰብልዎን ጤና ይረዱ"
 
+#: users/templates/users/welcome.html:10
 msgid "AI for healthier crops and stronger farmers"
 msgstr "አርቴፊሻል ኢንተለጀንስ ለተሻለ የሰብል ጤና"
 
+#: users/templates/users/welcome.html:16
 msgid ""
 "FarmSra AI helps farmers identify possible crop problems from a leaf photo "
 "and keep a secure history of their results."
 msgstr "FarmSra AI ገበሬዎች የሰብል ችግሮችን በፎቶ እንዲለዩ ይረዳል።"
 
+#: users/templates/users/welcome.html:20
 msgid "Create Account"
 msgstr "መለያ ይፍጠሩ"
 
+#: templates/base.html:201 users/templates/users/login.html:4
 msgid "Log in"
 msgstr "ይግቡ"
 
+#: users/templates/users/login.html:72 users/templates/users/register.html:9
+#: users/templates/users/welcome.html:23
 msgid "Log In"
 msgstr "ይግቡ"
 
+#: users/templates/users/welcome.html:29
 msgid "AI-powered insights"
 msgstr "በAI የተደገፈ ግንዛቤ"
 
+#: users/templates/users/welcome.html:33
 msgid "Saved case history"
 msgstr "የተቀመጠ ታሪክ"
 
+#: users/templates/users/welcome.html:37
 msgid "Private farmer data"
 msgstr "የግል መረጃ"
 
@@ -97,6 +142,9 @@ msgstr "እርሻዎ፣ በግልፅ።"
 msgid "Photo-based crop-health estimates for tomato, potato, and maize."
 msgstr "ለቲማቲም፣ ድንች እና በቆሎ የፎቶ ምርመራ።"
 
+#: expert_reviews/templates/expert_reviews/dashboard.html:4
+#: expert_reviews/templates/expert_reviews/history.html:4
+#: templates/base.html:126
 msgid "Expert Dashboard"
 msgstr "የባለሙያ ዳሽቦርድ"
 
@@ -112,12 +160,24 @@ msgstr "የተመደቡ ጉዳዮች"
 msgid "Date Assigned"
 msgstr "የተመደበበት ቀን"
 
+#: advisory/templates/advisory/_floating_chat.html:19
+#: advisory/templates/advisory/chat.html:18
+#: advisory/templates/advisory/library.html:19
+#: diagnoses/templates/diagnoses/case_detail.html:43
 msgid "Crop"
 msgstr "ሰብል"
 
+#: diagnoses/templates/diagnoses/dashboard.html:107
+#: diagnoses/templates/diagnoses/history.html:39
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:47
+#: expert_reviews/templates/expert_reviews/dashboard.html:92
+#: expert_reviews/templates/expert_reviews/history.html:38
 msgid "Action"
 msgstr "ድርጊት"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:4
+#: expert_reviews/templates/expert_reviews/dashboard.html:130
+#: notifications/templates/notifications/inbox.html:86
 msgid "Review Case"
 msgstr "ጉዳዩን ይገምግሙ"
 
@@ -127,15 +187,21 @@ msgstr "በአሁኑ ጊዜ ምንም የተመደበ ጉዳይ የለም።"
 msgid "A clearer view of your crop checks and what to do next."
 msgstr "ስለ ሰብልዎ የተሻለ ግንዛቤ።"
 
+#: diagnoses/templates/diagnoses/dashboard.html:95
 msgid "View all"
 msgstr "ሁሉንም ይመልከቱ"
 
+#: diagnoses/templates/diagnoses/dashboard.html:176
 msgid "Planted"
 msgstr "ተተክሏል"
 
+#: diagnoses/templates/diagnoses/dashboard.html:176
 msgid "No date"
 msgstr "ቀን የለም"
 
+#: crops/templates/crops/crop_form.html:5
+#: diagnoses/templates/diagnoses/dashboard.html:186
+#: diagnoses/templates/diagnoses/dashboard.html:23
 msgid "Register Crop"
 msgstr "ሰብል ይመዝገቡ"
 
@@ -154,6 +220,8 @@ msgstr "ምንም የተቀመጠ ምርመራ የለም"
 msgid "Your completed analyses will appear here."
 msgstr "የተጠናቀቁ ምርመራዎች እዚህ ይታያሉ።"
 
+#: crops/templates/crops/crop_detail.html:37
+#: diagnoses/templates/diagnoses/dashboard.html:20
 msgid "Start Diagnosis"
 msgstr "ምርመራ ይጀምሩ"
 
@@ -161,15 +229,18 @@ msgid ""
 "Understand your crops and revisit saved results whenever you need them."
 msgstr "ሰብሎችዎን ይረዱ እና ያስቀመጧቸውን ውጤቶች በፈለጉት ጊዜ ይጎብኙ።"
 
+#: users/templates/users/login.html:39
 msgid "Welcome Back"
 msgstr "እንኳን በደህና መጡ"
 
 msgid "Log in to continue to FarmSra AI."
 msgstr "ወደ FarmSra AI ለመቀጠል ይግቡ።"
 
+#: users/forms.py:118 users/forms.py:55 users/templates/users/login.html:52
 msgid "Email Address"
 msgstr "የኢሜል አድራሻ"
 
+#: users/forms.py:56 users/templates/users/login.html:60
 msgid "Password"
 msgstr "የይለፍ ቃል"
 
@@ -204,15 +275,19 @@ msgstr "የገበሬ መለያ · በራስ-ሰር የተመደበ"
 msgid "1 Personal details · Step 1 of 2"
 msgstr "1 የግል ዝርዝሮች · ደረጃ 1 ከ 2"
 
+#: users/forms.py:113 users/forms.py:24
 msgid "Full Name"
 msgstr "ሙሉ ስም"
 
+#: users/forms.py:57
 msgid "Confirm Password"
 msgstr "የይለፍ ቃል ያረጋግጡ"
 
 msgid "Continue"
 msgstr "ይቀጥሉ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:320
+#: expert_reviews/models.py:56
 msgid "Assigned"
 msgstr "ተመድቧል"
 
@@ -222,6 +297,9 @@ msgstr "2 የእርሻ ቦታ · ደረጃ 2 ከ 2"
 msgid "Choose Kenya or Ethiopia, then describe your farm location."
 msgstr "ኬንያን ወይም ኢትዮጵያን ይምረጡ፣ በመቀጠል የእርሻዎን ቦታ ይግለፁ።"
 
+#: weather/admin_forms.py:16 weather/location_forms.py:16
+#: weather/templates/weather/admin_location_fields.html:10
+#: weather/templates/weather/location_fields.html:17
 msgid "Country"
 msgstr "ሀገር"
 
@@ -247,7 +325,7 @@ msgid "Back"
 msgstr "ወደ ኋላ"
 
 msgid "Already have an account?"
-msgstr "አካውንት አለዎት?"
+msgstr "መለያ አለዎት?"
 
 msgid ""
 "Check current weather and forecasts to help plan your farming activities."
@@ -262,9 +340,11 @@ msgstr "ነፋስ:"
 msgid "Precip:"
 msgstr "ዝናብ:"
 
+#: weather/templates/weather/widget.html:40
 msgid "3-Day Forecast"
 msgstr "የ3 ቀናት ትንበያ"
 
+#: weather/templates/weather/widget.html:50
 msgid "Weather data provided by"
 msgstr "የአየር ሁኔታ መረጃ ምንጭ:"
 
@@ -289,60 +369,85 @@ msgstr "ለተመደቡበት ጉዳይ ፈቃድ ተሰርዟል።"
 msgid "Mark All Read"
 msgstr "ሁሉንም እንደተነበቡ ምልክት አድርግ"
 
+#: notifications/templates/notifications/inbox.html:70
 msgid "Mark Read"
 msgstr "እንደተነበበ ምልክት አድርግ"
 
+#: notifications/templates/notifications/inbox.html:95
 msgid "View Case"
 msgstr "ጉዳዩን ይመልከቱ"
 
 msgid "You have no notifications."
 msgstr "ምንም ማሳወቂያዎች የሉዎትም።"
 
+#: diagnoses/templates/diagnoses/case_detail.html:409
+#: expert_reviews/models.py:58
+#: expert_reviews/templates/expert_reviews/history.html:61
+#: notifications/models.py:11
+#: notifications/templates/notifications/inbox.html:78
 msgid "Consent Revoked"
 msgstr "ፈቃድ ተሰርዟል"
 
+#: notifications/models.py:8
 msgid "Expert Assigned"
 msgstr "ባለሙያ ተመድቧል"
 
+#: notifications/models.py:9
 msgid "Request Assigned"
 msgstr "ጥያቄ ተመድቧል"
 
+#: notifications/models.py:10
 msgid "Review Submitted"
 msgstr "ግምገማ ገብቷል"
 
+#: weather/templates/weather/options.html:3
 msgid "Multiple locations found. Please select your location:"
 msgstr "በርካታ አካባቢዎች ተገኝተዋል። እባክዎ አካባቢዎን ይምረጡ፡"
 
+#: weather/templates/weather/options.html:12
 msgid "No matching locations found."
 msgstr "ምንም የሚዛመዱ አካባቢዎች አልተገኙም።"
 
+#: weather/templates/weather/search.html:9
 msgid "Please enter a city or town name to check the weather:"
 msgstr "የአየር ሁኔታን ለመመልከት እባክዎ የከተማ ስም ያስገቡ፡"
 
+#: weather/templates/weather/options.html:15
 msgid "Search again"
 msgstr "እንደገና ፈልግ"
 
 msgid "Searching..."
 msgstr "በመፈለግ ላይ..."
 
+#: advisory/templates/advisory/library.html:15
+#: weather/templates/weather/location_fields.html:24
+#: weather/templates/weather/location_fields.html:6
+#: weather/templates/weather/search.html:13
 msgid "Search"
 msgstr "ፈልግ"
 
 msgid "Failed to search."
 msgstr "መፈለግ አልተሳካም።"
 
+#: weather/templates/weather/search.html:12
 msgid "e.g. Nairobi"
 msgstr "ለምሳሌ ናይሮቢ"
 
 msgid "your location"
 msgstr "የእርስዎ አካባቢ"
 
+#: expert_reviews/forms.py:68 expert_reviews/models.py:37 users/forms.py:162
+#: users/models.py:29
 msgid "English"
 msgstr "እንግሊዝኛ"
 
+#: expert_reviews/forms.py:68 expert_reviews/models.py:38 users/forms.py:162
+#: users/models.py:30
 msgid "Swahili"
 msgstr "ስዋሂሊ"
 
+#: expert_reviews/forms.py:68 expert_reviews/models.py:39 users/forms.py:162
+#: users/models.py:31
 msgid "Amharic"
 msgstr "አማርኛ"
 
@@ -354,6 +459,7 @@ msgstr ""
 "የሰብሌን መረጃ፣ የቅጠል ምስል፣ የ AI ግምት፣ የእርግጠኝነት መጠን፣ ምልክቶች እና አግባብነት ያለው ምክር ለግምገማ "
 "ለግብርና ባለሙያ ለማጋራት እስማማለሁ። ስሜ፣ ኢሜይሌ እና ትክክለኛ አካባቢዬ አይጋሩም።"
 
+#: expert_reviews/forms.py:12
 msgid "Explicit consent is required to request an expert review."
 msgstr "የባለሙያ ግምገማ ለመጠየቅ ግልጽ ፈቃድ ያስፈልጋል።"
 
@@ -365,6 +471,7 @@ msgstr ""
 "ለተጨማሪ ግምገማ ይህንን ጉዳይ ለግብርና ባለሙያ ማጋራት ይችላሉ። ባለሙያው የሰብልዎን ዝርዝሮች፣ ምስል እና የ AI "
 "ግምት ያያል።"
 
+#: diagnoses/templates/diagnoses/case_detail.html:395
 msgid "Request Expert Review"
 msgstr "የባለሙያ ግምገማ ጠይቅ"
 
@@ -411,6 +518,7 @@ msgid ""
 msgstr ""
 "እርግጠኝነቱ ከጊዜያዊው 70%% ገደብ በታች ነው። ሌላ ግልጽ የቅጠል ፎቶ ይሞክሩ ወይም የባለሙያ ግምገማ ይጠይቁ።"
 
+#: diagnoses/templates/diagnoses/case_detail.html:186
 msgid "Analysis could not be completed"
 msgstr "ትንታኔውን ማጠናቀቅ አልተቻለም"
 
@@ -462,6 +570,8 @@ msgstr "የባለሙያ ግምገማ"
 msgid "Status:"
 msgstr "ሁኔታ፡"
 
+#: diagnoses/templates/diagnoses/case_detail.html:337
+#: diagnoses/templates/diagnoses/case_detail.html:408
 msgid "Review by Expert"
 msgstr "በባለሙያ የተደረገ ግምገማ"
 
@@ -489,58 +599,80 @@ msgstr "ሌላ ሰብል ይመርምሩ"
 msgid "Saved Case"
 msgstr "የተቀመጠ ጉዳይ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:53
 msgid "View History"
 msgstr "ታሪክን ይመልከቱ"
 
+#: advisory/templates/advisory/chat.html:4
+#: diagnoses/templates/diagnoses/analyzing.html:29
+#: diagnoses/templates/diagnoses/case_detail.html:28
+#: diagnoses/templates/diagnoses/case_detail.html:39
+#: diagnoses/templates/diagnoses/case_detail.html:4
+#: diagnoses/templates/diagnoses/select_crop.html:28
+#: diagnoses/templates/diagnoses/upload.html:28
 msgid "Diagnosis Result"
 msgstr "የምርመራ ውጤት"
 
 msgid "Check"
 msgstr "ምርመራ"
 
+#: users/forms.py:137 users/forms.py:67
 msgid "An account with this email address already exists."
 msgstr "በዚህ የኢሜይል አድራሻ የተመዘገበ አካውንት አስቀድሞ አለ።"
 
+#: crops/forms.py:44
 msgid ""
 "Cannot change the species of a crop that has associated diagnosis cases."
 msgstr "ከተያያዙ የበሽታ ምርመራ ጉዳዮች ጋር ያለውን የሰብል ዝርያ መለወጥ አይቻልም።"
 
+#: diagnoses/forms.py:50 weather/models.py:49
 msgid "Case location"
 msgstr "የጉዳዩ አካባቢ"
 
+#: diagnoses/forms.py:48
 msgid "Describe visible changes (optional)"
 msgstr "የሚታዩ ለውጦችን ይግለጹ (አማራጭ)"
 
+#: users/forms.py:104
 msgid "Enter a valid email address and password."
 msgstr "ትክክለኛ የኢሜይል አድራሻ እና የይለፍ ቃል ያስገቡ።"
 
 msgid "Outcome and findings are required and must be valid."
 msgstr "ውጤት እና ግኝቶች ያስፈልጋሉ እንዲሁም ትክክለኛ መሆን አለባቸው።"
 
+#: crops/forms.py:52
 msgid "Planting date cannot be in the future."
 msgstr "የተዘራበት ቀን የወደፊት ሊሆን አይችልም።"
 
+#: diagnoses/forms.py:62
 msgid "Select a registered crop (optional)"
 msgstr "የተመዘገበ ሰብል ይምረጡ (አማራጭ)"
 
+#: diagnoses/forms.py:29
 msgid "The decoded image dimensions are too large."
 msgstr "የምስሉ መጠን በጣም ትልቅ ነው።"
 
+#: diagnoses/forms.py:21
 msgid "The image must be %(limit)s or smaller."
 msgstr "ምስሉ %(limit)s ወይም ከዚያ ያነሰ መሆን አለበት።"
 
+#: users/forms.py:106
 msgid "This account is inactive."
 msgstr "ይህ አካውንት ንቁ አይደለም።"
 
+#: diagnoses/forms.py:34
 msgid "Upload a valid, uncorrupted image."
 msgstr "ትክክለኛ ያልተበላሸ ምስል ይስቀሉ።"
 
+#: diagnoses/forms.py:38
 msgid "Use a JPEG, PNG, or WebP image."
 msgstr "የ JPEG፣ PNG ወይም WebP ምስል ይጠቀሙ።"
 
+#: users/forms.py:26
 msgid "I understand that AI results are estimates, not confirmed diagnoses."
 msgstr "የ AI ውጤቶች ግምቶች እንጂ የተረጋገጡ ምርመራዎች እንዳልሆኑ ተረድቻለሁ።"
 
+#: notifications/templates/notifications/inbox.html:82
 msgid "Case Reassigned"
 msgstr "ጉዳዩ በድጋሚ ተመድቧል"
 
@@ -550,18 +682,22 @@ msgstr "1. ግልጽ ፈቃድ"
 msgid "2. Human Agronomist Review"
 msgstr "2. የግብርና ባለሙያ ግምገማ"
 
+#: diagnoses/templates/diagnoses/upload.html:83
 msgid "224×224 normalized input"
 msgstr "መደበኛ የ224×224 ግቤት"
 
 msgid "3. Verified Verdict"
 msgstr "3. የተረጋገጠ ውሳኔ"
 
+#: expert_reviews/templates/expert_reviews/history.html:75
 msgid "Access Revoked"
 msgstr "መዳረሻ ተሰርዟል"
 
+#: expert_reviews/templates/expert_reviews/history.html:37
 msgid "Access Status"
 msgstr "የመዳረሻ ሁኔታ"
 
+#: diagnoses/templates/diagnoses/dashboard.html:217
 msgid ""
 "Access grounded advisory material and management practices for tomato, "
 "potato, and maize."
@@ -570,18 +706,27 @@ msgstr "ለቲማቲም፣ ድንች እና በቆሎ የተረጋገጡ የም�
 msgid "Account"
 msgstr "መለያ"
 
+#: expert_reviews/templates/expert_reviews/settings_account.html:4
+#: users/templates/users/settings_account.html:3
+#: users/templates/users/settings_base.html:12
+#: users/templates/users/settings_base.html:3
+#: users/templates/users/settings_location.html:20
 msgid "Account Details"
 msgstr "የመለያ ዝርዝሮች"
 
+#: crops/models.py:49
 msgid "Active"
 msgstr "ንቁ"
 
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:30
 msgid "Active Case Assignments"
 msgstr "ንቁ የተመደቡ ጉዳዮች"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:72
 msgid "Active Farmer Consent"
 msgstr "ንቁ የገበሬ ፈቃድ"
 
+#: expert_reviews/templates/expert_reviews/history.html:65
 msgid "Active Record"
 msgstr "ንቁ መዝገብ"
 
@@ -591,17 +736,22 @@ msgstr "አማራጭ ስልክ ቁጥር ያክሉ"
 msgid "Administrator-managed credentials"
 msgstr "በአስተዳዳሪ የሚተዳደሩ የማረጋገጫ ምስክርነቶች"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:194
 msgid ""
 "Advise on sanitation, cultural controls, or specific fungicide/pesticide "
 "treatments..."
 msgstr "ስለ እርሻ ጽዳት፣ ባህላዊ አያያዝ፣ ወይም የተወሰኑ ፀረ-ፈንገስ/ፀረ-ተባይ መድኃኒቶች ምክር ይስጡ..."
 
+#: diagnoses/templates/diagnoses/guidance.html:65
 msgid "Advisory guidance has not yet been retrieved for this case."
 msgstr "ለዚህ ጉዳይ እስካሁን የምክር መመሪያ አልተገኘም።"
 
+#: expert_reviews/models.py:120
+#: expert_reviews/templates/expert_reviews/case_detail.html:174
 msgid "Agrees with AI Prediction"
 msgstr "ከ-AI ትንበያ ጋር ይስማማል"
 
+#: diagnoses/templates/diagnoses/case_detail.html:206
 msgid "Agricultural Advisory Guidance"
 msgstr "የግብርና ምክር መመሪያ"
 
@@ -614,12 +764,16 @@ msgstr "የግብርና ባለሙያ · ሙያዊ መገለጫ"
 msgid "Agricultural Expert · read only"
 msgstr "የግብርና ባለሙያ · ተነባቢ ብቻ"
 
+#: diagnoses/templates/diagnoses/experts.html:4
+#: diagnoses/templates/diagnoses/experts.html:9 templates/base.html:54
 msgid "Agricultural Experts"
 msgstr "የግብርና ባለሙያዎች"
 
+#: diagnoses/templates/diagnoses/dashboard.html:215
 msgid "Agricultural Knowledge"
 msgstr "የግብርና ዕውቀት"
 
+#: expert_reviews/templates/expert_reviews/dashboard.html:13
 msgid "Agricultural Specialist Workspace"
 msgstr "የግብርና ባለሙያ የሥራ ቦታ"
 
@@ -631,9 +785,11 @@ msgstr ""
 "የግብርና ምክሮች እና የአየር ሁኔታ ምልከታዎች በክልሉ የኤክስቴንሽን አሰራር መሰረት መደበኛ የሜትሪክ መለኪያዎችን "
 "(°C፣ ሚሜ ዝናብ፣ ኪሜ/ሰ ነፋስ) ይጠቀማሉ።"
 
+#: diagnoses/templates/diagnoses/guidance.html:49
 msgid "Agronomic Recommendations & Management"
 msgstr "የአግሮኖሚ ምክሮች እና አስተዳደር"
 
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:12
 msgid ""
 "All crop cases currently routed to your queue for secondary diagnostic "
 "assessment."
@@ -648,43 +804,60 @@ msgstr ""
 "ሁሉም የአሰራር ዝመናዎች በቀጥታ ወደ እርስዎ የተረጋገጠ የመተግበሪያ ማሳወቂያ ሳጥን ይደርሳሉ። አስተዳዳሪ የፈቀዱትን "
 "ጉዳይ ለግብርና ባለሙያ ሲመድብ ወይም ባለሙያው የተጠናቀቀውን የግምገማ ግኝት ሲያቀርብ አፋጣኝ ማንቂያዎችን ያገኛሉ።"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:175
 msgid "Alternative Assessment (Different Disease/Pest)"
 msgstr "ተለዋጭ ግምገማ (የተለየ በሽታ/ተባይ)"
 
+#: notifications/templates/notifications/inbox.html:49
 msgid "An expert has completed their review of your crop case."
 msgstr "አንድ ባለሙያ የእርስዎን የሰብል ጉዳይ ግምገማ አጠናቅቋል።"
 
+#: diagnoses/templates/diagnoses/analyzing.html:77
 msgid ""
 "Analysis has been running longer than expected. You can restart the process."
 msgstr "ትንታኔው ከተጠበቀው በላይ ረጅም ጊዜ ወስዷል። ሂደቱን እንደገና ማስጀመር ይችላሉ።"
 
+#: diagnoses/templates/diagnoses/analyzing.html:51
 msgid "Analysis in Progress..."
 msgstr "ትንታኔ በሂደት ላይ..."
 
+#: diagnoses/templates/diagnoses/case_detail.html:192
 msgid "Analysis is still pending"
 msgstr "ትንታኔ አሁንም በመጠባበቅ ላይ ነው"
 
+#: diagnoses/templates/diagnoses/upload.html:160
 msgid "Analyze Leaf Photo"
 msgstr "የቅጠል ፎቶን ይመርምሩ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:125
 msgid "Analyzed Leaf Specimen"
 msgstr "የተመረመረ የቅጠል ናሙና"
 
+#: diagnoses/templates/diagnoses/analyzing.html:24
+#: diagnoses/templates/diagnoses/analyzing.html:5
+#: diagnoses/templates/diagnoses/case_detail.html:23
+#: diagnoses/templates/diagnoses/select_crop.html:23
+#: diagnoses/templates/diagnoses/upload.html:23
 msgid "Analyzing"
 msgstr "በመተንተን ላይ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:162
 msgid "Architecture"
 msgstr "የስርዓት አርክቴክቸር"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:170
 msgid "Assessment Outcome"
 msgstr "የግምገማ ውጤት"
 
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:45
+#: expert_reviews/templates/expert_reviews/dashboard.html:90
 msgid "Assigned On"
 msgstr "የተመደበበት ቀን"
 
 msgid "Assigned, consented cases only · Tomato, Maize, Potato"
 msgstr "የተመደቡ እና የተፈቀዱ ጉዳዮች ብቻ · ቲማቲም፣ በቆሎ፣ ድንች"
 
+#: diagnoses/templates/diagnoses/upload.html:97
 msgid ""
 "Associate this analysis with one of your registered crops or note field "
 "observations."
@@ -700,33 +873,45 @@ msgstr ""
 "ስልጣን የተሰጣቸው የኤክስቴንሽን ባለሙያዎች የቅጠሉን ምስል፣ የ-ML ትንበያ እርግጠኝነት እና የታዩትን ምልክቶች "
 "በተናጠል ይመረምራሉ።"
 
+#: advisory/templates/advisory/chat.html:13
+#: diagnoses/templates/diagnoses/guidance.html:35
 msgid "Back to Case"
 msgstr "ወደ ጉዳዩ ተመለስ"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:22
 msgid "Back to Cases"
 msgstr "ወደ ጉዳዮች ተመለስ"
 
+#: diagnoses/templates/diagnoses/upload.html:157
 msgid "Back to Crops"
 msgstr "ወደ ሰብሎች ተመለስ"
 
+#: diagnoses/templates/diagnoses/upload.html:71
 msgid "Browse Files"
 msgstr "ፋይሎችን ፈልግ"
 
+#: diagnoses/templates/diagnoses/dashboard.html:220
 msgid "Browse Guidance Library"
 msgstr "የመመሪያ ቤተ-መጽሐፍትን ፈልግ"
 
+#: diagnoses/templates/diagnoses/experts.html:65
 msgid "Browse Saved Diagnoses"
-msgstr "የተቀመጡ ምርመራዎችን ፈልግ"
+msgstr "የተቀመጡ የምርመራ ውጤቶችን ያስሱ"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:15
 msgid "Case Diagnostic Review"
 msgstr "የጉዳይ ምርመራ ግምገማ"
 
+#: diagnoses/templates/diagnoses/upload.html:121
 msgid "Case Location"
 msgstr "የጉዳይ ቦታ"
 
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:42
+#: expert_reviews/templates/expert_reviews/dashboard.html:87
 msgid "Case Reference & Crop"
 msgstr "የጉዳይ መለያ እና ሰብል"
 
+#: diagnoses/templates/diagnoses/guidance.html:121
 msgid ""
 "Case-specific guidance retrieves verbatim excerpts from embedded regional "
 "agronomic publications using Chroma vector search, providing genuine "
@@ -735,6 +920,7 @@ msgstr ""
 "ለጉዳዩ የተለየ መመሪያ የ-Chroma ቬክተር ፍለጋን በመጠቀም ከክልላዊ የአግሮኖሚ ህትመቶች ትክክለኛ ጥቅሶችን ያወጣል፤"
 " ይህም ያለ ሞዴል ቅዠት ትክክለኛ ማስረጃዎችን ያቀርባል።"
 
+#: expert_reviews/templates/expert_reviews/dashboard.html:71
 msgid "Cases Awaiting Your Assessment"
 msgstr "የእርስዎን ግምገማ የሚጠብቁ ጉዳዮች"
 
@@ -746,42 +932,54 @@ msgstr ""
 "ጉዳዮች በጭራሽ በራስ-ሰር አይሰራጩም። ለእያንዳንዱ ጉዳይ ሊሰረዝ የሚችል ፈቃድ በግልጽ ይሰጣሉ። የእርስዎ ስም፣ ኢሜይል"
 " እና ትክክለኛ የእርሻ መጋጠሚያዎች የግል እንደሆኑ ይቆያሉ።"
 
+#: diagnoses/templates/diagnoses/upload.html:42
 msgid "Change Crop"
 msgstr "ሰብል ቀይር"
 
 msgid "Check Weather Forecast"
 msgstr "የአየር ሁኔታ ትንበያን ይመልከቱ"
 
+#: diagnoses/templates/diagnoses/select_crop.html:35
 msgid ""
 "Choose the crop you want to analyze today. Deep learning models are trained "
 "exclusively on these species."
 msgstr ""
 "ዛሬ ሊተነትኑት የሚፈልጉትን ሰብል ይምረጡ። ጥልቅ የመማሪያ ሞዴሎች የሰለጠኑት በእነዚህ ዝርያዎች ላይ ብቻ ነው።"
 
+#: diagnoses/templates/diagnoses/guidance.html:53
 msgid "Chroma RAG Grounded"
 msgstr "በChroma RAG የተደገፈ"
 
+#: diagnoses/templates/diagnoses/analyzing.html:51
 msgid "Classifying Leaf Health..."
 msgstr "የቅጠል ጤናን በመመደብ ላይ..."
 
+#: diagnoses/templates/diagnoses/upload.html:68
 msgid "Click to upload or drag & drop leaf photo"
 msgstr "የቅጠል ፎቶ ለመስቀል ጠቅ ያድርጉ ወይም ጎትተው ያስቀምጡ"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:146
 msgid "Clinical Findings"
-msgstr "ክሊኒካዊ ግኝቶች"
+msgstr "የሰብል ምርመራ ግኝቶች"
 
+#: diagnoses/templates/diagnoses/case_detail.html:343
 msgid "Clinical Findings & Observations"
-msgstr "ክሊኒካዊ ግኝቶች እና ምልከታዎች"
+msgstr "የሰብል ምርመራ ግኝቶችና ምልከታዎች"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:141
 msgid "Completed Assessment"
 msgstr "የተጠናቀቀ ግምገማ"
 
+#: expert_reviews/templates/expert_reviews/dashboard.html:47
 msgid "Completed Reviews"
 msgstr "የተጠናቀቁ ግምገማዎች"
 
+#: diagnoses/templates/diagnoses/dashboard.html:105
+#: expert_reviews/templates/expert_reviews/dashboard.html:89
 msgid "Confidence"
 msgstr "እርግጠኝነት"
 
+#: diagnoses/templates/diagnoses/case_detail.html:173
 #, python-format
 msgid ""
 "Confidence is below the provisional %(confidence_threshold_percent)s%% "
@@ -794,51 +992,66 @@ msgstr ""
 msgid "Confirm new password"
 msgstr "አዲሱን የይለፍ ቃል ያረጋግጡ"
 
+#: diagnoses/templates/diagnoses/experts.html:58
 msgid "Consented"
 msgstr "ፈቃድ ተሰጥቷል"
 
+#: diagnoses/templates/diagnoses/case_detail.html:193
 msgid "Continue Analysis"
 msgstr "ትንታኔውን ይቀጥሉ"
 
 msgid "Continue to Farm Location"
 msgstr "ወደ እርሻ ቦታ ይቀጥሉ"
 
+#: users/templates/users/login.html:78 users/templates/users/register.html:4
+#: users/templates/users/register.html:8
 msgid "Create Farmer Account"
 msgstr "የገበሬ መለያ ፍጠር"
 
+#: expert_reviews/templates/expert_reviews/history.html:35
 msgid "Crop & Case"
 msgstr "ሰብል እና ጉዳይ"
 
+#: diagnoses/templates/diagnoses/dashboard.html:103
 msgid "Crop & Case Ref"
 msgstr "የሰብል እና ጉዳይ መለያ"
 
+#: diagnoses/templates/diagnoses/history.html:34
 msgid "Crop & Case Reference"
 msgstr "የሰብል እና ጉዳይ መለያ"
 
+#: diagnoses/templates/diagnoses/upload.html:94
 msgid "Crop Context"
 msgstr "የሰብል አውድ"
 
+#: expert_reviews/templates/expert_reviews/history.html:52
 msgid "Crop Data Hidden"
 msgstr "የሰብል መረጃ ተደብቋል"
 
+#: diagnoses/templates/diagnoses/case_detail.html:39
 msgid "Crop Health Case"
 msgstr "የሰብል ጤና ጉዳይ"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:69
 msgid "Crop Leaf Specimen"
 msgstr "የሰብል ቅጠል ናሙና"
 
+#: diagnoses/templates/diagnoses/dashboard.html:161
 msgid "Crops currently monitored across your fields."
 msgstr "በአሁኑ ጊዜ በእርሻዎ ውስጥ ክትትል የሚደረግባቸው ሰብሎች።"
 
 msgid "Current password"
 msgstr "የአሁኑ የይለፍ ቃል"
 
+#: diagnoses/templates/diagnoses/dashboard.html:106
 msgid "Date"
 msgstr "ቀን"
 
+#: diagnoses/templates/diagnoses/history.html:37
 msgid "Date & Time"
 msgstr "ቀን እና ሰዓት"
 
+#: expert_reviews/templates/expert_reviews/history.html:34
 msgid "Date Reviewed"
 msgstr "የተገመገመበት ቀን"
 
@@ -850,6 +1063,7 @@ msgstr "ነባሪው የተመዘገበው የእርሻ ቦታዎ ነው። ና�
 msgid "Demo workspace · fictional cases and professional profiles"
 msgstr "የሙከራ ቦታ · ምናባዊ ጉዳዮች እና ሙያዊ መገለጫዎች"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:186
 msgid ""
 "Detail visible lesion characteristics, leaf margins, tissue discoloration, "
 "and diagnostic rationale..."
@@ -857,20 +1071,24 @@ msgstr ""
 "የሚታዩትን የቁስል ባህሪያት፣ የቅጠል ጫፎች፣ የህብረ ህዋሳት ቀለም መቀየር እና የምርመራ ምክንያቶችን በዝርዝር "
 "ያብራሩ..."
 
+#: diagnoses/templates/diagnoses/guidance.html:14
 msgid "Detailed Agricultural Guidance"
 msgstr "ዝርዝር የግብርና መመሪያ"
 
+#: diagnoses/templates/diagnoses/guidance.html:4 templates/base.html:50
 msgid "Detailed Guidance"
 msgstr "ዝርዝር መመሪያ"
 
 msgid "Details"
 msgstr "ዝርዝሮች"
 
+#: diagnoses/templates/diagnoses/select_crop.html:79
 msgid ""
 "Detects cercospora leaf spot (gray leaf spot), common rust, northern leaf "
 "blight, and healthy foliage."
 msgstr "የሰርኮስፖራ ቅጠል ነጠብጣብ፣ የተለመደ ዝገት፣ የሰሜን ቅጠል አረቄ እና ጤናማ ቅጠሎችን ይለያል።"
 
+#: diagnoses/templates/diagnoses/select_crop.html:101
 msgid ""
 "Detects early blight (Alternaria solani), late blight (Phytophthora "
 "infestans), and healthy leaves."
@@ -878,6 +1096,7 @@ msgstr ""
 "የቅድመ አረቄ (Alternaria solani)፣ የዘግይቶ አረቄ (Phytophthora infestans) እና ጤናማ "
 "ቅጠሎችን ይለያል።"
 
+#: diagnoses/templates/diagnoses/select_crop.html:57
 msgid ""
 "Detects early blight, late blight, leaf mold, bacterial spot, target spot, "
 "mosaic virus, and yellow leaf curl."
@@ -885,18 +1104,25 @@ msgstr ""
 "የቅድመ አረቄ፣ የዘግይቶ አረቄ፣ የቅጠል ሻጋታ፣ የባክቴሪያ ነጠብጣብ፣ ታርጌት ስፖት፣ ሞዛይክ ቫይረስ እና ቢጫ ቅጠል "
 "መጠቅለልን ይለያል።"
 
+#: crops/templates/crops/crop_list.html:25
 msgid "Diagnose"
 msgstr "መርምር"
 
+#: diagnoses/templates/diagnoses/dashboard.html:104
 msgid "Diagnosis"
 msgstr "ምርመራ"
 
+#: diagnoses/templates/diagnoses/experts.html:53
+#: diagnoses/templates/diagnoses/history.html:11
+#: diagnoses/templates/diagnoses/history.html:4 templates/base.html:58
 msgid "Diagnosis History"
 msgstr "የምርመራ ታሪክ"
 
+#: diagnoses/templates/diagnoses/history.html:35
 msgid "Diagnostic Verdict"
 msgstr "የምርመራ ውሳኔ"
 
+#: users/templates/users/login.html:77
 msgid "Don't have an account yet?"
 msgstr "እስካሁን መለያ የለዎትም?"
 
@@ -906,20 +1132,24 @@ msgstr "ምስራቅ ሸዋ / ምዕራብ ሸዋ / አርሲ · በአስተዳ
 msgid "Email address"
 msgstr "የኢሜይል አድራሻ"
 
+#: users/templates/users/login.html:16
 msgid "Empowering farmers across East Africa with AI diagnostics."
 msgstr "በምስራቅ አፍሪካ የሚገኙ አርሶ አደሮችን በ-AI ምርመራ ማብቃት።"
 
 msgid "Enter current password"
 msgstr "የአሁኑን የይለፍ ቃል ያስገቡ"
 
+#: diagnoses/templates/diagnoses/analyzing.html:54
 msgid ""
 "Evaluating leaf pigmentation, lesion patterns, and structural anomalies "
 "against trained MobileNetV2 models."
 msgstr "የቅጠል ቀለም፣ የቁስል ቅጦች እና መዋቅራዊ ችግሮችን በሰለጠኑ የ-MobileNetV2 ሞዴሎች መገምገም።"
 
+#: diagnoses/templates/diagnoses/case_detail.html:178
 msgid "Evaluation notice"
 msgstr "የግምገማ ማስታወቂያ"
 
+#: diagnoses/templates/diagnoses/guidance.html:17
 msgid ""
 "Evidence-backed management practices, biological controls, and research "
 "literature for East African crops."
@@ -927,8 +1157,9 @@ msgstr ""
 "ለተረጋገጡ ማስረጃዎች የተደገፉ የአስተዳደር ልምዶች፣ ባዮሎጂካል ቁጥጥሮች እና የምርምር ጽሑፎች ለምስራቅ አፍሪካ "
 "ሰብሎች።"
 
+#: expert_reviews/templates/expert_reviews/history.html:36
 msgid "Expert Outcome Verdict"
-msgstr "የባለሙያ ውጤት ውሳኔ"
+msgstr "የባለሙያ ግምገማ ውጤት"
 
 msgid "Expert Review Updates"
 msgstr "የባለሙያ ግምገማ ዝመናዎች"
@@ -939,9 +1170,16 @@ msgstr "የባለሙያ የሥራ ቦታ"
 msgid "Extension Services & Clinical Verification"
 msgstr "የኤክስቴንሽን አገልግሎቶች እና ሙያዊ ማረጋገጫ"
 
+#: diagnoses/templates/diagnoses/dashboard.html:76
+#: users/templates/users/settings_location.html:23
+#: users/templates/users/settings_location.html:4
+#: weather/templates/weather/location_fields.html:27
+#: weather/templates/weather/location_picker.html:13
+#: weather/templates/weather/location_picker.html:3
 msgid "Farm Location"
 msgstr "የእርሻ ቦታ"
 
+#: diagnoses/templates/diagnoses/select_crop.html:113
 msgid ""
 "FarmSra AI is strictly calibrated for tomato, potato, and maize. Uploading "
 "other crops or non-leaf photos will lead to invalid diagnostic inferences."
@@ -949,18 +1187,24 @@ msgstr ""
 "FarmSra AI ለቲማቲም፣ ድንች እና በቆሎ ብቻ በጥብቅ የተስተካከለ ነው። ሌሎች ሰብሎችን ወይም ቅጠል ያልሆኑ "
 "ፎቶዎችን መስቀል ልክ ያልሆነ የምርመራ ውጤት ያስከትላል።"
 
+#: users/templates/users/settings_base.html:6
+#: users/templates/users/settings_location.html:10
 msgid "Farmer Settings"
 msgstr "የገበሬው ቅንብሮች"
 
+#: diagnoses/templates/diagnoses/dashboard.html:10
 msgid "Farmer Workspace"
 msgstr "የገበሬ የሥራ ቦታ"
 
+#: notifications/templates/notifications/inbox.html:51
 msgid "Farmer revoked consent for this assigned case."
 msgstr "ገበሬው ለዚህ የተመደበ ጉዳይ ፈቃዱን ሰርዟል።"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:82
 msgid "Farmer's Observed Symptoms"
 msgstr "በገበሬው የታዩ ምልክቶች"
 
+#: expert_reviews/templates/expert_reviews/dashboard.html:74
 msgid ""
 "Farmer-consented cases assigned by administrator to your specialist queue."
 msgstr "በገበሬ የተፈቀዱ እና በአስተዳዳሪ ወደ እርስዎ የባለሙያ ወረፋ የተመደቡ ጉዳዮች።"
@@ -969,6 +1213,7 @@ msgid ""
 "Farmers and verified agricultural experts access their workspaces here."
 msgstr "አርሶ አደሮች እና የተረጋገጡ የግብርና ባለሙያዎች የሥራ ቦታቸውን እዚህ ያገኛሉ።"
 
+#: diagnoses/templates/diagnoses/case_detail.html:212
 msgid "Full Guidance View"
 msgstr "ሙሉ የመመሪያ እይታ"
 
@@ -980,12 +1225,15 @@ msgid ""
 "this diagnosis."
 msgstr "ለዚህ ምርመራ የተዘጋጁ የግብርና ምክሮችን እና የተረጋገጡ ህክምናዎችን ያመንጩ።"
 
+#: users/templates/users/settings_notifications.html:7
 msgid "Go to Notification Inbox"
 msgstr "ወደ ማሳወቂያ ሳጥን ይሂዱ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:207
 msgid "Grounded evidence retrieved from regional research literature"
 msgstr "ከክልላዊ የምርምር ጽሑፎች የተገኘ ተጨባጭ ማስረጃ"
 
+#: diagnoses/templates/diagnoses/guidance.html:27
 msgid "Grounded to Saved Case"
 msgstr "ከተቀመጠው ጉዳይ ጋር የተገናኘ"
 
@@ -999,12 +1247,15 @@ msgstr ""
 "ከተረጋገጠ የግብርና ባለሙያ ጋር ለመጋራት ግልጽ፣ ሊሰረዝ የሚችል ፈቃድ እሰጣለሁ። ይህንን ፈቃድ በማንኛውም ጊዜ መሰረዝ"
 " እንደምችል ተረድቻለሁ።"
 
+#: users/templates/users/settings_notifications.html:4
 msgid "In-App Notification Center"
 msgstr "የመተግበሪያ ውስጥ ማሳወቂያ ማዕከል"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:176
 msgid "Inconclusive (Image quality/symptoms ambiguous)"
 msgstr "ያልተረጋገጠ (የምስል ጥራት/ምልክቶች ግልጽ አይደሉም)"
 
+#: diagnoses/templates/diagnoses/history.html:59
 msgid "Inference Failed"
 msgstr "ስሌቱ አልተሳካም"
 
@@ -1019,12 +1270,15 @@ msgstr "የበይነገጽ ቋንቋ"
 msgid "Keep your contact information up to date and protect your account."
 msgstr "የመገኛ አድራሻዎን ወቅታዊ ያድርጉ እና መለያዎን ይጠብቁ።"
 
+#: diagnoses/templates/diagnoses/guidance.html:11
 msgid "Knowledge Library & RAG Advisory"
 msgstr "የዕውቀት ቤተ-መጽሐፍት እና የ-RAG ምክር"
 
+#: diagnoses/templates/diagnoses/upload.html:54
 msgid "Leaf Photograph"
 msgstr "የቅጠል ፎቶግራፍ"
 
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:23
 msgid ""
 "Leaf images and case parameters are accessible only while active farmer "
 "consent remains in place. Unauthorized sharing is strictly prohibited."
@@ -1032,27 +1286,41 @@ msgstr ""
 "የቅጠል ምስሎች እና የጉዳይ መለኪያዎች የሚደርሱት ንቁ የገበሬ ፈቃድ እስካለ ድረስ ብቻ ነው። ያለፈቃድ ማጋራት በጥብቅ "
 "የተከለከለ ነው።"
 
+#: diagnoses/templates/diagnoses/analyzing.html:61
 msgid "Leaf input normalized to 224×224 RGB [0–255]"
 msgstr "የቅጠል ግቤት ወደ 224×224 RGB [0–255] ተስተካክሏል"
 
+#: diagnoses/templates/diagnoses/upload.html:102
 msgid "Link to registered crop"
 msgstr "ከተመዘገበ ሰብል ጋር ያገናኙ"
 
+#: diagnoses/templates/diagnoses/upload.html:84
 msgid "Local server inference"
 msgstr "በአካባቢው አገልጋይ ላይ የሚደረግ ስሌት"
 
+#: crops/templates/crops/crop_detail.html:18
+#: diagnoses/templates/diagnoses/case_detail.html:42
+#: expert_reviews/templates/expert_reviews/case_detail.html:18
+#: weather/admin_forms.py:18 weather/geography_views.py:26
+#: weather/templates/weather/admin_location_fields.html:2
 msgid "Location"
 msgstr "ቦታ"
 
+#: advisory/templates/advisory/_floating_chat.html:23 crops/models.py:46
+#: diagnoses/models.py:26 diagnoses/templates/diagnoses/select_crop.html:67
+#: diagnoses/templates/diagnoses/select_crop.html:74
 msgid "Maize"
 msgstr "በቆሎ"
 
+#: diagnoses/templates/diagnoses/guidance.html:96
 msgid "Maize Pathologies"
 msgstr "የበቆሎ በሽታዎች"
 
+#: diagnoses/templates/diagnoses/dashboard.html:163
 msgid "Manage"
 msgstr "ያስተዳድሩ"
 
+#: users/templates/users/settings_location.html:11
 msgid ""
 "Manage personal credentials, registered farm location, and application "
 "preferences."
@@ -1071,90 +1339,119 @@ msgstr "የተመዘገቡ እርሻዎችዎን ያስተዳድሩ፣ የተዘ
 msgid "Managed by organization admin."
 msgstr "በድርጅቱ አስተዳዳሪ የሚተዳደር።"
 
+#: notifications/templates/notifications/inbox.html:19
 msgid "Mark All as Read"
 msgstr "ሁሉንም እንደተነበቡ ምልክት አድርግ"
 
 msgid "Measurement Units: Metric"
 msgstr "የመለኪያ አሃዶች፦ ሜትሪክ"
 
+#: diagnoses/templates/diagnoses/analyzing.html:65
 msgid "MobileNetV2 feature extraction & probability calculation"
 msgstr "የ-MobileNetV2 ባህሪያት ማውጣት እና የእድል ስሌት"
 
+#: diagnoses/templates/diagnoses/case_detail.html:163
+#: expert_reviews/templates/expert_reviews/case_detail.html:109
 msgid "Model"
 msgstr "ሞዴል"
 
+#: advisory/templates/advisory/chat.html:20
+#: diagnoses/templates/diagnoses/guidance.html:31
+#: diagnoses/templates/diagnoses/history.html:36
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:44
+#: expert_reviews/templates/expert_reviews/case_detail.html:99
 msgid "Model Confidence"
 msgstr "የሞዴል እርግጠኝነት"
 
+#: diagnoses/templates/diagnoses/case_detail.html:145
 msgid "Model Prediction Confidence"
 msgstr "የሞዴል ትንበያ እርግጠኝነት"
 
+#: diagnoses/templates/diagnoses/case_detail.html:178
 msgid ""
 "Model confidence represents probabilistic classification certainty, never "
 "disease severity in the field."
 msgstr "የሞዴል እርግጠኝነት የእድል ምደባ እርግጠኝነትን እንጂ በመስክ ውስጥ የበሽታውን ክብደት በጭራሽ አይወክልም።"
 
+#: diagnoses/templates/diagnoses/analyzing.html:98
 msgid ""
 "Model inference is computed locally on the server without sending private "
 "crop photographs to external third-party clouds."
 msgstr ""
 "የሞዴል ስሌት የሚከናወነው የግል የሰብል ፎቶዎችን ወደ ውጭ የደመና አገልጋዮች ሳይልክ በአካባቢው አገልጋይ ላይ ነው።"
 
+#: diagnoses/templates/diagnoses/dashboard.html:15
 msgid ""
 "Monitor your crops, analyze leaf health with AI, and access localized "
 "agricultural guidance."
 msgstr "ሰብሎችዎን ይከታተሉ፣ የቅጠል ጤናን በ-AI ይተንትኑ እና አካባቢያዊ የግብርና መመሪያዎችን ያግኙ።"
 
+#: expert_reviews/models.py:123
+#: expert_reviews/templates/expert_reviews/case_detail.html:177
 msgid "More Information Needed"
 msgstr "ተጨማሪ መረጃ ያስፈልጋል"
 
+#: users/templates/users/login.html:25
 msgid "Multi-lingual guidance in English, Amharic & Swahili"
 msgstr "የብዙ ቋንቋ መመሪያ በእንግሊዝኛ፣ አማርኛ እና ስዋሂሊ"
 
+#: diagnoses/templates/diagnoses/dashboard.html:229
 msgid "Need Expert Review?"
 msgstr "የባለሙያ ግምገማ ይፈልጋሉ?"
 
+#: diagnoses/templates/diagnoses/case_detail.html:56
 msgid "New Check"
 msgstr "አዲስ ምርመራ"
 
+#: diagnoses/templates/diagnoses/history.html:15
 msgid "New Diagnosis"
 msgstr "አዲስ ምርመራ"
 
 msgid "New password"
 msgstr "አዲስ የይለፍ ቃል"
 
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:98
 msgid "No assigned cases"
 msgstr "የተመደቡ ጉዳዮች የሉም"
 
+#: expert_reviews/templates/expert_reviews/history.html:88
 msgid "No completed reviews yet"
 msgstr "እስካሁን የተጠናቀቁ ግምገማዎች የሉም"
 
+#: diagnoses/templates/diagnoses/dashboard.html:147
 msgid "No crop checks recorded yet"
 msgstr "እስካሁን የተመዘገቡ የሰብል ምርመራዎች የሉም"
 
 msgid "No crops registered yet"
 msgstr "እስካሁን የተመዘገቡ ሰብሎች የሉም"
 
+#: notifications/templates/notifications/inbox.html:108
 msgid "No notifications"
 msgstr "ምንም ማሳወቂያዎች የሉም"
 
+#: expert_reviews/templates/expert_reviews/dashboard.html:143
 msgid "No pending assignments"
 msgstr "ምንም በመጠባበቅ ላይ ያሉ ምደባዎች የሉም"
 
+#: diagnoses/templates/diagnoses/history.html:96
 msgid "No saved diagnoses yet"
-msgstr "እስካሁን የተቀመጡ ምርመራዎች የሉም"
+msgstr "እስካሁን የተቀመጡ የምርመራ ውጤቶች የሉም"
 
 msgid "Notification Delivery"
 msgstr "የማሳወቂያ አቀራረብ"
 
+#: diagnoses/templates/diagnoses/upload.html:110
 msgid "Observed Symptoms & Notes"
 msgstr "የታዩ ምልክቶች እና ማስታወሻዎች"
 
+#: expert_reviews/templates/expert_reviews/history.html:89
 msgid ""
 "Once you assess assigned cases, they will be archived here in your permanent"
 " clinical audit log."
-msgstr "የተመደቡትን ጉዳዮች ከገመገሙ በኋላ፣ በቋሚ ክሊኒካዊ የኦዲት ምዝግብ ማስታወሻዎ ውስጥ እዚህ ይቀመጣሉ።"
+msgstr "የተመደቡልዎትን ጉዳዮች ከገመገሙ በኋላ፣ እዚህ በቋሚ የሰብል ግምገማ ታሪክዎ ውስጥ ይቀመጣሉ።"
 
+#: diagnoses/templates/diagnoses/history.html:83
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:85
 msgid "Open Case"
 msgstr "ጉዳዩን ክፈት"
 
@@ -1164,9 +1461,11 @@ msgstr "ከተረጋገጠ የግብርና ባለሙያ አማራጭ ግምገ�
 msgid "Oromia · authorized service areas"
 msgstr "ኦሮሚያ · የተፈቀዱ የአገልግሎት አካባቢዎች"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:135
 msgid "Outcome Verdict"
 msgstr "የውጤት ውሳኔ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:169
 msgid "Outside disease scope"
 msgstr "ከበሽታው ወሰን ውጭ"
 
@@ -1178,12 +1477,15 @@ msgid ""
 "administrators."
 msgstr "የባለሙያ መለያዎች የይለፍ ቃል ምስክርነቶች በተቋሙ አስተዳዳሪዎች ይተዳደራሉ።"
 
+#: expert_reviews/templates/expert_reviews/dashboard.html:35
 msgid "Pending Review"
 msgstr "ግምገማ በመጠባበቅ ላይ"
 
+#: diagnoses/templates/diagnoses/history.html:97
 msgid "Perform a leaf analysis to record your first crop health case."
 msgstr "የመጀመሪያውን የሰብል ጤና ጉዳይ ለመመዝገብ የቅጠል ትንታኔ ያካሂዱ።"
 
+#: expert_reviews/templates/expert_reviews/history.html:12
 msgid ""
 "Permanent record of your submitted specialist evaluations, outcomes, and "
 "findings."
@@ -1195,19 +1497,26 @@ msgstr "የግል ዝርዝሮች"
 msgid "Phone number (optional)"
 msgstr "ስልክ ቁጥር (አማራጭ)"
 
+#: users/templates/users/welcome.html:47
 msgid ""
 "Photo-based crop-health estimates calibrated with agricultural research."
 msgstr "በግብርና ምርምር የተስተካከሉ በፎቶ ላይ የተመሰረቱ የሰብል ጤና ግምቶች።"
 
+#: crops/templates/crops/crop_list.html:19
 msgid "Planting date not recorded"
 msgstr "የተዘራበት ቀን አልተመዘገበም"
 
+#: advisory/templates/advisory/_floating_chat.html:22 crops/models.py:45
+#: diagnoses/models.py:25 diagnoses/templates/diagnoses/select_crop.html:89
+#: diagnoses/templates/diagnoses/select_crop.html:96
 msgid "Potato"
 msgstr "ድንች"
 
+#: diagnoses/templates/diagnoses/guidance.html:108
 msgid "Potato Pathologies"
 msgstr "የድንች በሽታዎች"
 
+#: diagnoses/templates/diagnoses/upload.html:146
 msgid ""
 "Predictions represent probabilistic model confidences, never certified "
 "diagnoses. Always verify with an agricultural expert before applying "
@@ -1216,33 +1525,45 @@ msgstr ""
 "ትንበያዎች የሞዴል እርግጠኝነትን ያመለክታሉ እንጂ የተረጋገጡ ምርመራዎች አይደሉም። የኬሚካል ሕክምናዎችን ከመተግበሩ "
 "በፊት ሁልጊዜ ከግብርና ባለሙያ ጋር ያረጋግጡ።"
 
+#: users/templates/users/settings_base.html:13
+#: users/templates/users/settings_location.html:26
+#: users/templates/users/settings_preferences.html:2
+#: users/templates/users/settings_preferences.html:3
 msgid "Preferences"
 msgstr "ምርጫዎች"
 
+#: diagnoses/templates/diagnoses/case_detail.html:403
 msgid "Prior Revoked Reviews"
 msgstr "ቀደም ሲል የተሰረዙ ግምገማዎች"
 
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:23
 msgid "Privacy Protocol"
 msgstr "የግላዊነት ፕሮቶኮል"
 
+#: diagnoses/templates/diagnoses/case_detail.html:310
 msgid "Professional Agricultural Review"
 msgstr "ሙያዊ የግብርና ግምገማ"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:118
 msgid "Professional Assessment"
 msgstr "ሙያዊ ግምገማ"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:184
 msgid "Professional Findings & Rationale"
 msgstr "ሙያዊ ግኝቶች እና ማብራሪያ"
 
+#: expert_reviews/templates/expert_reviews/settings_account.html:9
 msgid "Professional Information"
 msgstr "ሙያዊ መረጃ"
 
 msgid "Profile information"
 msgstr "የመገለጫ መረጃ"
 
+#: diagnoses/templates/diagnoses/upload.html:85
 msgid "Protected private storage"
 msgstr "ደህንነቱ የተጠበቀ የግል ማከማቻ"
 
+#: diagnoses/templates/diagnoses/guidance.html:119
 msgid "RAG Integration Note"
 msgstr "የ-RAG ውህደት ማስታወሻ"
 
@@ -1252,21 +1573,27 @@ msgstr "አዲሱን የይለፍ ቃል እንደገና ያስገቡ"
 msgid "Read only"
 msgstr "ተነባቢ ብቻ"
 
+#: users/templates/users/login.html:21
 msgid "Real-time crop leaf disease analysis"
 msgstr "የእውነተኛ ጊዜ የሰብል ቅጠል በሽታ ትንተና"
 
+#: diagnoses/templates/diagnoses/dashboard.html:92
 msgid "Recent Health Checks"
 msgstr "የቅርብ ጊዜ የጤና ምርመራዎች"
 
+#: diagnoses/templates/diagnoses/case_detail.html:349
+#: expert_reviews/templates/expert_reviews/case_detail.html:152
 msgid "Recommended Next Steps"
 msgstr "የሚመከሩ ቀጣይ እርምጃዎች"
 
+#: diagnoses/templates/diagnoses/analyzing.html:86
 msgid "Refresh Status"
 msgstr "ሁኔታን አድስ"
 
 msgid "Regional & Language Preferences"
 msgstr "የክልል እና የቋንቋ ምርጫዎች"
 
+#: templates/base.html:202
 msgid "Register"
 msgstr "ይመዝገቡ"
 
@@ -1276,6 +1603,7 @@ msgstr "አዲስ ሰብል ይመዝግቡ"
 msgid "Register Your First Crop"
 msgstr "የመጀመሪያውን ሰብልዎን ይመዝግቡ"
 
+#: diagnoses/templates/diagnoses/dashboard.html:184
 msgid "Register your crops to track planting dates and health histories."
 msgstr "የተዘሩበትን ቀን እና የጤና ታሪክ ለመከታተል ሰብሎችዎን ይመዝግቡ።"
 
@@ -1286,9 +1614,11 @@ msgstr ""
 "የመስክ መዝገቦችን ለማደራጀት እና የምርመራ ታሪክን በጊዜ ሂደት ለመከታተል የቲማቲም፣ ድንች ወይም በቆሎ ሰብሎችን "
 "ይመዝግቡ።"
 
+#: diagnoses/templates/diagnoses/dashboard.html:38
 msgid "Registered Crops"
 msgstr "የተመዘገቡ ሰብሎች"
 
+#: users/templates/users/settings_location.html:37
 msgid "Registered Farm Location"
 msgstr "የተመዘገበ የእርሻ ቦታ"
 
@@ -1300,27 +1630,34 @@ msgid ""
 "strict farmer consent."
 msgstr "በጥብቅ የገበሬ ፈቃድ ከተረጋገጡ የግብርና ባለሙያዎች ሙያዊ ግምገማ ይጠይቁ።"
 
+#: diagnoses/templates/diagnoses/analyzing.html:80
 msgid "Restart Interrupted Analysis"
 msgstr "የተቋረጠውን ትንታኔ እንደገና ያስጀምሩ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:234
+#: diagnoses/templates/diagnoses/guidance.html:70
 msgid "Retrieve Grounded Guidance"
 msgstr "የተረጋገጠ መመሪያ አምጣ"
 
 msgid "Retrieved Agricultural Citations"
 msgstr "የተገኙ የግብርና ምንጮች"
 
+#: diagnoses/templates/diagnoses/guidance.html:53
 msgid "Retrieved Material"
 msgstr "የተገኙ መረጃዎች"
 
 msgid "Retrieved Research Citations & Sources"
 msgstr "የተገኙ የምርምር ጥቅሶች እና ምንጮች"
 
+#: diagnoses/templates/diagnoses/analyzing.html:69
 msgid "Retrieving localized Chroma RAG agricultural advisory"
 msgstr "አካባቢያዊ የ-Chroma RAG የግብርና ምክር በማምጣት ላይ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:325
 msgid "Review Status"
 msgstr "የግምገማ ሁኔታ"
 
+#: expert_reviews/templates/expert_reviews/dashboard.html:19
 msgid ""
 "Review consented farmer leaf specimens, evaluate model inferences, and "
 "provide clinical agricultural findings."
@@ -1331,41 +1668,53 @@ msgstr ""
 msgid "Review requests you have submitted to the extension network."
 msgstr "ወደ ኤክስቴንሽን አውታረ መረብ ያቀረቧቸውን ጥያቄዎች ይገምግሙ።"
 
+#: diagnoses/templates/diagnoses/dashboard.html:93
 msgid "Review your latest crop-leaf disease diagnoses and findings."
 msgstr "የቅርብ ጊዜ የሰብል ቅጠል በሽታ ምርመራዎችን እና ግኝቶችን ይገምግሙ።"
 
+#: diagnoses/templates/diagnoses/history.html:12
 msgid ""
 "Revisit saved leaf evaluations, model confidences, and professional review "
 "records."
 msgstr "የተቀመጡ የቅጠል ግምገማዎችን፣ የሞዴል እርግጠኝነትን እና የሙያ ግምገማ መዝገቦችን እንደገና ይመልከቱ።"
 
+#: diagnoses/templates/diagnoses/case_detail.html:366
 msgid "Revoke Consent & Access"
 msgstr "ፈቃድን እና መዳረሻን ሰርዝ"
 
+#: expert_reviews/templates/expert_reviews/settings_account.html:6
+#: users/templates/users/settings_account.html:7
 msgid "Role"
 msgstr "ሚና"
 
 msgid "Role: Farmer (Public Signup)"
 msgstr "ሚና፦ ገበሬ (የህዝብ ምዝገባ)"
 
+#: diagnoses/templates/diagnoses/analyzing.html:46
 msgid "Running Deep Learning Inference"
 msgstr "ጥልቅ የመማሪያ ስሌት በማካሄድ ላይ"
 
+#: users/templates/users/settings_account.html:8
 msgid "Save Account Changes"
 msgstr "የመለያ ለውጦችን አስቀምጥ"
 
+#: crops/templates/crops/farm_form.html:9
+#: expert_reviews/templates/expert_reviews/settings_account.html:18
 msgid "Save Changes"
 msgstr "ለውጦችን አስቀምጥ"
 
 msgid "Save Language Preference"
 msgstr "የቋንቋ ምርጫን አስቀምጥ"
 
+#: users/templates/users/settings_location.html:56
 msgid "Save Location Changes"
 msgstr "የቦታ ለውጦችን አስቀምጥ"
 
+#: diagnoses/templates/diagnoses/history.html:22
 msgid "Saved analyses"
 msgstr "የተቀመጡ ትንታኔዎች"
 
+#: diagnoses/templates/diagnoses/select_crop.html:113
 msgid "Scope notice"
 msgstr "የወሰን ማስታወቂያ"
 
@@ -1373,15 +1722,25 @@ msgid ""
 "Secondary assessment by verified extension officers with farmer consent"
 msgstr "በገበሬ ፈቃድ ከተረጋገጡ የኤክስቴንሽን ኦፊሰሮች ሁለተኛ ደረጃ ግምገማ"
 
+#: diagnoses/templates/diagnoses/select_crop.html:53
+#: diagnoses/templates/diagnoses/select_crop.html:75
+#: diagnoses/templates/diagnoses/select_crop.html:97
 msgid "Select"
 msgstr "ይምረጡ"
 
+#: diagnoses/templates/diagnoses/analyzing.html:14
+#: diagnoses/templates/diagnoses/case_detail.html:13
+#: diagnoses/templates/diagnoses/select_crop.html:13
+#: diagnoses/templates/diagnoses/select_crop.html:4
+#: diagnoses/templates/diagnoses/upload.html:13
 msgid "Select Crop"
 msgstr "ሰብል ይምረጡ"
 
+#: diagnoses/templates/diagnoses/select_crop.html:34
 msgid "Select a Crop"
 msgstr "ሰብል ይምረጡ"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:173
 msgid "Select diagnostic verdict"
 msgstr "የምርመራ ውሳኔ ይምረጡ"
 
@@ -1391,12 +1750,15 @@ msgstr "ዋናውን የበይነገጽ ቋንቋዎን እና የማሳያ መ�
 msgid "Service Areas"
 msgstr "የአገልግሎት አካባቢዎች"
 
+#: users/templates/users/login.html:38
 msgid "Shared Login"
 msgstr "የጋራ መግቢያ"
 
+#: templates/base.html:111
 msgid "Sign out"
 msgstr "ውጣ"
 
+#: diagnoses/templates/diagnoses/upload.html:57
 msgid ""
 "Single leaf close-up works best. Avoid busy backgrounds or blurry camera "
 "angles."
@@ -1405,64 +1767,86 @@ msgstr "የአንድ ቅጠል የቅርብ ፎቶ ምርጥ ነው። የተጨ
 msgid "Standard"
 msgstr "መደበኛ"
 
+#: diagnoses/templates/diagnoses/dashboard.html:150
+#: diagnoses/templates/diagnoses/history.html:99
 msgid "Start First Diagnosis"
 msgstr "የመጀመሪያውን ምርመራ ይጀምሩ"
 
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:46
 msgid "State"
 msgstr "ሁኔታ"
 
+#: crops/templates/crops/crop_detail.html:19
+#: diagnoses/templates/diagnoses/history.html:38
+#: expert_reviews/templates/expert_reviews/dashboard.html:91
 msgid "Status"
 msgstr "ሁኔታ"
 
 msgid "Step 2 of 2 · Personal details complete. Add your farm location."
 msgstr "ደረጃ 2 ከ 2 · የግል ዝርዝሮች ተጠናቀዋል። የእርሻዎን ቦታ ያስገቡ።"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:199
 msgid ""
 "Submission is final and executes transactionally. The farmer receives an "
 "instant notification."
 msgstr "ማቅረቡ የመጨረሻ ሲሆን ወዲያውኑ ይፈጸማል። ገበሬው ፈጣን ማሳወቂያ ይደርሰዋል።"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:203
 msgid "Submit Expert Review"
 msgstr "የባለሙያ ግምገማ አስገባ"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:121
 msgid ""
 "Submit your expert judgment. Your assessment is shared with the farmer and "
 "permanently logged in review history."
 msgstr ""
 "የባለሙያ ውሳኔዎን ያቅርቡ። የእርስዎ ግምገማ ለገበሬው ይጋራል እና በግምገማ ታሪክ ውስጥ በቋሚነት ይመዘገባል።"
 
+#: expert_reviews/templates/expert_reviews/history.html:22
 msgid "Submitted Expert Assessments"
 msgstr "የቀረቡ የባለሙያ ግምገማዎች"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:158
+#: expert_reviews/templates/expert_reviews/case_detail.html:18
 msgid "Submitted on"
 msgstr "የቀረበበት ቀን"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:192
 msgid "Suggested Next Steps & Remediation"
 msgstr "የሚመከሩ ቀጣይ እርምጃዎች እና መፍትሄዎች"
 
+#: users/templates/users/welcome.html:45
 msgid "Supported Crops"
 msgstr "የሚደገፉ ሰብሎች"
 
 msgid "System Standard"
 msgstr "የስርዓት ደረጃ"
 
+#: notifications/templates/notifications/inbox.html:13
 msgid "System updates, assignment alerts, and expert assessment records."
 msgstr "የስርዓት ዝመናዎች፣ የምደባ ማንቂያዎች እና የባለሙያ ግምገማ መዝገቦች።"
 
+#: diagnoses/templates/diagnoses/upload.html:39
 msgid ""
 "Take or upload a clear, focused image of an affected leaf in natural "
 "daylight."
 msgstr "በተፈጥሮ የቀን ብርሃን የተጎዳውን ቅጠል ግልጽ እና ትኩረት የተደረገበት ምስል ያንሱ ወይም ይስቀሉ።"
 
+#: diagnoses/templates/diagnoses/upload.html:36
 msgid "Target Crop"
 msgstr "ዒላማ ሰብል"
 
+#: diagnoses/templates/diagnoses/case_detail.html:132
+#: diagnoses/templates/diagnoses/upload.html:146
 msgid "Tentative AI Assessment"
 msgstr "ጊዜያዊ የ-AI ግምገማ"
 
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:43
+#: expert_reviews/templates/expert_reviews/dashboard.html:88
 msgid "Tentative AI Inference"
 msgstr "ጊዜያዊ የ-AI መደምደሚያ"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:91
 msgid "Tentative Automated Inference"
 msgstr "ጊዜያዊ አውቶማቲክ መደምደሚያ"
 
@@ -1473,6 +1857,7 @@ msgstr ""
 "ባለሙያው ያረጋግጣል፣ ውድቅ ያደርጋል፣ ወይም ያልተረጋገጡ ግኝቶችን ይለያል እንዲሁም ብጁ የመስክ ቀጣይ እርምጃዎችን "
 "በቀጥታ ወደ ዳሽቦርድዎ ያቀርባል።"
 
+#: diagnoses/templates/diagnoses/case_detail.html:169
 msgid ""
 "The model predicted two-spotted spider mites (pest infestation). Output "
 "preserved, but pathological disease guidance is not applicable."
@@ -1480,31 +1865,41 @@ msgstr ""
 "ሞዴሉ ባለ ሁለት ነጥብ ሸረሪት ሚይትን (የተባይ ወረርሽኝ) ተንብዮአል። ውጤቱ ተጠብቆ ቆይቷል፣ ነገር ግን የስነ-ህመም "
 "በሽታ መመሪያ ተፈጻሚ አይሆንም።"
 
+#: users/templates/users/settings_location.html:41
 msgid ""
 "This default location populates weather inquiries and crop diagnosis field "
 "context."
 msgstr "ይህ ነባሪ ቦታ የአየር ሁኔታ ጥያቄዎችን እና የሰብል ምርመራ የመስክ አውድን ይሞላል።"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:209
 msgid ""
 "This referral is no longer active or consent has been revoked by the farmer."
 msgstr "ይህ ሪፈራል ከአሁን በኋላ ንቁ አይደለም ወይም በገበሬው ፈቃዱ ተሰርዟል።"
 
+#: advisory/templates/advisory/_floating_chat.html:21 crops/models.py:44
+#: diagnoses/models.py:24 diagnoses/templates/diagnoses/select_crop.html:45
+#: diagnoses/templates/diagnoses/select_crop.html:52
 msgid "Tomato"
 msgstr "ቲማቲም"
 
+#: diagnoses/templates/diagnoses/guidance.html:83
 msgid "Tomato Pathologies"
 msgstr "የቲማቲም በሽታዎች"
 
+#: diagnoses/templates/diagnoses/case_detail.html:138
 msgid ""
 "Top visual match identified by the convolutional neural network for this"
 msgstr "በኮንቮሉሽናል ኒውራል ኔትወርክ የተለየ ከፍተኛ የእይታ ተዛማጅ ለዚህ"
 
+#: expert_reviews/templates/expert_reviews/dashboard.html:59
 msgid "Total Assigned"
 msgstr "ጠቅላላ የተመደቡ"
 
+#: diagnoses/templates/diagnoses/dashboard.html:51
 msgid "Total Diagnoses"
 msgstr "ጠቅላላ ምርመራዎች"
 
+#: diagnoses/templates/diagnoses/case_detail.html:173
 msgid "Uncertain classification"
 msgstr "ያልተረጋገጠ ምደባ"
 
@@ -1513,12 +1908,19 @@ msgid ""
 "to Farmer."
 msgstr "የማሳያ ስምዎን እና የኢሜይል አድራሻዎን ያዘምኑ። የህዝብ ሚና በቋሚነት ወደ ገበሬ ተቀናብሯል።"
 
+#: diagnoses/templates/diagnoses/upload.html:38
 msgid "Upload Crop Photo"
 msgstr "የሰብል ፎቶ ይስቀሉ"
 
+#: diagnoses/templates/diagnoses/analyzing.html:19
+#: diagnoses/templates/diagnoses/case_detail.html:18
+#: diagnoses/templates/diagnoses/select_crop.html:18
+#: diagnoses/templates/diagnoses/upload.html:18
+#: diagnoses/templates/diagnoses/upload.html:4
 msgid "Upload Photo"
 msgstr "ፎቶ ይስቀሉ"
 
+#: diagnoses/templates/diagnoses/dashboard.html:148
 msgid ""
 "Upload a crop leaf photograph to perform real-time AI disease analysis."
 msgstr "የእውነተኛ ጊዜ የ-AI በሽታ ትንተና ለማካሄድ የሰብል ቅጠል ፎቶግራፍ ይስቀሉ።"
@@ -1543,18 +1945,24 @@ msgid ""
 "farmer consent."
 msgstr "በግብርና መኮንኖች የተረጋገጡ ሁለተኛ ደረጃ የጉዳይ ግምገማዎች በጥብቅ የገበሬ ፈቃድ።"
 
+#: crops/templates/crops/crop_list.html:23
+#: diagnoses/templates/diagnoses/dashboard.html:134
 msgid "View"
 msgstr "ይመልከቱ"
 
+#: expert_reviews/templates/expert_reviews/history.html:72
 msgid "View Assessment"
 msgstr "ግምገማን ይመልከቱ"
 
+#: diagnoses/templates/diagnoses/dashboard.html:234
 msgid "View Extension Services"
 msgstr "የኤክስቴንሽን አገልግሎቶችን ይመልከቱ"
 
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:15
 msgid "View Past Reviews"
 msgstr "ያለፉ ግምገማዎችን ይመልከቱ"
 
+#: expert_reviews/templates/expert_reviews/dashboard.html:78
 msgid "View all assigned"
 msgstr "ሁሉንም የተመደቡ ይመልከቱ"
 
@@ -1563,6 +1971,7 @@ msgid ""
 "crops."
 msgstr "የአየር ሁኔታ አውድ ለተመዘገቡት ሰብሎችዎ የፈንገስ እና የተባይ አደጋዎችን ለመገምገም ይረዳል።"
 
+#: expert_reviews/templates/expert_reviews/dashboard.html:16
 msgid "Welcome"
 msgstr "እንኳን ደህና መጡ"
 
@@ -1590,21 +1999,27 @@ msgstr ""
 "በአሁኑ ጊዜ ምንም ንቁ ሪፈራሎች የሉዎትም። የባለሙያ ግምገማ ለመጠየቅ ማንኛውንም የተጠናቀቀ የምርመራ ውጤት ይክፈቱ እና"
 " የፈቃድ ሳጥኑን ምልክት ያድርጉ።"
 
+#: expert_reviews/templates/expert_reviews/dashboard.html:144
 msgid ""
 "You currently have no cases awaiting review. When cases are assigned, they "
 "will appear here."
 msgstr "በአሁኑ ጊዜ ግምገማ የሚጠብቁ ምንም ጉዳዮች የሉዎትም። ጉዳዮች ሲመደቡ እዚህ ይታያሉ።"
 
+#: notifications/templates/notifications/inbox.html:45
 msgid "You have been assigned a new case for review."
 msgstr "ለንብረት ግምገማ አዲስ ጉዳይ ተመድቦልዎታል።"
 
+#: notifications/templates/notifications/inbox.html:109
 msgid ""
 "You're all caught up! New case updates and expert reviews will appear here."
 msgstr "ሁሉም ተጠናቋል! አዳዲስ የጉዳይ ዝመናዎች እና የባለሙያ ግምገማዎች እዚህ ይታያሉ።"
 
+#: diagnoses/templates/diagnoses/experts.html:16
+#: diagnoses/templates/diagnoses/experts.html:53
 msgid "Your Case Referrals"
 msgstr "የእርስዎ ጉዳይ ሪፈራሎች"
 
+#: diagnoses/templates/diagnoses/dashboard.html:160
 msgid "Your Registered Crops"
 msgstr "የተመዘገቡ ሰብሎችዎ"
 
@@ -1613,17 +2028,20 @@ msgid ""
 "agricultural specialist."
 msgstr "ጉዳይዎ ፈቃድ አግኝቷል እና ለተረጋገጠ የግብርና ባለሙያ ለመመደብ ወረፋ ተይዞለታል።"
 
+#: diagnoses/templates/diagnoses/case_detail.html:188
 msgid ""
 "Your case record and image remain saved. You can try uploading a clearer "
 "photograph."
 msgstr "የጉዳይዎ መዝገብ እና ምስል ተቀምጠው ይቆያሉ። የበለጠ ግልጽ የሆነ ፎቶግራፍ ለመስቀል መሞከር ይችላሉ።"
 
+#: notifications/templates/notifications/inbox.html:47
 msgid "Your crop case was assigned to an agricultural expert."
 msgstr "የሰብል ጉዳይዎ ለግብርና ባለሙያ ተመድቧል።"
 
 msgid "Your expert access"
 msgstr "የእርስዎ የባለሙያ መዳረሻ"
 
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:99
 msgid ""
 "Your queue is clear. New cases will appear here when assigned by the "
 "administrator."
@@ -1634,73 +2052,98 @@ msgid ""
 " context."
 msgstr "የተመዘገበው የእርሻ ቦታዎ የአካባቢ የአየር ሁኔታ ዝመናዎችን እና የበሽታ አውድን ለማስማማት ይረዳል።"
 
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:33
 msgid "case"
 msgstr "ጉዳይ"
 
+#: diagnoses/templates/diagnoses/upload.html:115
 msgid ""
 "e.g., Yellowing margins, dark spots, curled edges, or wilting observed over "
 "3 days."
 msgstr "ለምሳሌ፦ ቢጫ ጠርዞች፣ ጥቁር ነጠብጣቦች፣ የተጠማዘዙ ጫፎች፣ ወይም በ3 ቀናት ውስጥ የታየ መድረቅ።"
 
+#: diagnoses/templates/diagnoses/case_detail.html:138
 msgid "leaf."
 msgstr "ቅጠል።"
 
+#: diagnoses/templates/diagnoses/upload.html:94
+#: expert_reviews/templates/expert_reviews/case_detail.html:192
 msgid "optional"
 msgstr "አማራጭ"
 
+#: expert_reviews/templates/expert_reviews/history.html:25
 msgid "review"
 msgstr "ግምገማ"
 
+#: diagnoses/templates/diagnoses/history.html:25
 msgid "total case"
 msgstr "ጠቅላላ ጉዳዮች"
 
+#: templates/base.html:21
 msgid "Primary navigation"
 msgstr "ዋና አሰሳ"
 
+#: templates/base.html:28
 msgid "Crop Health System"
 msgstr "የሰብል ጤና ስርዓት"
 
+#: templates/base.html:33
 msgid "FARM WORKSPACE"
 msgstr "የገበሬ የሥራ ቦታ"
 
+#: templates/base.html:71
 msgid "EXPERT WORKSPACE"
 msgstr "የባለሙያ የሥራ ቦታ"
 
+#: expert_reviews/templates/expert_reviews/settings_account.html:6
+#: templates/base.html:104 users/templates/users/settings_base.html:9
 msgid "Agricultural Expert"
 msgstr "የግብርና ባለሙያ"
 
+#: diagnoses/templates/diagnoses/dashboard.html:12 templates/base.html:104
+#: users/models.py:20 users/templates/users/login.html:12
+#: users/templates/users/settings_account.html:7
+#: users/templates/users/settings_base.html:9
 msgid "Farmer"
 msgstr "ገበሬ"
 
+#: templates/base.html:120 templates/base.html:4
 msgid "Open navigation"
 msgstr "አሰሳውን ክፈት"
 
+#: templates/base.html:5
 msgid "Close navigation"
 msgstr "አሰሳውን ዝጋ"
 
+#: users/templates/users/login.html:29
 msgid "Optional assigned agricultural expert review"
 msgstr "በተመደበ የግብርና ባለሙያ አማራጭ ግምገማ"
 
+#: users/templates/users/login.html:40
 msgid ""
 "Farmers and administrator-managed agricultural experts access their "
 "workspaces here."
 msgstr "ገበሬዎች እና በአስተዳዳሪ የሚተዳደሩ የግብርና ባለሙያዎች የሥራ ቦታቸውን እዚህ ይጠቀማሉ።"
 
+#: diagnoses/templates/diagnoses/dashboard.html:231
 msgid "Request an agricultural expert review with strict farmer consent."
 msgstr "በገበሬው ግልጽ ፈቃድ የግብርና ባለሙያ ግምገማ ይጠይቁ።"
 
 msgid "Generate source-backed agricultural guidance for this assessment."
 msgstr "ለዚህ ግምገማ በምንጭ የተደገፈ የግብርና መመሪያ ያዘጋጁ።"
 
+#: diagnoses/templates/diagnoses/case_detail.html:311
 msgid ""
 "Secondary assessment by an assigned agricultural expert with farmer consent"
 msgstr "በገበሬው ፈቃድ በተመደበ የግብርና ባለሙያ ሁለተኛ ግምገማ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:356
 msgid ""
 "Your case has been consented and queued for assignment to an agricultural "
 "expert."
 msgstr "ለጉዳይዎ ፈቃድ ተሰጥቶ ለግብርና ባለሙያ ምደባ ተራ ይዟል።"
 
+#: diagnoses/templates/diagnoses/case_detail.html:380
 msgid ""
 "You can share this case with an assigned agricultural expert for a secondary"
 " review. Only this specific case, image, case location, prediction, "
@@ -1710,6 +2153,7 @@ msgstr ""
 "ይህን ጉዳይ ለሁለተኛ ግምገማ ከተመደበ የግብርና ባለሙያ ጋር ማጋራት ይችላሉ። የሚጋሩት ይህ የተወሰነ ጉዳይ፣ ምስል፣ "
 "የጉዳዩ ቦታ፣ ትንበያ፣ የመተማመን ደረጃ እና ምልክቶች ብቻ ናቸው። የግል መለያ ዝርዝሮችዎ ሚስጥራዊ ሆነው ይቆያሉ።"
 
+#: diagnoses/templates/diagnoses/case_detail.html:390
 msgid ""
 "I grant explicit, revocable consent to share my crop, leaf photograph, case "
 "location, AI prediction, confidence, and symptoms with an assigned "
@@ -1731,74 +2175,110 @@ msgstr "3. የባለሙያ ግምገማ"
 msgid "Administrator-managed expert account"
 msgstr "በአስተዳዳሪ የሚተዳደር የባለሙያ መለያ"
 
+#: diagnoses/templates/diagnoses/analyzing.html:38
+#: diagnoses/templates/diagnoses/case_detail.html:123
+#: expert_reviews/templates/expert_reviews/case_detail.html:77
 #, python-format
 msgid "Uploaded %(crop)s leaf"
 msgstr "የተጫነ %(crop)s ቅጠል"
 
+#: diagnoses/templates/diagnoses/upload.html:75
 msgid "Selected crop leaf preview"
 msgstr "የተመረጠው የሰብል ቅጠል ቅድመ እይታ"
 
 msgid "Crop leaves"
 msgstr "የሰብል ቅጠሎች"
 
+#: users/templates/users/welcome.html:43
 msgid "Crop field"
 msgstr "የሰብል ማሳ"
 
+#: diagnoses/templates/diagnoses/select_crop.html:47
+#: diagnoses/templates/diagnoses/select_crop.html:69
+#: diagnoses/templates/diagnoses/select_crop.html:91
 msgid "classes"
 msgstr "ክፍሎች"
 
+#: diagnoses/forms.py:74 weather/services.py:442 weather/services.py:444
 msgid "Select one of your registered crops."
 msgstr "ከተመዘገቡ ሰብሎችዎ አንዱን ይምረጡ።"
 
+#: diagnoses/forms.py:76
 msgid "The registered crop must match the selected species."
 msgstr "የተመዘገበው ሰብል ከተመረጠው ዝርያ ጋር መዛመድ አለበት።"
 
+#: diagnoses/templates/diagnoses/upload.html:127
 msgid ""
 "Uses this entry first, then the selected crop location, then your farm "
 "profile location."
 msgstr "በመጀመሪያ ይህን ቦታ፣ ከዚያ የተመረጠውን የሰብል ቦታ፣ በመጨረሻም የእርሻ መገለጫዎን ቦታ ይጠቀማል።"
 
+#: diagnoses/templates/diagnoses/upload.html:134
 msgid "Use device location"
 msgstr "የመሣሪያውን ቦታ ይጠቀሙ"
 
+#: diagnoses/templates/diagnoses/upload.html:137
 msgid ""
 "Location unavailable. Enter the case location or select a crop with a "
 "location."
 msgstr "ቦታው አይገኝም። የጉዳዩን ቦታ ያስገቡ ወይም ቦታ ያለውን ሰብል ይምረጡ።"
 
+#: diagnoses/templates/diagnoses/upload.html:129
 msgid "Location is not supported by this browser."
 msgstr "ይህ አሳሽ የቦታ አገልግሎትን አይደግፍም።"
 
+#: diagnoses/templates/diagnoses/upload.html:130
 msgid "Requesting device location…"
 msgstr "የመሣሪያውን ቦታ በመጠየቅ ላይ…"
 
+#: diagnoses/templates/diagnoses/upload.html:131
 msgid "Device location added. You can edit it before submitting."
 msgstr "የመሣሪያው ቦታ ታክሏል። ከመላክዎ በፊት ማርትዕ ይችላሉ።"
 
+#: diagnoses/templates/diagnoses/upload.html:132
 msgid "Device location was not available. Enter the location manually."
 msgstr "የመሣሪያው ቦታ አልተገኘም። ቦታውን በእጅ ያስገቡ።"
 
+#: diagnoses/templates/diagnoses/case_detail.html:42
 msgid "Location unavailable"
 msgstr "ቦታው አይገኝም"
 
+#: diagnoses/templates/diagnoses/case_detail.html:62
+#: weather/templates/weather/case_summary.html:3
 msgid "Case Weather Snapshot"
 msgstr "የጉዳዩ የአየር ሁኔታ ቅጽበታዊ መረጃ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:67
+#: weather/templates/weather/case_summary.html:9
 msgid "Temperature"
 msgstr "የሙቀት መጠን"
 
+#: diagnoses/templates/diagnoses/case_detail.html:68
+#: weather/templates/weather/case_summary.html:9
+#: weather/templates/weather/widget.html:30
 msgid "Humidity"
 msgstr "እርጥበት"
 
+#: diagnoses/templates/diagnoses/case_detail.html:69
+#: weather/templates/weather/case_summary.html:9
+#: weather/templates/weather/widget.html:31
 msgid "Precipitation"
 msgstr "ዝናብ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:70
+#: weather/templates/weather/case_summary.html:9
+#: weather/templates/weather/widget.html:32
 msgid "Wind speed"
 msgstr "የንፋስ ፍጥነት"
 
+#: diagnoses/templates/diagnoses/case_detail.html:76
+#: weather/templates/weather/case_summary.html:10
+#: weather/templates/weather/widget.html:35
 msgid "Observed"
 msgstr "የተመዘገበበት"
 
+#: diagnoses/templates/diagnoses/case_detail.html:99
+#: weather/templates/weather/case_summary.html:12
 msgid "No weather snapshot has been saved for this case."
 msgstr "ለዚህ ጉዳይ የአየር ሁኔታ መረጃ አልተቀመጠም።"
 
@@ -1808,40 +2288,52 @@ msgstr "የተወሰነ ቦታ ያስገቡ"
 msgid "Correct location and refresh weather"
 msgstr "ቦታውን ያርሙ እና የአየር ሁኔታውን ያድሱ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:111
 msgid "Capture weather"
 msgstr "የአየር ሁኔታውን ያስቀምጡ"
 
+#: weather/services.py:251
 msgid "Location is unavailable. Enter the case location and try again."
 msgstr "ቦታው አይገኝም። የጉዳዩን ቦታ ያስገቡ እና እንደገና ይሞክሩ።"
 
+#: weather/services.py:295
 msgid "Location could not be found. Check the case location and try again."
 msgstr "ቦታው ሊገኝ አልቻለም። የጉዳዩን ቦታ ያረጋግጡ እና እንደገና ይሞክሩ።"
 
+#: weather/services.py:297
 msgid ""
 "Location is ambiguous. Enter a more specific town, region, and country."
 msgstr "ቦታው ግልጽ አይደለም። ይበልጥ የተወሰነ ከተማ፣ ክልል እና አገር ያስገቡ።"
 
+#: weather/location_forms.py:85 weather/services.py:273
+#: weather/services.py:303 weather/services.py:305 weather/views.py:117
 msgid "The supplied coordinates are invalid."
 msgstr "የቀረቡት መጋጠሚያዎች ትክክል አይደሉም።"
 
+#: weather/views.py:221
 msgid "Weather is currently unavailable for this case location."
 msgstr "ለዚህ የጉዳይ ቦታ የአየር ሁኔታ አሁን አይገኝም።"
 
+#: weather/views.py:232
 msgid "Case weather snapshot saved."
 msgstr "የጉዳዩ የአየር ሁኔታ መረጃ ተቀምጧል።"
 
+#: weather/models.py:50
 msgid "Registered crop"
 msgstr "የተመዘገበ ሰብል"
 
+#: weather/models.py:52
 msgid "Farm profile"
 msgstr "የእርሻ መገለጫ"
 
 msgid "Device GPS"
 msgstr "የመሣሪያ GPS"
 
+#: weather/models.py:54
 msgid "Manual correction"
 msgstr "በእጅ ማስተካከያ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:101
 msgid ""
 "Historical weather was not recorded for this diagnosis. You can look up "
 "current weather, which will be labeled with its actual observation time."
@@ -1849,29 +2341,36 @@ msgstr ""
 "ለዚህ ምርመራ ታሪካዊ የአየር ሁኔታ አልተመዘገበም። በትክክለኛው የምልከታ ጊዜ የሚለየውን የአሁኑን የአየር ሁኔታ "
 "መመልከት ይችላሉ።"
 
+#: diagnoses/templates/diagnoses/case_detail.html:80
 msgid ""
 "This is a later current-weather lookup, not weather recorded at the original"
 " diagnosis time."
 msgstr "ይህ በኋላ የታየ የአሁኑ የአየር ሁኔታ ነው፤ በመጀመሪያው የምርመራ ጊዜ የተመዘገበ አይደለም።"
 
+#: diagnoses/templates/diagnoses/case_detail.html:111
 msgid "Replace saved snapshot with corrected current weather"
 msgstr "የተቀመጠውን መረጃ በታረመው ቦታ የአሁኑ የአየር ሁኔታ ይተኩ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:111
 msgid "Look up current weather"
 msgstr "የአሁኑን የአየር ሁኔታ ይመልከቱ"
 
+#: weather/views.py:205
 msgid ""
 "Automatic weather capture is only available shortly after diagnosis "
 "completion."
 msgstr "ራስ-ሰር የአየር ሁኔታ ማስቀመጥ ምርመራው ከተጠናቀቀ በኋላ ለአጭር ጊዜ ብቻ ይገኛል።"
 
+#: weather/services.py:275
 msgid ""
 "The coordinate pair is malformed. Enter latitude and longitude as numbers."
 msgstr "የመጋጠሚያው ጥንድ በትክክል አልተጻፈም። ኬክሮስንና ኬንትሮስን በቁጥር ያስገቡ።"
 
+#: diagnoses/models.py:21 weather/models.py:53
 msgid "Browser coordinates (unverified)"
 msgstr "የአሳሽ መጋጠሚያዎች (ያልተረጋገጡ)"
 
+#: weather/services.py:288
 msgid ""
 "The country in this location was not recognized. Enter a country name or "
 "two-letter country code."
@@ -1880,90 +2379,134 @@ msgstr "በዚህ ቦታ ውስጥ ያለው አገር አልታወቀም። የ
 msgid "Approximate town-level weather location"
 msgstr "ግምታዊ የከተማ ደረጃ የአየር ሁኔታ ቦታ"
 
+#: diagnoses/templates/diagnoses/experts.html:15
+#: diagnoses/templates/diagnoses/experts.html:27
 msgid "Expert Directory"
 msgstr "የባለሙያዎች ማውጫ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:317
+#: expert_reviews/forms.py:21 expert_reviews/models.py:52
+#: expert_reviews/templates/expert_reviews/case_detail.html:26
 msgid "Any available expert"
 msgstr "ማንኛውም የሚገኝ ባለሙያ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:317
+#: diagnoses/templates/diagnoses/experts.html:33 expert_reviews/forms.py:22
+#: expert_reviews/templates/expert_reviews/case_detail.html:26
 msgid "Unnamed expert"
 msgstr "ስም ያልተጠቀሰ ባለሙያ"
 
+#: diagnoses/templates/diagnoses/experts.html:33
 msgid "Profile incomplete"
 msgstr "መገለጫው ያልተሟላ ነው"
 
+#: diagnoses/templates/diagnoses/experts.html:41
 msgid "Languages"
 msgstr "ቋንቋዎች"
 
+#: expert_reviews/forms.py:69
 msgid "Availability"
 msgstr "ተገኝነት"
 
+#: diagnoses/templates/diagnoses/experts.html:38
+#: expert_reviews/templates/expert_reviews/settings_account.html:7
 msgid "Verification"
 msgstr "ማረጋገጫ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:316
+#: expert_reviews/templates/expert_reviews/case_detail.html:26
 msgid "Selected recipient"
 msgstr "የተመረጠ ተቀባይ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:318
+#: diagnoses/templates/diagnoses/experts.html:58
 msgid "Assigned expert"
 msgstr "የተመደበ ባለሙያ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:318
+#: diagnoses/templates/diagnoses/experts.html:58
 msgid "Awaiting assignment"
 msgstr "ምደባን በመጠበቅ ላይ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:372
+#: expert_reviews/templates/expert_reviews/case_detail.html:25
 msgid "Case Messages"
 msgstr "የጉዳይ መልዕክቶች"
 
+#: diagnoses/templates/diagnoses/case_detail.html:373
+#: expert_reviews/templates/expert_reviews/case_detail.html:27
 msgid "No messages yet."
 msgstr "እስካሁን ምንም መልዕክት የለም።"
 
+#: diagnoses/templates/diagnoses/case_detail.html:374
+#: expert_reviews/templates/expert_reviews/case_detail.html:28
 msgid "Send Message"
 msgstr "መልዕክት ላክ"
 
 msgid "Choose recipient"
 msgstr "ተቀባይ ይምረጡ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:418
 msgid "Messages retained after consent revocation"
 msgstr "ፈቃድ ከተሰረዘ በኋላ የተቀመጡ መልዕክቶች"
 
+#: expert_reviews/forms.py:35
 msgid "Select an active, available expert."
 msgstr "ንቁ እና የሚገኝ ባለሙያ ይምረጡ።"
 
+#: expert_reviews/forms.py:47
 msgid "Enter a message."
 msgstr "መልዕክት ያስገቡ።"
 
+#: notifications/templates/notifications/inbox.html:53
 msgid "You have a new case message."
 msgstr "አዲስ የጉዳይ መልዕክት አለዎት።"
 
+#: notifications/templates/notifications/inbox.html:55
 msgid "A referral is awaiting coordinator assignment."
 msgstr "ሪፈራሉ የአስተባባሪ ምደባን በመጠበቅ ላይ ነው።"
 
+#: notifications/templates/notifications/inbox.html:90
 msgid "Open Message"
 msgstr "መልዕክት ክፈት"
 
+#: notifications/templates/notifications/inbox.html:92
 msgid "Assign Request"
 msgstr "ጥያቄውን መድብ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:385
+#: expert_reviews/forms.py:21
 msgid "Choose a recipient"
 msgstr "ተቀባይ ይምረጡ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:359
 msgid "Your case is assigned to an agricultural expert."
 msgstr "ጉዳይዎ ለግብርና ባለሙያ ተመድቧል።"
 
+#: diagnoses/templates/diagnoses/experts.html:37
 msgid "Unknown availability"
 msgstr "ተገኝነት አልታወቀም"
 
+#: diagnoses/templates/diagnoses/case_detail.html:320
 msgid "Submitted"
 msgstr "ገብቷል"
 
+#: diagnoses/templates/diagnoses/case_detail.html:373
+#: expert_reviews/templates/expert_reviews/case_detail.html:27
 msgid "Read"
 msgstr "ተነቧል"
 
+#: diagnoses/templates/diagnoses/experts.html:38
+#: diagnoses/templates/diagnoses/experts.html:41
+#: diagnoses/templates/diagnoses/experts.html:42
 msgid "Not provided"
 msgstr "አልቀረበም"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:26
 msgid "Referral state"
 msgstr "የባለሙያ ሪፈራል ሁኔታ"
 
+#: diagnoses/templates/diagnoses/experts.html:48
 msgid "No expert profiles are currently listed."
 msgstr "በአሁኑ ጊዜ የተዘረዘሩ የባለሙያ መገለጫዎች የሉም።"
 
@@ -1974,6 +2517,10 @@ msgstr ""
 "በማስረጃ የተመሠረተ መመሪያ ማምጣት በራስ-ሰር ይጀምራል። ማምጣቱ ካልተጠናቀቀ ከታች ያለውን አዝራር ተጠቅመው እንደገና "
 "ይሞክሩ።"
 
+#: advisory/templates/advisory/_floating_chat.html:61
+#: advisory/templates/advisory/chat.html:10
+#: advisory/templates/advisory/chat.html:4
+#: advisory/templates/advisory/chat.html:42
 msgid "AI Assistant"
 msgstr "የAI ረዳት"
 
@@ -1983,21 +2530,29 @@ msgid ""
 msgstr ""
 "ስለዚህ ጉዳይ ተጨማሪ ጥያቄዎችን ይጠይቁ። ምላሾች የጉዳይዎን ዝርዝር እና የተጠቀሱ የግብርና ምንጮችን ይጠቀማሉ።"
 
+#: advisory/templates/advisory/chat.html:16
 msgid "Case summary"
 msgstr "የጉዳይ ማጠቃለያ"
 
+#: advisory/templates/advisory/chat.html:19
 msgid "Predicted condition"
 msgstr "የተተነበየ ሁኔታ"
 
+#: advisory/templates/advisory/chat.html:21
+#: diagnoses/templates/diagnoses/guidance.html:31
+#: expert_reviews/templates/expert_reviews/case_detail.html:12
 msgid "Case"
 msgstr "ጉዳይ"
 
+#: advisory/templates/advisory/chat.html:22
 msgid "Symptoms"
 msgstr "ምልክቶች"
 
+#: advisory/templates/advisory/chat.html:23
 msgid "Weather snapshot"
 msgstr "የአየር ሁኔታ ቅጽበታዊ መረጃ"
 
+#: advisory/templates/advisory/chat.html:27
 msgid ""
 "Model uncertainty: the confidence is below the %(threshold)s%% reliability "
 "threshold, so this result is uncertain."
@@ -2005,9 +2560,11 @@ msgstr ""
 "የሞዴሉ እርግጠኛ አለመሆን፡ የእርግጠኝነት ደረጃው ከ%(threshold)s%% የአስተማማኝነት ወሰን በታች ነው፣ ስለዚህ "
 "ይህ ውጤት እርግጠኛ አይደለም።"
 
+#: advisory/templates/advisory/chat.html:33
 msgid "AI guidance is not a confirmed diagnosis."
 msgstr "የAI መመሪያ የተረጋገጠ ምርመራ አይደለም።"
 
+#: advisory/templates/advisory/chat.html:34
 msgid ""
 "The model output is a tentative estimate and its confidence is not severity."
 " Verify any chemical product on the official local label with your local "
@@ -2016,9 +2573,13 @@ msgstr ""
 "የሞዴሉ ውጤት ጊዜያዊ ግምት ነው፣ የእርግጠኝነት ደረጃውም የበሽታውን ክብደት አያመለክትም። ማንኛውንም የኬሚካል ምርት "
 "በአካባቢዎ ኦፊሴላዊ መለያ ላይ ከአካባቢዎ የግብርና ኤክስቴንሽን አገልግሎት ጋር ያረጋግጡ።"
 
+#: advisory/templates/advisory/_floating_chat.html:17
+#: advisory/templates/advisory/chat.html:37
 msgid "Conversation"
 msgstr "ውይይት"
 
+#: advisory/templates/advisory/_floating_chat.html:61
+#: advisory/templates/advisory/chat.html:42
 msgid "You"
 msgstr "እርስዎ"
 
@@ -2035,12 +2596,15 @@ msgstr ""
 "የAI መመሪያ እንጂ የተረጋገጠ ምርመራ አይደለም። ማንኛውንም የኬሚካል ምርት በአካባቢዎ ኦፊሴላዊ መለያ ላይ ከአካባቢዎ "
 "የግብርና ኤክስቴንሽን አገልግሎቶች ጋር ያረጋግጡ።"
 
+#: advisory/templates/advisory/chat.html:50
 msgid "No messages yet. Ask your first question below."
 msgstr "እስካሁን መልዕክት የለም። የመጀመሪያ ጥያቄዎን ከታች ይጠይቁ።"
 
+#: advisory/forms.py:15 advisory/templates/advisory/chat.html:61
 msgid "Your question"
 msgstr "ጥያቄዎ"
 
+#: advisory/templates/advisory/chat.html:62
 msgid ""
 "You can write in English, Swahili or Amharic. Up to %(limit)s characters. "
 "Replies use the language selected in the top bar."
@@ -2048,57 +2612,78 @@ msgstr ""
 "በእንግሊዝኛ፣ በስዋሂሊ ወይም በአማርኛ መጻፍ ይችላሉ። እስከ %(limit)s ፊደላት። ምላሾች በላይኛው አሞሌ "
 "የተመረጠውን ቋንቋ ይጠቀማሉ።"
 
+#: advisory/templates/advisory/_floating_chat.html:34
+#: advisory/templates/advisory/chat.html:67
 msgid "Send"
 msgstr "ላክ"
 
+#: advisory/templates/advisory/chat.html:68
 msgid "Finding sources and writing a reply…"
 msgstr "ምንጮችን በመፈለግ እና ምላሽ በመጻፍ ላይ…"
 
+#: advisory/templates/advisory/chat.html:73
 msgid "Want a human opinion?"
 msgstr "የሰው ባለሙያ አስተያየት ይፈልጋሉ?"
 
+#: advisory/templates/advisory/chat.html:74
 msgid ""
 "Expert review is voluntary. Nothing from this chat is sent to an expert "
 "unless you request a review yourself."
 msgstr ""
 "የባለሙያ ግምገማ በፈቃደኝነት ነው። ራስዎ ግምገማ ካልጠየቁ በስተቀር ከዚህ ውይይት ምንም ነገር ወደ ባለሙያ አይላክም።"
 
+#: advisory/templates/advisory/chat.html:76
 msgid "View expert review status"
 msgstr "የባለሙያ ግምገማ ሁኔታን ይመልከቱ"
 
+#: advisory/templates/advisory/chat.html:76
 msgid "Go to expert review options"
 msgstr "ወደ የባለሙያ ግምገማ አማራጮች ይሂዱ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:49
 msgid "Ask AI Assistant"
 msgstr "የAI ረዳትን ይጠይቁ"
 
+#: advisory/templates/advisory/library.html:4
+#: advisory/templates/advisory/library.html:9
 msgid "Guidance Library"
 msgstr "የመመሪያ ቤተ-መጻሕፍት"
 
+#: advisory/templates/advisory/library.html:10
 msgid ""
 "Browse the curated disease guidance documents used as sources by the AI "
 "assistant. No diagnosis case is needed."
 msgstr ""
 "በAI ረዳቱ እንደ ምንጭ የሚጠቀሙባቸውን የተመረጡ የበሽታ መመሪያ ሰነዶች ያስሱ። የምርመራ ጉዳይ አያስፈልግም።"
 
+#: advisory/templates/advisory/library.html:21
+#: advisory/templates/advisory/library.html:32
+#: advisory/templates/advisory/library.html:51
 msgid "All crops"
 msgstr "ሁሉም ሰብሎች"
 
+#: advisory/templates/advisory/library.html:28
 msgid "Condition"
 msgstr "ሁኔታ"
 
+#: advisory/templates/advisory/library.html:30
 msgid "All conditions"
 msgstr "ሁሉም ሁኔታዎች"
 
+#: advisory/templates/advisory/library.html:37
+#: crops/templates/crops/crop_list.html:12
 msgid "Filter"
 msgstr "አጣራ"
 
+#: advisory/templates/advisory/library.html:38
 msgid "Reset"
 msgstr "ዳግም አስጀምር"
 
+#: advisory/templates/advisory/library.html:42
 msgid "Showing %(shown)s of %(total)s documents."
 msgstr "ከ%(total)s ሰነዶች %(shown)s በማሳየት ላይ።"
 
+#: advisory/templates/advisory/library.html:45
 msgid ""
 "Guidance exists only for the disease classes listed here. Healthy-crop "
 "results and the tomato spider-mite output have no guidance document: a "
@@ -2111,24 +2696,31 @@ msgstr ""
 "ነው። ማንኛውንም የኬሚካል ምርት በአካባቢዎ ኦፊሴላዊ መለያ ላይ ከአካባቢዎ የግብርና ኤክስቴንሽን አገልግሎቶች ጋር "
 "ያረጋግጡ።"
 
+#: advisory/templates/advisory/library.html:60
 msgid "Read the curated excerpt"
 msgstr "የተመረጠውን ክፍል ያንብቡ"
 
+#: advisory/templates/advisory/library.html:65
 msgid "Source text is shown in its original language (English)."
 msgstr "የምንጩ ጽሑፍ በመጀመሪያው ቋንቋ (እንግሊዝኛ) ይታያል።"
 
+#: advisory/templates/advisory/library.html:69
 msgid "No guidance documents match these filters."
 msgstr "ከእነዚህ ማጣሪያዎች ጋር የሚዛመድ የመመሪያ ሰነድ የለም።"
 
+#: advisory/views.py:271
 msgid "The AI assistant is available once the analysis has completed."
 msgstr "የAI ረዳቱ ትንተናው ከተጠናቀቀ በኋላ ይገኛል።"
 
+#: advisory/views.py:122 advisory/views.py:232
 msgid "This conversation has reached its question limit."
 msgstr "ይህ ውይይት የጥያቄ ገደቡ ላይ ደርሷል።"
 
+#: advisory/views.py:129 advisory/views.py:238
 msgid "Too many questions in the last hour. Please try again later."
 msgstr "ባለፈው ሰዓት ውስጥ ብዙ ጥያቄዎች ተጠይቀዋል። እባክዎ ቆይተው እንደገና ይሞክሩ።"
 
+#: advisory/chat.py:196
 msgid ""
 "The model's output for this case (two-spotted spider mites) is a pest result"
 " outside the disease scope of this assistant, so no disease guidance is "
@@ -2139,6 +2731,7 @@ msgstr ""
 "ስለዚህ ምንም የበሽታ መመሪያ አይሰጥም። የአካባቢዎን የግብርና ኤክስቴንሽን አገልግሎት ማማከር ወይም በፈቃደኝነት "
 "የባለሙያ ግምገማ መጠየቅ ይችላሉ።"
 
+#: advisory/chat.py:203
 msgid ""
 "The model's confidence for this case is below the reliability threshold, so "
 "the result is uncertain and this assistant does not give disease-specific "
@@ -2150,6 +2743,7 @@ msgstr ""
 "ረዳት ለዚህ ጉዳይ በሽታ-ተኮር መመሪያ አይሰጥም። የተጎዳውን ቅጠል የበለጠ ግልጽ ፎቶ ማንሳት፣ የአካባቢዎን የግብርና "
 "ኤክስቴንሽን አገልግሎት ማማከር ወይም በፈቃደኝነት የባለሙያ ግምገማ መጠየቅ ያስቡ።"
 
+#: advisory/chat.py:209
 msgid ""
 "The model's tentative result for this case is a healthy plant. That is not a"
 " guarantee, and this assistant answers only from disease guidance sources, "
@@ -2161,6 +2755,7 @@ msgstr ""
 "ምንጮች ብቻ ስለሆነ ለዚህ ጉዳይ ተጨማሪ ምክር መስጠት አይችልም። ምልክቶች ካዩ ወይም ከተባባሱ ግልጽ ፎቶ ያንሱ፣ "
 "የአካባቢዎን የግብርና ኤክስቴንሽን አገልግሎት ያማክሩ ወይም በፈቃደኝነት የባለሙያ ግምገማ ይጠይቁ።"
 
+#: advisory/chat.py:219
 msgid ""
 "The retrieved sources do not answer this question, so no guidance is given. "
 "Please consult your local extension service or request a voluntary expert "
@@ -2169,6 +2764,7 @@ msgstr ""
 "የተገኙት ምንጮች ይህንን ጥያቄ አይመልሱም፣ ስለዚህ ምንም መመሪያ አይሰጥም። እባክዎ የአካባቢዎን የግብርና ኤክስቴንሽን "
 "አገልግሎት ያማክሩ ወይም በፈቃደኝነት የባለሙያ ግምገማ ይጠይቁ።"
 
+#: advisory/chat.py:265
 msgid ""
 "The AI writer is unavailable or its answer could not be verified. These "
 "excerpts from the cited sources are shown in their original language "
@@ -2177,24 +2773,29 @@ msgstr ""
 "የAI ጸሐፊ አይገኝም ወይም መልሱ ሊረጋገጥ አልቻለም። እነዚህ ከተጠቀሱት ምንጮች የተወሰዱ ክፍሎች በመጀመሪያው ቋንቋ "
 "(እንግሊዝኛ) ተቀምጠዋል፦"
 
+#: advisory/chat.py:746
 msgid ""
 "The guidance sources are temporarily unavailable. Please try again later."
 msgstr "የመመሪያ ምንጮች ለጊዜው አይገኙም። እባክዎ ቆይተው እንደገና ይሞክሩ።"
 
+#: advisory/chat.py:748
 msgid ""
 "No verified sources were found for this condition, so no answer can be "
 "given."
 msgstr "ለዚህ ሁኔታ የተረጋገጡ ምንጮች አልተገኙም፣ ስለዚህ መልስ መስጠት አይቻልም።"
 
+#: diagnoses/templates/diagnoses/case_detail.html:270
 msgid "model confidence"
 msgstr "የሞዴል እርግጠኝነት"
 
+#: diagnoses/templates/diagnoses/analyzing.html:139
 msgid "Open the case to retry"
 msgstr "እንደገና ለመሞከር ጉዳዩን ይክፈቱ"
 
 msgid "Actions taken"
 msgstr "የተወሰዱ እርምጃዎች"
 
+#: diagnoses/templates/diagnoses/case_detail.html:251
 msgid ""
 "Updated guidance is being prepared. The previous advisory remains available "
 "below."
@@ -2203,31 +2804,39 @@ msgstr "የተሻሻለ መመሪያ እየተዘጋጀ ነው። የቀድሞ�
 msgid "Recommended Action Tracking"
 msgstr "የሚመከሩ እርምጃዎች ክትትል"
 
+#: diagnoses/templates/diagnoses/case_detail.html:228
 msgid ""
 "Grounded guidance generation starts automatically. This page will update "
 "when it is ready."
 msgstr "በማስረጃ ላይ የተመሠረተ መመሪያ ዝግጅት በራሱ ይጀምራል። ዝግጁ ሲሆን ይህ ገጽ ይዘምናል።"
 
+#: diagnoses/templates/diagnoses/case_detail.html:244
 msgid ""
 "This is a photo reassessment of an earlier case. The original diagnosis and "
 "its history are preserved."
 msgstr "ይህ የቀድሞ ጉዳይ የፎቶ ድጋሚ ግምገማ ነው። የመጀመሪያው ምርመራና ታሪኩ ተጠብቀዋል።"
 
+#: diagnoses/templates/diagnoses/analyzing.html:127
 msgid "Retrieving evidence and preparing guidance..."
 msgstr "ማስረጃ በማግኘት መመሪያ በማዘጋጀት ላይ..."
 
 msgid "Update"
 msgstr "አዘምን"
 
+#: diagnoses/templates/diagnoses/case_detail.html:268
 msgid "Original assessment"
 msgstr "የመጀመሪያ ግምገማ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:297
+#: expert_reviews/templates/expert_reviews/case_detail.html:37
 msgid "No follow-up observations yet."
-msgstr "እስካሁን ምንም የክትትል ምልከታ የለም።"
+msgstr "እስካሁን የሰብል ክትትል ምልከታዎች የሉም።"
 
+#: diagnoses/templates/diagnoses/_follow_up_form.html:16
 msgid "Save Follow-up"
 msgstr "ክትትል አስቀምጥ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:284
 msgid "Symptoms-based guidance update, no new image classification"
 msgstr "በምልክቶች ላይ የተመሠረተ የመመሪያ ማሻሻያ፤ አዲስ የምስል ምደባ የለም"
 
@@ -2237,54 +2846,69 @@ msgstr "የክትትል ምልከታዎችና ድጋሚ ግምገማ"
 msgid "Add a follow-up"
 msgstr "ክትትል ጨምር"
 
+#: diagnoses/templates/diagnoses/analyzing.html:126
 msgid "Building agricultural advisory"
 msgstr "የግብርና ምክር በማዘጋጀት ላይ"
 
 msgid "This advisory has no trackable actions."
 msgstr "ይህ ምክር ሊከታተሉ የሚችሉ እርምጃዎች የሉትም።"
 
+#: diagnoses/templates/diagnoses/analyzing.html:138
 msgid "Unable to finish automatically"
 msgstr "በራስ-ሰር ማጠናቀቅ አልተቻለም"
 
 msgid "Advisory version"
 msgstr "የምክር ስሪት"
 
+#: diagnoses/templates/diagnoses/case_detail.html:444
 msgid "Preparing advisory."
 msgstr "ምክር በማዘጋጀት ላይ።"
 
+#: diagnoses/templates/diagnoses/_follow_up_observation.html:5
 msgid "Progress notes"
 msgstr "የሂደት ማስታወሻዎች"
 
+#: diagnoses/templates/diagnoses/case_detail.html:284
 msgid "View reassessment"
 msgstr "ድጋሚ ግምገማውን ይመልከቱ"
 
+#: diagnoses/templates/diagnoses/analyzing.html:132
 msgid "Opening completed case"
 msgstr "የተጠናቀቀውን ጉዳይ በመክፈት ላይ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:291
 msgid "The new photograph will be classified."
 msgstr "አዲሱ ፎቶ ይመደባል።"
 
+#: diagnoses/templates/diagnoses/case_detail.html:446
 msgid "Generating recommendations."
 msgstr "ምክሮችን በማመንጨት ላይ።"
 
+#: diagnoses/templates/diagnoses/analyzing.html:134
 msgid "Your advisory is ready"
 msgstr "ምክርዎ ዝግጁ ነው"
 
+#: diagnoses/templates/diagnoses/case_detail.html:245
 msgid "View original case"
 msgstr "የመጀመሪያውን ጉዳይ ይመልከቱ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:447
 msgid "Advisory unavailable. Retry available."
 msgstr "ምክር አይገኝም። እንደገና መሞከር ይቻላል።"
 
+#: diagnoses/templates/diagnoses/case_detail.html:283
 msgid "Reassessment requested"
 msgstr "ድጋሚ ግምገማ ተጠይቋል"
 
+#: diagnoses/templates/diagnoses/case_detail.html:268
 msgid "Photo reassessment"
 msgstr "የፎቶ ድጋሚ ግምገማ"
 
+#: diagnoses/templates/diagnoses/analyzing.html:119
 msgid "Classifying leaf health..."
 msgstr "የቅጠል ጤና በመመደብ ላይ..."
 
+#: diagnoses/templates/diagnoses/case_detail.html:291
 msgid ""
 "No photograph: guidance is updated from your observations; no new image "
 "classification."
@@ -2299,18 +2923,24 @@ msgstr "ሁኔታ የተቀየረበት"
 msgid "Notes (optional)"
 msgstr "ማስታወሻ (አማራጭ)"
 
+#: diagnoses/templates/diagnoses/case_detail.html:445
 msgid "Retrieving agricultural evidence."
 msgstr "የግብርና ማስረጃ በማግኘት ላይ።"
 
+#: diagnoses/templates/diagnoses/analyzing.html:135
 msgid "Diagnosis complete; advisory needs attention"
 msgstr "ምርመራ ተጠናቅቋል፤ ምክሩ ትኩረት ይፈልጋል"
 
+#: diagnoses/templates/diagnoses/_follow_up_observation.html:8
 msgid "Follow-up photograph"
 msgstr "የክትትል ፎቶ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:287
+#: diagnoses/templates/diagnoses/case_detail.html:290
 msgid "Request Reassessment"
 msgstr "ድጋሚ ግምገማ ጠይቅ"
 
+#: diagnoses/templates/diagnoses/case_detail.html:264
 msgid "Assessments"
 msgstr "ግምገማዎች"
 
@@ -2320,29 +2950,36 @@ msgid ""
 msgstr ""
 "ለምክር ስሪት %(version)s የሚያደርጉትን ይከታተሉ። እነዚህን ሁኔታዎች መቀየር የሚችሉት እርስዎ ብቻ ነዎት።"
 
+#: advisory/views.py:66
 msgid "Action updated."
 msgstr "እርምጃ ተዘምኗል።"
 
+#: advisory/views.py:68
 msgid "The action could not be updated."
 msgstr "እርምጃውን ማዘመን አልተቻለም።"
 
+#: diagnoses/views.py:313
 msgid "Follow-up observation saved."
-msgstr "የክትትል ምልከታ ተቀምጧል።"
+msgstr "የክትትል ምልከታው ተቀምጧል።"
 
+#: diagnoses/views.py:328
 msgid ""
 "Reassessment requested. Updated guidance will appear on this page when "
 "ready."
 msgstr "ድጋሚ ግምገማ ተጠይቋል። የተሻሻለ መመሪያ ዝግጁ ሲሆን በዚህ ገጽ ይታያል።"
 
+#: diagnoses/forms.py:144
 msgid "The observation time cannot be in the future."
 msgstr "የምልከታ ጊዜ ወደፊት መሆን አይችልም።"
 
+#: diagnoses/forms.py:150
 msgid "Add symptoms, a photograph, notes, or actions taken."
 msgstr "ምልክቶችን፣ ፎቶን፣ ማስታወሻን ወይም የተወሰዱ እርምጃዎችን ያክሉ።"
 
 msgid "Device location"
 msgstr "የመሣሪያ አካባቢ"
 
+#: diagnoses/templates/diagnoses/dashboard.html:202
 msgid "Refresh"
 msgstr "አድስ"
 
@@ -2358,18 +2995,23 @@ msgstr "የአካባቢ ምንጭ"
 msgid "No forecast is available."
 msgstr "ምንም ትንበያ አይገኝም።"
 
+#: diagnoses/templates/diagnoses/dashboard.html:206
+#: diagnoses/templates/diagnoses/dashboard.html:246
 msgid "Loading weather..."
 msgstr "የአየር ሁኔታ በመጫን ላይ..."
 
 msgid "No earlier observation is available to show."
 msgstr "የሚታይ የቀድሞ ምልከታ የለም።"
 
+#: diagnoses/templates/diagnoses/dashboard.html:247
 msgid "Weather could not be loaded. Check your connection and try again."
 msgstr "የአየር ሁኔታን መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።"
 
+#: weather/templates/weather/search.html:16
 msgid "Your browser will ask for permission only after you press this button."
 msgstr "አሳሽዎ ፈቃድ የሚጠይቀው ይህን ቁልፍ ከተጫኑ በኋላ ብቻ ነው።"
 
+#: diagnoses/templates/diagnoses/case_detail.html:88
 msgid "Weather observation history"
 msgstr "የአየር ሁኔታ ምልከታ ታሪክ"
 
@@ -2379,12 +3021,14 @@ msgstr "የእርሻ መገለጫ (በከተማ ደረጃ ግምታዊ አካባ
 msgid "Change location"
 msgstr "አካባቢ ቀይር"
 
+#: weather/templates/weather/search.html:15
 msgid "Use my current location"
 msgstr "አሁን ያለሁበትን አካባቢ ተጠቀም"
 
 msgid "Try again"
 msgstr "እንደገና ሞክር"
 
+#: weather/templates/weather/widget.html:36
 msgid "Last successful update"
 msgstr "መጨረሻ የተሳካ ዝመና"
 
@@ -2395,6 +3039,7 @@ msgid ""
 "This browser does not support device location. Search for a town instead."
 msgstr "ይህ አሳሽ የመሣሪያ አካባቢን አይደግፍም። በምትኩ ከተማ ይፈልጉ።"
 
+#: weather/templates/weather/search.html:7
 msgid ""
 "No farm location is saved on your profile. Search for a town or use your "
 "device location to see local weather."
@@ -2409,6 +3054,7 @@ msgstr ""
 "የመጨረሻው የተሳካ ምልከታ እየታየ ነው። የቀጥታ የአየር ሁኔታን ማደስ አልተቻለም፤ ስለዚህ እነዚህ እሴቶች ያረጁ ሊሆኑ "
 "ይችላሉ።"
 
+#: diagnoses/templates/diagnoses/case_detail.html:84
 msgid ""
 "Latest saved observation was taken %(age)s ago. Weather is shown only from "
 "observations recorded for this case; it is not refreshed automatically and "
@@ -2423,116 +3069,161 @@ msgstr "የትምህርት ናሙና ማስረጃ፤ በባለሙያ አልተ�
 msgid "educational prototype"
 msgstr "የትምህርት ናሙና"
 
+#: advisory/templates/advisory/library.html:52
 msgid "Educational prototype, not professionally verified"
 msgstr "የትምህርት ናሙና፤ በባለሙያ አልተረጋገጠም"
+
+#: advisory/views.py:38
 msgid "Advisory generation is only available for completed cases."
 msgstr "ምክር ማዘጋጀት ለተጠናቀቁ ጉዳዮች ብቻ ይገኛል።"
 
+#: advisory/views.py:51
 msgid "Agricultural advisory generation has been queued."
 msgstr "የግብርና ምክር ማዘጋጀት ወረፋ ውስጥ ገብቷል።"
 
-msgid "The advisory could not be generated in the selected language. Please retry."
+#: advisory/workflow.py:245
+msgid ""
+"The advisory could not be generated in the selected language. Please retry."
 msgstr "ምክሩ በተመረጠው ቋንቋ ሊዘጋጅ አልቻለም። እባክዎ እንደገና ይሞክሩ።"
 
-msgid "Approved agricultural evidence is currently unavailable. Please retry later."
+#: advisory/workflow.py:249
+msgid ""
+"Approved agricultural evidence is currently unavailable. Please retry later."
 msgstr "የተፈቀደ የግብርና ማስረጃ አሁን አይገኝም። እባክዎ ቆይተው ይሞክሩ።"
 
+#: expert_reviews/services.py:31
 msgid "Sign in to FarmSra AI"
 msgstr "ወደ FarmSra AI ይግቡ"
 
-msgid "Understand Your <br><span style=\"color: var(--brand); font-style: italic;\">Crop's Health</span>"
-msgstr "የሰብልዎን <br><span style=\"color: var(--brand); font-style: italic;\">ጤንነት ይረዱ</span>"
+#: users/templates/users/welcome.html:13
+msgid ""
+"Understand Your <br><span style=\"color: var(--brand); font-style: "
+"italic;\">Crop's Health</span>"
+msgstr ""
+"የሰብልዎን <br><span style=\"color: var(--brand); font-style: italic;\">ጤንነት "
+"ይረዱ</span>"
 
+#: users/templates/users/welcome.html:46
 msgid "Tomato · Potato · Maize"
 msgstr "ቲማቲም · ድንች · በቆሎ"
 
+#: diagnoses/templates/diagnoses/dashboard.html:77
 msgid "East Africa"
 msgstr "ምሥራቅ አፍሪካ"
 
+#: weather/services.py:168
 msgid "Clear sky"
 msgstr "ጥርት ያለ ሰማይ"
 
+#: weather/services.py:168
 msgid "Mainly clear"
 msgstr "በአብዛኛው ጥርት ያለ"
 
+#: weather/services.py:168
 msgid "Partly cloudy"
 msgstr "በከፊል ደመናማ"
 
+#: weather/services.py:168
 msgid "Overcast"
 msgstr "ሙሉ ደመናማ"
 
+#: weather/services.py:169
 msgid "Fog"
 msgstr "ጭጋግ"
 
+#: weather/services.py:169
 msgid "Depositing rime fog"
 msgstr "በረዶ የሚያስቀምጥ ጭጋግ"
 
+#: weather/services.py:170
 msgid "Light drizzle"
 msgstr "ቀላል ጠብታማ ዝናብ"
 
+#: weather/services.py:170
 msgid "Moderate drizzle"
 msgstr "መካከለኛ ጠብታማ ዝናብ"
 
+#: weather/services.py:170
 msgid "Dense drizzle"
 msgstr "ከባድ ጠብታማ ዝናብ"
 
+#: weather/services.py:171
 msgid "Light freezing drizzle"
 msgstr "ቀላል በረዶ ሰሪ ጠብታማ ዝናብ"
 
+#: weather/services.py:171
 msgid "Dense freezing drizzle"
 msgstr "ከባድ በረዶ ሰሪ ጠብታማ ዝናብ"
 
+#: weather/services.py:172
 msgid "Slight rain"
 msgstr "ቀላል ዝናብ"
 
+#: weather/services.py:172
 msgid "Moderate rain"
 msgstr "መካከለኛ ዝናብ"
 
+#: weather/services.py:172
 msgid "Heavy rain"
 msgstr "ከባድ ዝናብ"
 
+#: weather/services.py:173
 msgid "Light freezing rain"
 msgstr "ቀላል በረዶ ሰሪ ዝናብ"
 
+#: weather/services.py:173
 msgid "Heavy freezing rain"
 msgstr "ከባድ በረዶ ሰሪ ዝናብ"
 
+#: weather/services.py:174
 msgid "Slight snow"
 msgstr "ቀላል በረዶ"
 
+#: weather/services.py:174
 msgid "Moderate snow"
 msgstr "መካከለኛ በረዶ"
 
+#: weather/services.py:174
 msgid "Heavy snow"
 msgstr "ከባድ በረዶ"
 
+#: weather/services.py:175
 msgid "Snow grains"
 msgstr "የበረዶ ቅንጣቶች"
 
+#: weather/services.py:176
 msgid "Slight rain showers"
 msgstr "ቀላል የዝናብ ሻወር"
 
+#: weather/services.py:176
 msgid "Moderate rain showers"
 msgstr "መካከለኛ የዝናብ ሻወር"
 
+#: weather/services.py:176
 msgid "Violent rain showers"
 msgstr "ኃይለኛ የዝናብ ሻወር"
 
+#: weather/services.py:177
 msgid "Slight snow showers"
 msgstr "ቀላል የበረዶ ሻወር"
 
+#: weather/services.py:177
 msgid "Heavy snow showers"
 msgstr "ከባድ የበረዶ ሻወር"
 
+#: weather/services.py:178
 msgid "Thunderstorm"
 msgstr "ነጎድጓዳማ ዝናብ"
 
+#: weather/services.py:179
 msgid "Thunderstorm with slight hail"
 msgstr "ቀላል በረዶ ያለው ነጎድጓዳማ ዝናብ"
 
+#: weather/services.py:179
 msgid "Thunderstorm with heavy hail"
 msgstr "ከባድ በረዶ ያለው ነጎድጓዳማ ዝናብ"
 
+#: weather/services.py:201 weather/services.py:209
 msgid "Unknown"
 msgstr "ያልታወቀ"
 
@@ -2551,7 +3242,8 @@ msgstr "የባለሙያ ግምገማ ጥያቄዎ ተመድቧል።"
 msgid "FarmSra AI referral awaiting assignment"
 msgstr "የFarmSra AI ሪፈራል ምደባ በመጠበቅ ላይ ነው"
 
-msgid "A farmer requested any available expert. Sign in to assign the request."
+msgid ""
+"A farmer requested any available expert. Sign in to assign the request."
 msgstr "አንድ ገበሬ ማንኛውንም የሚገኝ ባለሙያ ጠይቋል። ጥያቄውን ለመመደብ ይግቡ።"
 
 msgid "New FarmSra AI message"
@@ -2565,9 +3257,11 @@ msgstr "የFarmSra AI ባለሙያ ግምገማ ቀርቧል"
 
 msgid "An expert has submitted a review for your crop-health case."
 msgstr "አንድ ባለሙያ ለሰብል ጤና ጉዳይዎ ግምገማ አቅርቧል።"
+
 msgid "Keep the information farmers use when choosing an expert up to date."
 msgstr "ገበሬዎች ባለሙያ ሲመርጡ የሚጠቀሙበትን መረጃ ወቅታዊ ያድርጉ።"
 
+#: expert_reviews/forms.py:67
 msgid "Professional description"
 msgstr "ሙያዊ መግለጫ"
 
@@ -2577,34 +3271,2139 @@ msgstr "የሚያገለግሉባቸውን ካውንቲዎች፣ ክልሎች፣ 
 msgid "Only an authorized administrator can change verification."
 msgstr "ማረጋገጫን መቀየር የሚችለው የተፈቀደለት አስተዳዳሪ ብቻ ነው።"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:33
 msgid "Case History Shared by Consent"
 msgstr "በፈቃድ የተጋራ የጉዳይ ታሪክ"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:39
 msgid "Assessments and reassessments"
 msgstr "ግምገማዎች እና ድጋሚ ግምገማዎች"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:44
 msgid "Advisory history"
 msgstr "የምክር ታሪክ"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:47
 msgid "No advisory history is available."
 msgstr "ምንም የምክር ታሪክ አይገኝም።"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:49
 msgid "Recommendation action progress"
 msgstr "የምክር ተግባር እድገት"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:52
 msgid "No recommendation actions are being tracked."
 msgstr "በክትትል ላይ ያለ የምክር ተግባር የለም።"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:57
 msgid "No weather observations are available."
 msgstr "ምንም የአየር ሁኔታ ምልከታ አይገኝም።"
-msgid "Follow-up observations"
-msgstr "የክትትል ምልከታዎች"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:34
+msgid "Follow-up observations"
+msgstr "የሰብል ክትትል ምልከታዎች"
+
+#: expert_reviews/templates/expert_reviews/case_detail.html:54
 msgid "Weather observations"
 msgstr "የአየር ሁኔታ ምልከታዎች"
 
+#: diagnoses/templates/diagnoses/experts.html:42 expert_reviews/forms.py:69
 msgid "Service areas"
 msgstr "የአገልግሎት አካባቢዎች"
 
+#: expert_reviews/forms.py:67
 msgid "Specialization"
 msgstr "ልዩ ሙያ"
+
+#. Registered-location weather interface
+#: weather/templates/weather/widget.html:19
+#: weather/templates/weather/widget.html:3
+msgid "Weather location"
+msgstr "የአየር ሁኔታ አካባቢ"
+
+#. Registered-location weather interface
+msgid "Registered farm fallback"
+msgstr "አማራጭ የተመዘገበ እርሻ"
+
+#. Registered-location weather interface
+#: crops/forms.py:10 crops/forms.py:22 crops/templates/crops/crop_list.html:20
+#: crops/templates/crops/crop_list.html:9
+#: crops/templates/crops/farm_list.html:7 weather/models.py:51
+#: weather/templates/weather/location_picker.html:10
+#: weather/templates/weather/widget.html:6
+msgid "Registered farm"
+msgstr "የተመዘገበ እርሻ"
+
+#. Registered-location weather interface
+#: diagnoses/templates/diagnoses/case_detail.html:74
+#: weather/templates/weather/case_summary.html:8
+#: weather/templates/weather/widget.html:18
+msgid "Registered farm fallback (approximate town-level weather)."
+msgstr "አማራጭ የተመዘገበ እርሻ (በከተማ ደረጃ የተገመተ የአየር ሁኔታ)።"
+
+#. Registered-location weather interface
+#: weather/templates/weather/widget.html:25
+msgid "Current conditions"
+msgstr "ወቅታዊ የአየር ሁኔታ"
+
+#. Registered-location weather interface
+#: weather/templates/weather/widget.html:52
+msgid ""
+"Weather is currently unavailable for this registered location. Try again "
+"later."
+msgstr "ለዚህ የተመዘገበ አካባቢ የአየር ሁኔታ አሁን አይገኝም። በኋላ እንደገና ይሞክሩ።"
+
+#. Registered-location weather interface
+#: weather/templates/weather/case_summary.html:13
+#: weather/templates/weather/widget.html:54
+msgid "Weather can influence disease risk but cannot confirm a disease."
+msgstr "የአየር ሁኔታ በበሽታ ስጋት ላይ ተጽዕኖ ሊኖረው ይችላል፤ ግን በሽታን ማረጋገጥ አይችልም።"
+
+#. Registered-location weather interface
+#: weather/templates/weather/case_summary.html:11
+msgid "Saved observation; this is not a live weather update."
+msgstr "የተቀመጠ ምልከታ፤ ይህ ቀጥታ የአየር ሁኔታ ማሻሻያ አይደለም።"
+
+#. Registered-location weather interface
+#: weather/services.py:472
+msgid "Register a crop growing location or a farm town to view weather."
+msgstr "የአየር ሁኔታን ለማየት ሰብሉ የሚበቅልበትን አካባቢ ወይም የእርሻ ከተማ ይመዝግቡ።"
+
+#. Registered-location weather interface
+#: diagnoses/templates/diagnoses/case_detail.html:105
+msgid ""
+"Weather uses the registered crop location, or the registered farm town when "
+"the crop location is missing."
+msgstr ""
+"የአየር ሁኔታ የተመዘገበውን የሰብል አካባቢ ይጠቀማል፤ የሰብል አካባቢ ከሌለ የተመዘገበውን የእርሻ ከተማ ይጠቀማል።"
+
+#. Weather access validation
+#: weather/views.py:70
+msgid "Invalid registered crop."
+msgstr "የተመዘገበው ሰብል ልክ አይደለም።"
+
+#. Weather access validation
+#: weather/views.py:127 weather/views.py:32
+msgid "Only farmers can access weather."
+msgstr "የአየር ሁኔታን ማየት የሚችሉት ገበሬዎች ብቻ ናቸው።"
+
+#. Weather access validation
+#: weather/views.py:198
+msgid "Only the case owner can capture weather."
+msgstr "የአየር ሁኔታን ማስቀመጥ የሚችለው የጉዳዩ ባለቤት ብቻ ነው።"
+
+#. Registered farm coordinates
+#: weather/geocoding.py:140 weather/services.py:294
+msgid ""
+"Geocoding service is temporarily unavailable. Your registered location has "
+"been kept. Select your farm on the map or try again later."
+msgstr ""
+"አካባቢን የመፈለጊያ አገልግሎት ለጊዜው አይገኝም። የተመዘገበው አካባቢዎ ተጠብቋል። እርሻዎን በካርታ ይምረጡ ወይም በኋላ"
+" ይሞክሩ።"
+
+#. Registered farm coordinates
+#: weather/geocoding.py:141 weather/geocoding.py:149 weather/geocoding.py:152
+#: weather/geocoding.py:154
+msgid ""
+"The address could not be resolved precisely. Select your farm on the map."
+msgstr "አድራሻው በትክክል ሊገኝ አልቻለም። እርሻዎን በካርታ ይምረጡ።"
+
+#. Registered farm coordinates
+#: crops/templates/crops/crop_detail.html:6
+#: users/templates/users/settings_location.html:39
+#: weather/templates/weather/location_picker.html:9
+#: weather/templates/weather/widget.html:16
+msgid "Select farm coordinates on map"
+msgstr "የእርሻዎን መጋጠሚያዎች በካርታ ይምረጡ"
+
+#. Registered farm coordinates
+#: diagnoses/templates/diagnoses/case_detail.html:65
+msgid ""
+"Approximate locality weather; the exact farm has not been confirmed. Select "
+"your farm on the map."
+msgstr "ይህ ግምታዊ የአካባቢ አየር ሁኔታ ነው፤ የእርሻው ትክክለኛ ቦታ አልተረጋገጠም። እርሻዎን በካርታ ይምረጡ።"
+
+#. Registered farm coordinates
+#: weather/templates/weather/widget.html:21
+msgid "Using farmer-confirmed farm coordinates."
+msgstr "ገበሬው ያረጋገጣቸውን የእርሻ መጋጠሚያዎች በመጠቀም ላይ።"
+
+#. Registered farm coordinates
+#: weather/location_forms.py:21 weather/views.py:111
+msgid "I confirm this pin marks my registered farm or crop growing location."
+msgstr "ይህ ምልክት የተመዘገበውን እርሻዬን ወይም ሰብሉ የሚበቅልበትን ቦታ እንደሚያመለክት አረጋግጣለሁ።"
+
+#. Registered farm coordinates
+#: weather/views.py:160
+msgid "Farm coordinates saved. Weather will use this confirmed location."
+msgstr "የእርሻ መጋጠሚያዎች ተቀምጠዋል። የአየር ሁኔታ ይህን የተረጋገጠ ቦታ ይጠቀማል።"
+
+#. Registered farm coordinates
+#: weather/templates/weather/location_picker.html:12
+msgid ""
+"Move and zoom the map, then click your actual farm. The map center is only a"
+" starting area, not a saved farm location. You can also enter coordinates "
+"manually."
+msgstr ""
+"ካርታውን አንቀሳቅሰው ያጉሉት፤ ከዚያም የእርሻዎን ትክክለኛ ቦታ ይጫኑ። የካርታው መሀል መነሻ አካባቢ ብቻ ነው፤ "
+"የተቀመጠ የእርሻ ቦታ አይደለም። መጋጠሚያዎችንም በእጅ ማስገባት ይችላሉ።"
+
+#. Registered farm coordinates
+msgid "If the map cannot load, enter your farm coordinates below."
+msgstr "ካርታው ካልተጫነ የእርሻዎን መጋጠሚያዎች ከታች ያስገቡ።"
+
+#. Registered farm coordinates
+#: weather/templates/weather/location_picker.html:25
+msgid "Save farm coordinates"
+msgstr "የእርሻ መጋጠሚያዎችን አስቀምጥ"
+
+#. Registered farm coordinates
+#: weather/templates/weather/location_picker.html:28
+msgid ""
+"Address search uses Open-Meteo and Photon / OpenStreetMap. Nearby landmarks "
+"are not treated as your farm."
+msgstr ""
+"የአድራሻ ፍለጋ Open-Meteo እና Photon / OpenStreetMap ይጠቀማል። በአቅራቢያ ያሉ የቦታ ምልክቶች "
+"እንደ እርሻዎ አይቆጠሩም።"
+
+#. Registered farm coordinates
+#: weather/location_forms.py:19 weather/views.py:109
+msgid "Latitude"
+msgstr "ኬክሮስ"
+
+#. Registered farm coordinates
+#: weather/location_forms.py:20 weather/views.py:110
+msgid "Longitude"
+msgstr "ኬንትሮስ"
+
+#. Registered farm coordinates
+#: weather/services.py:512
+msgid "The address changed while resolving it. Please try again."
+msgstr "አድራሻው በፍለጋ ሂደት ተቀይሯል። እንደገና ይሞክሩ።"
+
+#. Registered farm coordinates
+#: weather/templates/weather/widget.html:22
+msgid "Weather coordinates"
+msgstr "የአየር ሁኔታ መጋጠሚያዎች"
+
+#. Structured farm registration
+msgid ""
+"Administrative data: GeoNames / geoBoundaries and their credited sources. "
+"Dataset years are shown with the options; missing areas may be selected on "
+"the map."
+msgstr ""
+"የአስተዳደር አካባቢ መረጃ፦ GeoNames / geoBoundaries እና ምንጮቻቸው። የመረጃው ዓመት ከምርጫዎቹ ጋር "
+"ይታያል፤ የጎደሉ አካባቢዎችን በካርታ ይምረጡ።"
+
+#. Structured farm registration
+msgid "Administrative level"
+msgstr "የአስተዳደር ደረጃ"
+
+#. Structured farm registration
+#: crops/templates/crops/archive_confirm.html:10
+#: crops/templates/crops/crop_form.html:11
+#: crops/templates/crops/crop_restore_confirm.html:4
+#: crops/templates/crops/farm_delete_confirm.html:6
+#: crops/templates/crops/farm_form.html:10
+msgid "Cancel"
+msgstr "ሰርዝ"
+
+#. Structured farm registration
+#: weather/location_forms.py:81
+msgid ""
+"Confirm the actual farm pin before saving. Missing detailed areas may be "
+"skipped."
+msgstr "ከማስቀመጥዎ በፊት የእርሻዎን ትክክለኛ ምልክት ያረጋግጡ። ያልተገኙ ዝርዝር አካባቢዎችን መዝለል ይችላሉ።"
+
+#. Structured farm registration
+msgid "Confirm the selected farm pin before assigning crops to it."
+msgstr "ሰብሎችን ከማያያዝዎ በፊት የተመረጠውን የእርሻ ምልክት ያረጋግጡ።"
+
+#. Structured farm registration
+#: weather/views.py:215 weather/views.py:83
+msgid ""
+"Confirm this farm's actual map pin before requesting farm-specific weather."
+msgstr "ለዚህ እርሻ የተለየ የአየር ሁኔታ ከመጠየቅዎ በፊት ትክክለኛውን የካርታ ምልክት ያረጋግጡ።"
+
+#. Structured farm registration
+#: weather/geography_views.py:23
+#: weather/templates/weather/admin_location_fields.html:4
+#: weather/templates/weather/location_fields.html:3
+msgid "County"
+msgstr "ካውንቲ"
+
+#. Structured farm registration
+#: weather/geography_views.py:23
+#: weather/templates/weather/admin_location_fields.html:4
+#: weather/templates/weather/location_fields.html:3
+msgid "Region"
+msgstr "ክልል"
+
+#. Structured farm registration
+#: weather/geography_views.py:23
+#: weather/templates/weather/admin_location_fields.html:4
+#: weather/templates/weather/location_fields.html:3
+msgid "Zone"
+msgstr "ዞን"
+
+#. Structured farm registration
+#: weather/geography_views.py:25
+#: weather/templates/weather/admin_location_fields.html:4
+#: weather/templates/weather/location_fields.html:3
+msgid "Subcounty"
+msgstr "ንዑስ ካውንቲ"
+
+#. Structured farm registration
+#: weather/geography_views.py:24
+#: weather/templates/weather/admin_location_fields.html:5
+#: weather/templates/weather/location_fields.html:4
+msgid "Ward"
+msgstr "ቀጠና"
+
+#. Structured farm registration
+#: weather/geography_views.py:24
+#: weather/templates/weather/admin_location_fields.html:5
+#: weather/templates/weather/location_fields.html:4
+msgid "Woreda"
+msgstr "ወረዳ"
+
+#. Structured farm registration
+#: weather/templates/weather/location_fields.html:11
+msgid "Detailed geography is unavailable here. Confirm the farm on the map."
+msgstr "ዝርዝር የአካባቢ መረጃ እዚህ አይገኝም። እርሻዎን በካርታ ያረጋግጡ።"
+
+#. Structured farm registration
+#: crops/templates/crops/crop_list.html:24
+msgid "Edit"
+msgstr "አርትዕ"
+
+#. Structured farm registration
+#: crops/templates/crops/farm_form.html:6
+#: weather/templates/weather/location_fields.html:16
+msgid "Farm name"
+msgstr "የእርሻ ስም"
+
+#. Structured farm registration
+#: crops/forms.py:64
+msgid "Farm name is required."
+msgstr "የእርሻ ስም ያስፈልጋል።"
+
+#. Structured farm registration
+#: weather/geography_views.py:154
+msgid ""
+"Geocoding service is temporarily unavailable. Use the map or enter "
+"coordinates."
+msgstr "የአካባቢ ፍለጋ አገልግሎት ለጊዜው አይገኝም። ካርታውን ይጠቀሙ ወይም መጋጠሚያዎችን ያስገቡ።"
+
+#. Structured farm registration
+#: weather/geography_views.py:69
+msgid "Invalid administrative parent."
+msgstr "የላይኛው የአስተዳደር አካባቢ ልክ አይደለም።"
+
+#. Structured farm registration
+#: weather/views.py:57
+msgid "Invalid location selection."
+msgstr "የአካባቢ ምርጫው ልክ አይደለም።"
+
+#. Structured farm registration
+msgid ""
+"Legacy registration: review its location and confirm the actual farm pin."
+msgstr "የቀድሞ ምዝገባ፦ አካባቢውን ይገምግሙና የእርሻውን ትክክለኛ ምልክት ያረጋግጡ።"
+
+#. Structured farm registration
+#: weather/templates/weather/location_fields.html:12
+msgid ""
+"Location options could not be loaded. Use the map or enter coordinates."
+msgstr "የአካባቢ ምርጫዎች ሊጫኑ አልቻሉም። ካርታውን ይጠቀሙ ወይም መጋጠሚያዎችን ያስገቡ።"
+
+#. Structured farm registration
+#: crops/templates/crops/farm_list.html:13
+msgid "No registered farms yet."
+msgstr "እስካሁን የተመዘገቡ እርሻዎች የሉም።"
+
+#. Structured farm registration
+msgid "Register another farm"
+msgstr "ሌላ እርሻ ይመዝግቡ"
+
+#. Structured farm registration
+#: weather/templates/weather/location_fields.html:22
+msgid "Search a named locality or road"
+msgstr "አካባቢን ወይም መንገድን በስም ይፈልጉ"
+
+#. Structured farm registration
+msgid "Search country"
+msgstr "አገር ይፈልጉ"
+
+#. Structured farm registration
+#: weather/geography_views.py:155
+#: weather/templates/weather/location_fields.html:26
+msgid "Search results only center the map. Confirm your actual farm pin."
+msgstr "የፍለጋ ውጤቶች ካርታውን ብቻ ያማክላሉ። የእርሻዎን ትክክለኛ ምልክት ያረጋግጡ።"
+
+#. Structured farm registration
+#: weather/templates/weather/admin_location_fields.html:6
+#: weather/templates/weather/location_fields.html:6
+msgid "Select an area"
+msgstr "አካባቢ ይምረጡ"
+
+#. Structured farm registration
+#: weather/admin_forms.py:16 weather/location_forms.py:16
+#: weather/location_forms.py:72
+msgid "Select country"
+msgstr "አገር ይምረጡ"
+
+#. Structured farm registration
+#: weather/geography_views.py:115
+msgid "Select country and enter at least three search characters."
+msgstr "አገር ይምረጡና ቢያንስ ሦስት የፍለጋ ፊደላት ያስገቡ።"
+
+#. Structured farm registration
+#: weather/location_forms.py:68 weather/services.py:448
+#: weather/services.py:451 weather/services.py:453 weather/services.py:463
+#: weather/views.py:46 weather/views.py:65
+msgid "Select one of your registered farms."
+msgstr "ከተመዘገቡት እርሻዎችዎ አንዱን ይምረጡ።"
+
+#. Structured farm registration
+#: diagnoses/forms.py:65
+msgid "Select the crop growing location"
+msgstr "ሰብሉ የሚበቅልበትን ቦታ ይምረጡ"
+
+#. Structured farm registration
+#: weather/admin_forms.py:36 weather/location_forms.py:76
+#: weather/location_forms.py:78
+msgid "The administrative area does not belong to the selected country."
+msgstr "የአስተዳደር አካባቢው የተመረጠው አገር አካል አይደለም።"
+
+#. Structured farm registration
+#: weather/location_forms.py:88 weather/views.py:151
+msgid ""
+"The pin is outside the selected administrative area. Correct the selection "
+"or select a less detailed area."
+msgstr "ምልክቱ ከተመረጠው የአስተዳደር አካባቢ ውጭ ነው። ምርጫውን ያስተካክሉ ወይም ሰፋ ያለ አካባቢ ይምረጡ።"
+
+#. Structured farm registration
+#: diagnoses/forms.py:66
+msgid ""
+"With multiple farms, a diagnosis must identify its registered crop location."
+msgstr "ብዙ እርሻዎች ካሉ ምርመራው የተመዘገበውን የሰብል ቦታ መለየት አለበት።"
+
+#. Structured farm registration
+msgid "Your farms"
+msgstr "እርሻዎችዎ"
+
+#. Structured farm registration
+#: weather/templates/weather/location_fields.html:13
+msgid ""
+"Your previous location is preserved. Review the administrative selectors and"
+" confirm a farm pin to correct this legacy registration."
+msgstr ""
+"የቀድሞ አካባቢዎ ተጠብቋል። ይህን የቀድሞ ምዝገባ ለማስተካከል የአስተዳደር ምርጫዎችን ይገምግሙና የእርሻ ምልክት "
+"ያረጋግጡ።"
+
+#. Structured farm registration
+#: weather/templates/weather/widget.html:17
+msgid "Manage farms"
+msgstr "እርሻዎችን ያስተዳድሩ"
+
+#. Structured farm registration
+#: weather/templates/weather/widget.html:13
+msgid "Registered farm profile"
+msgstr "የተመዘገበ የእርሻ መገለጫ"
+
+#. Structured farm registration
+#: crops/models.py:35
+msgid "Own growing location"
+msgstr "የራሱ የማብቀያ ቦታ"
+
+#. Structured farm registration
+#: crops/models.py:35
+msgid "Farm location"
+msgstr "የእርሻ ቦታ"
+
+#. Structured farm registration
+msgid "Crop growing location"
+msgstr "ሰብሉ የሚበቅልበት ቦታ"
+
+#. Structured farm registration
+#: weather/admin_forms.py:34 weather/location_forms.py:74
+msgid ""
+"Country data is unavailable. Please ask the administrator to import the "
+"geography dataset."
+msgstr "የአገር መረጃ አይገኝም። አስተዳዳሪው የአካባቢ መረጃውን እንዲያስገባ ይጠይቁ።"
+
+#. Structured farm registration
+#: weather/geography_views.py:155
+msgid "No verified matches in the selected area. Select your farm on the map."
+msgstr "በተመረጠው አካባቢ የተረጋገጠ ተዛማጅ ቦታ አልተገኘም። እርሻዎን በካርታ ይምረጡ።"
+
+#. Structured farm registration
+#: weather/templates/weather/location_fields.html:15
+msgid "Previous recorded location"
+msgstr "ቀድሞ የተመዘገበ አካባቢ"
+
+#. Structured farm registration
+#: weather/templates/weather/admin_location_fields.html:5
+#: weather/templates/weather/location_fields.html:5
+msgid "District"
+msgstr "ወረዳ"
+
+#. Structured farm registration
+#: diagnoses/templates/diagnoses/guidance.html:25
+msgid "Uploaded crop leaf"
+msgstr "የተሰቀለ የሰብል ቅጠል"
+
+#. Structured farm registration
+#: diagnoses/templates/diagnoses/case_detail.html:64
+#: weather/templates/weather/case_summary.html:5
+msgid ""
+"Saved weather belongs to an earlier farm coordinate. Capture current weather"
+" for the confirmed crop location."
+msgstr ""
+"የተቀመጠው የአየር ሁኔታ የቀድሞ የእርሻ መጋጠሚያ ነው። ለተረጋገጠው የሰብል ቦታ ወቅታዊ የአየር ሁኔታ ያግኙ።"
+
+#: crops/templates/crops/farm_list.html:3 templates/base.html:39
+#: users/templates/users/settings_base.html:16
+msgid "My Farms"
+msgstr "የእኔ እርሻዎች"
+
+#: weather/geography_views.py:24
+#: weather/templates/weather/admin_location_fields.html:5
+#: weather/templates/weather/location_fields.html:4
+msgid "Kebele"
+msgstr "ቀበሌ"
+
+#: weather/templates/weather/admin_location_fields.html:5
+#: weather/templates/weather/location_fields.html:4
+msgid "Locality / Village"
+msgstr "አካባቢ / መንደር"
+
+#: weather/templates/weather/admin_location_fields.html:5
+#: weather/templates/weather/location_fields.html:4
+msgid "Area"
+msgstr "አካባቢ"
+
+#: users/forms.py:162 users/forms.py:53
+msgid "Preferred language"
+msgstr "የሚመርጡት ቋንቋ"
+
+#: crops/forms.py:10
+msgid "Crop name"
+msgstr "የሰብል ስም"
+
+#: crops/forms.py:10 crops/templates/crops/crop_detail.html:16
+#: crops/templates/crops/crop_list.html:10
+msgid "Species"
+msgstr "የሰብል ዓይነት"
+
+#: crops/forms.py:10 crops/templates/crops/crop_list.html:19
+msgid "Planting date"
+msgstr "የተከለበት ቀን"
+
+#: crops/templates/crops/crop_form.html:5
+msgid "Edit crop"
+msgstr "ሰብል ያርትዑ"
+
+#: crops/templates/crops/crop_form.html:9
+msgid "Add a new farm"
+msgstr "አዲስ እርሻ ያክሉ"
+
+msgid "Archive farm"
+msgstr "እርሻውን ወደ ማህደር ያስገቡ"
+
+#: crops/templates/crops/crop_detail.html:10
+msgid "Archive crop"
+msgstr "ሰብሉን ወደ ማህደር ያስገቡ"
+
+#: crops/templates/crops/archive_confirm.html:4
+msgid "Remove from active registrations?"
+msgstr "ከንቁ ምዝገባዎች ይወገድ?"
+
+#: crops/templates/crops/archive_confirm.html:9
+#: crops/templates/crops/farm_delete_confirm.html:6
+msgid "Confirm archive"
+msgstr "ወደ ማህደር ማስገባትን ያረጋግጡ"
+
+#: crops/templates/crops/archive_confirm.html:6
+msgid ""
+"This archives the registration. Diagnosis history and recorded locations are"
+" preserved."
+msgstr "ምዝገባው ወደ ማህደር ይገባል። የምርመራ ታሪክ እና የተመዘገቡ ቦታዎች ይጠበቃሉ።"
+
+#: crops/templates/crops/archive_confirm.html:7
+msgid ""
+"Crops still assigned to this farm will also be archived. Reassign them first"
+" if they should remain active."
+msgstr ""
+"በዚህ እርሻ ያሉ ሰብሎችም ወደ ማህደር ይገባሉ። ንቁ ሆነው እንዲቀጥሉ ከፈለጉ መጀመሪያ ወደ ሌላ እርሻ ያዛውሯቸው።"
+
+#: users/templates/users/register.html:5
+msgid ""
+"Create your account, then add your farms and register crops under their "
+"growing sites."
+msgstr "መለያዎን ይፍጠሩ፣ ከዚያ እርሻዎችን ያክሉና ሰብሎችን በሚበቅሉበት ቦታ ስር ይመዝግቡ።"
+
+#: crops/templates/crops/crop_form.html:10
+msgid ""
+"Your previous growing location is preserved. Select the registered farm for "
+"this crop before saving."
+msgstr "የቀድሞው የሰብል ቦታ ተጠብቋል። ከማስቀመጥዎ በፊት ለዚህ ሰብል የተመዘገበ እርሻ ይምረጡ።"
+
+#: weather/templates/weather/admin_location_fields.html:14
+#: weather/templates/weather/location_fields.html:21
+msgid "Geographic data sources and currency"
+msgstr "የአካባቢ መረጃ ምንጮች እና ወቅታዊነት"
+
+msgid ""
+"GeoNames and geoBoundaries reference data may be historical or incomplete. "
+"Source years appear below each control. Missing areas can be located on the "
+"map."
+msgstr ""
+"የGeoNames እና geoBoundaries መረጃ የቆየ ወይም ያልተሟላ ሊሆን ይችላል። የምንጩ ዓመት ከምርጫው በታች "
+"ይታያል። የጎደሉ ቦታዎችን በካርታ ይምረጡ።"
+
+#: weather/templates/weather/location_fields.html:28
+#: weather/templates/weather/location_picker.html:14
+msgid "Click the map to mark the farm, then confirm the pin."
+msgstr "እርሻውን ለማመልከት ካርታውን ይጫኑ፣ ከዚያ ምልክቱን ያረጋግጡ።"
+
+#: weather/templates/weather/location_fields.html:28
+#: weather/templates/weather/location_picker.html:14
+msgid ""
+"Map tiles are unavailable. Try again later, or use your position while at "
+"the farm and confirm it."
+msgstr "ካርታው አይገኝም። ቆይተው ይሞክሩ፣ ወይም በእርሻው ላይ ሆነው ያሉበትን ቦታ ተጠቅመው ያረጋግጡ።"
+
+#: weather/templates/weather/location_fields.html:28
+#: weather/templates/weather/location_picker.html:14
+msgid "Check this position and confirm it only if you are at your farm."
+msgstr "ይህን ቦታ ይመልከቱና በእርሻዎ ላይ ከሆኑ ብቻ ያረጋግጡ።"
+
+#: weather/templates/weather/location_fields.html:28
+#: weather/templates/weather/location_picker.html:14
+msgid ""
+"Position could not be obtained. Search a nearby locality or try the map "
+"again."
+msgstr "ቦታዎን ማግኘት አልተቻለም። አቅራቢያ ያለ አካባቢ ይፈልጉ ወይም ካርታውን እንደገና ይሞክሩ።"
+
+#: weather/templates/weather/location_fields.html:29
+#: weather/templates/weather/location_picker.html:15
+msgid "Use my position while at the farm"
+msgstr "በእርሻው ላይ ስሆን ያለሁበትን ቦታ ተጠቀም"
+
+#: weather/templates/weather/location_fields.html:30
+msgid "Advanced: enter coordinates"
+msgstr "የላቀ፦ መጋጠሚያዎችን ያስገቡ"
+
+#: crops/templates/crops/crop_form.html:11
+msgid "Save"
+msgstr "አስቀምጥ"
+
+#: weather/templates/weather/location_fields.html:21
+msgid ""
+"Reference data may be historical or incomplete. Source years appear below "
+"each control. Missing areas can be located on the map."
+msgstr ""
+"የማጣቀሻ መረጃ የቆየ ወይም ያልተሟላ ሊሆን ይችላል። የምንጩ ዓመት ከምርጫው በታች ይታያል። የጎደሉ ቦታዎችን በካርታ "
+"ይምረጡ።"
+
+#: weather/templates/weather/admin_location_fields.html:6
+#: weather/templates/weather/location_fields.html:7
+msgid "Select a region"
+msgstr "ክልል ይምረጡ"
+
+#: weather/templates/weather/admin_location_fields.html:6
+#: weather/templates/weather/location_fields.html:7
+msgid "Select a zone"
+msgstr "ዞን ይምረጡ"
+
+#: weather/templates/weather/admin_location_fields.html:7
+#: weather/templates/weather/location_fields.html:8
+msgid "Select a woreda"
+msgstr "ወረዳ ይምረጡ"
+
+#: weather/templates/weather/admin_location_fields.html:7
+#: weather/templates/weather/location_fields.html:8
+msgid "Select a kebele"
+msgstr "ቀበሌ ይምረጡ"
+
+#: weather/templates/weather/admin_location_fields.html:8
+#: weather/templates/weather/location_fields.html:9
+msgid "Select a county"
+msgstr "ካውንቲ ይምረጡ"
+
+#: weather/templates/weather/admin_location_fields.html:8
+#: weather/templates/weather/location_fields.html:9
+msgid "Select a subcounty"
+msgstr "ንዑስ ካውንቲ ይምረጡ"
+
+#: weather/templates/weather/admin_location_fields.html:8
+#: weather/templates/weather/location_fields.html:10
+msgid "Select a ward"
+msgstr "ቀጠና ይምረጡ"
+
+#: weather/templates/weather/admin_location_fields.html:8
+#: weather/templates/weather/location_fields.html:10
+msgid "Select a locality"
+msgstr "አካባቢ ይምረጡ"
+
+#: crops/templates/crops/farm_form.html:9
+msgid "Save Farm"
+msgstr "እርሻውን አስቀምጥ"
+
+#: crops/templates/crops/farm_delete_confirm.html:3
+#: crops/templates/crops/farm_form.html:11
+#: crops/templates/crops/farm_list.html:12
+msgid "Delete Farm"
+msgstr "እርሻውን ሰርዝ"
+
+#: crops/templates/crops/farm_form.html:4
+msgid "Edit farm"
+msgstr "እርሻ ያርትዑ"
+
+#: crops/templates/crops/farm_form.html:4
+#: crops/templates/crops/farm_list.html:3
+msgid "Add farm"
+msgstr "እርሻ ያክሉ"
+
+#: crops/views.py:100
+msgid "Farm saved."
+msgstr "እርሻው ተቀምጧል።"
+
+#: crops/views.py:100
+msgid "Farm changes saved."
+msgstr "የእርሻው ለውጦች ተቀምጠዋል።"
+
+#: crops/views.py:157
+msgid "Farm deleted."
+msgstr "እርሻው ተሰርዟል።"
+
+#: crops/views.py:154
+msgid "Farm archived to preserve its crops and diagnosis history."
+msgstr "ሰብሎቿንና የምርመራ ታሪክን ለመጠበቅ እርሻው ወደ ማህደር ገብቷል።"
+
+#: crops/templates/crops/farm_delete_confirm.html:4
+msgid ""
+"This farm has crop records. It will be archived with its crops to preserve "
+"diagnosis history. Reassign crops first if they should remain active."
+msgstr ""
+"ይህ እርሻ የሰብል መዝገቦች አሉት። የምርመራ ታሪክን ለመጠበቅ ከሰብሎቹ ጋር ወደ ማህደር ይገባል። ንቁ ሆነው እንዲቆዩ "
+"ከፈለጉ ሰብሎቹን መጀመሪያ ያዛውሩ።"
+
+#: crops/templates/crops/farm_delete_confirm.html:5
+msgid "Delete this farm permanently? This action cannot be undone."
+msgstr "ይህን እርሻ በቋሚነት ይሰርዙ? ይህን እርምጃ መመለስ አይቻልም።"
+
+#: crops/templates/crops/farm_delete_confirm.html:6
+msgid "Confirm deletion"
+msgstr "መሰረዙን ያረጋግጡ"
+
+#: weather/admin_forms.py:38
+msgid "Select a region or county. More detailed levels are optional."
+msgstr "ክልል ወይም ካውንቲ ይምረጡ። ዝርዝር ደረጃዎች አማራጭ ናቸው።"
+
+#: weather/geography_views.py:104
+#: weather/templates/weather/admin_location_fields.html:9
+msgid ""
+"No more detailed locations are available. You can save the current "
+"selection."
+msgstr "ተጨማሪ ዝርዝር ቦታዎች አይገኙም። ያለውን ምርጫ ማስቀመጥ ይችላሉ።"
+
+#: weather/templates/weather/admin_location_fields.html:9
+msgid ""
+"Location options could not be loaded. Retry or save the current valid "
+"selection."
+msgstr "የቦታ ምርጫዎችን መጫን አልተቻለም። እንደገና ይሞክሩ ወይም ያለውን ትክክለኛ ምርጫ ያስቀምጡ።"
+
+#: weather/services.py:457
+msgid ""
+"Weather coordinates are unavailable for this administrative selection. "
+"Choose a valid location in My Farms."
+msgstr "ለዚህ የአስተዳደር ምርጫ የአየር ሁኔታ መጋጠሚያ አይገኝም። በየእኔ እርሻዎች ውስጥ ትክክለኛ ቦታ ይምረጡ።"
+
+#: weather/templates/weather/case_summary.html:7
+#: weather/templates/weather/widget.html:20
+msgid ""
+"Approximate weather for the selected administrative area; this is not an "
+"exact farm observation."
+msgstr "ለተመረጠው የአስተዳደር አካባቢ ግምታዊ የአየር ሁኔታ ነው፤ ትክክለኛ የእርሻ ልኬት አይደለም።"
+
+#: crops/templates/crops/crop_list.html:6
+msgid "Manage crops under their registered farms."
+msgstr "ሰብሎችን በተመዘገቡ እርሻዎቻቸው ስር ያስተዳድሩ።"
+
+#: crops/templates/crops/crop_list.html:30
+#: crops/templates/crops/crop_list.html:7
+#: crops/templates/crops/farm_list.html:11
+msgid "Add Crop"
+msgstr "ሰብል ያክሉ"
+
+#: crops/templates/crops/crop_list.html:20
+#: crops/templates/crops/crop_list.html:9
+msgid "Farm"
+msgstr "እርሻ"
+
+#: crops/templates/crops/crop_list.html:9
+msgid "All farms"
+msgstr "ሁሉም እርሻዎች"
+
+#: crops/templates/crops/crop_list.html:10
+msgid "All species"
+msgstr "ሁሉም የሰብል ዓይነቶች"
+
+#: crops/templates/crops/crop_list.html:11
+msgid "Registration status"
+msgstr "የምዝገባ ሁኔታ"
+
+#: crops/templates/crops/crop_list.html:11
+msgid "Active registrations"
+msgstr "ንቁ ምዝገባዎች"
+
+#: crops/templates/crops/crop_list.html:11
+msgid "All registrations"
+msgstr "ሁሉም ምዝገባዎች"
+
+#: crops/templates/crops/crop_list.html:11
+#: crops/templates/crops/crop_list.html:18
+#: crops/templates/crops/crop_list.html:20
+#: crops/templates/crops/crop_list.html:9
+#: crops/templates/crops/farm_list.html:8
+msgid "Archived"
+msgstr "በማህደር የተቀመጠ"
+
+#: crops/templates/crops/crop_list.html:12
+#: crops/templates/crops/crop_list.html:30
+msgid "Clear filters"
+msgstr "ማጣሪያዎችን አጽዳ"
+
+#: crops/templates/crops/crop_list.html:14
+msgid "View archived crops"
+msgstr "በማህደር ያሉ ሰብሎችን ይመልከቱ"
+
+#: crops/templates/crops/crop_list.html:26
+#: crops/templates/crops/crop_restore_confirm.html:3
+#: crops/templates/crops/crop_restore_confirm.html:4
+msgid "Restore crop"
+msgstr "ሰብሉን መልስ"
+
+#: crops/templates/crops/crop_list.html:21
+msgid ""
+"Farm assignment needs correction. Edit this crop to select one of your "
+"farms."
+msgstr "የእርሻ ምደባው ማስተካከያ ይፈልጋል። ከእርሻዎችዎ አንዱን ለመምረጥ ሰብሉን ያርትዑ።"
+
+#: crops/templates/crops/crop_list.html:26
+msgid "Delete crop"
+msgstr "ሰብሉን ሰርዝ"
+
+#: crops/templates/crops/crop_list.html:28
+msgid "No crops match these filters."
+msgstr "ከእነዚህ ማጣሪያዎች ጋር የሚዛመዱ ሰብሎች የሉም።"
+
+#: crops/templates/crops/crop_list.html:29
+#: crops/templates/crops/farm_list.html:4
+msgid ""
+"A farm registration does not register crops automatically. Add each crop "
+"under its growing farm."
+msgstr "እርሻ መመዝገብ ሰብሎችን በራሱ አይመዘግብም። እያንዳንዱን ሰብል በሚበቅልበት እርሻ ስር ያክሉ።"
+
+#: crops/templates/crops/farm_list.html:9
+msgid "Registered crops"
+msgstr "የተመዘገቡ ሰብሎች"
+
+#: crops/templates/crops/farm_list.html:10
+msgid "View Crops"
+msgstr "ሰብሎችን ይመልከቱ"
+
+#: crops/templates/crops/farm_list.html:12
+msgid "Edit Farm"
+msgstr "እርሻውን ያርትዑ"
+
+#: crops/views.py:67
+msgid "Crop registered successfully."
+msgstr "ሰብሉ በተሳካ ሁኔታ ተመዝግቧል።"
+
+#: crops/views.py:83
+msgid "Crop changes saved."
+msgstr "የሰብሉ ለውጦች ተቀምጠዋል።"
+
+#: crops/views.py:125
+msgid "Crop archived. Diagnosis history is preserved."
+msgstr "ሰብሉ ወደ ማህደር ገብቷል። የምርመራ ታሪኩ ተጠብቋል።"
+
+#: crops/views.py:135
+msgid "Reassign this crop to an active farm before restoring it."
+msgstr "ሰብሉን ከመመለስዎ በፊት ወደ ንቁ እርሻ ያዛውሩት።"
+
+#: crops/views.py:139
+msgid "Crop restored."
+msgstr "ሰብሉ ተመልሷል።"
+
+#: crops/views.py:44
+msgid "Select a valid crop species."
+msgstr "ትክክለኛ የሰብል ዓይነት ይምረጡ።"
+
+#: crops/views.py:46
+msgid "Select a valid registration status."
+msgstr "ትክክለኛ የምዝገባ ሁኔታ ይምረጡ።"
+
+#: crops/templates/crops/crop_list.html:14
+msgid "%(count)s archived crop is preserved."
+msgid_plural "%(count)s archived crops are preserved."
+msgstr[0] "በማህደር ያለ %(count)s ሰብል ተጠብቋል።"
+msgstr[1] "በማህደር ያሉ %(count)s ሰብሎች ተጠብቀዋል።"
+
+#: users/templates/users/settings_base.html:6
+msgid "Expert Settings"
+msgstr "የባለሙያ ቅንብሮች"
+
+#: users/templates/users/settings_base.html:6
+msgid "Manage your account, language and notifications."
+msgstr "መለያዎን፣ ቋንቋዎን እና ማሳወቂያዎችን ያስተዳድሩ።"
+
+#: users/templates/users/settings_base.html:10
+msgid "Settings navigation"
+msgstr "የቅንብሮች አሰሳ"
+
+#: users/templates/users/settings_base.html:16
+msgid "Growing locations are managed in My Farms."
+msgstr "የሰብል ማብቀያ ቦታዎች በየእኔ እርሻዎች ውስጥ ይተዳደራሉ።"
+
+#: expert_reviews/templates/expert_reviews/settings_account.html:4
+#: users/templates/users/settings_account.html:3
+msgid ""
+"Update your name and email address. Your role and access permissions are "
+"managed by an administrator."
+msgstr "ስምዎን እና ኢሜይልዎን ያዘምኑ። ሚናዎንና የመዳረሻ ፈቃዶችዎን አስተዳዳሪ ያስተዳድራል።"
+
+#: expert_reviews/templates/expert_reviews/settings_account.html:3
+#: users/templates/users/settings_account.html:4
+#: users/templates/users/settings_preferences.html:4
+msgid "Saving changes…"
+msgstr "ለውጦችን በማስቀመጥ ላይ…"
+
+#: users/views.py:101
+msgid "Account changes saved."
+msgstr "የመለያ ለውጦች ተቀምጠዋል።"
+
+#: users/views.py:130
+msgid "Preferences saved."
+msgstr "ምርጫዎች ተቀምጠዋል።"
+
+#: expert_reviews/views.py:366
+msgid "Account and professional profile saved."
+msgstr "መለያውና የሙያ መገለጫው ተቀምጠዋል።"
+
+#: users/templates/users/settings_preferences.html:3
+msgid "Choose the language used throughout your workspace."
+msgstr "በመሥሪያ ቦታዎ ውስጥ የሚጠቀሙበትን ቋንቋ ይምረጡ።"
+
+#: users/templates/users/settings_preferences.html:6
+msgid "Save Preferences"
+msgstr "ምርጫዎችን አስቀምጥ"
+
+#: users/templates/users/settings_notifications.html:3
+msgid ""
+"Read your workspace updates and manage unread notifications in your inbox."
+msgstr "የሥራ ዝማኔዎችን ያንብቡና ያልተነበቡ ማሳወቂያዎችን በገቢ ሳጥንዎ ያስተዳድሩ።"
+
+#: users/templates/users/settings_notifications.html:5
+msgid "Your inbox contains assigned-case updates and consultation messages."
+msgstr "የገቢ ሳጥንዎ የተመደቡ ጉዳዮችን ዝማኔዎችና የምክክር መልዕክቶችን ይይዛል።"
+
+#: users/templates/users/settings_notifications.html:5
+msgid "Your inbox contains expert review updates and consultation messages."
+msgstr "የገቢ ሳጥንዎ የባለሙያ ግምገማ ዝማኔዎችና የምክክር መልዕክቶችን ይይዛል።"
+
+#: users/templates/users/settings_notifications.html:6
+msgid "Individual delivery preferences are not currently available."
+msgstr "የግል የማድረስ ምርጫዎች በአሁኑ ጊዜ አይገኙም።"
+
+#: expert_reviews/templates/expert_reviews/settings_account.html:9
+msgid ""
+"Keep your specialization, service areas and consultation availability up to "
+"date."
+msgstr "ልዩ ሙያዎን፣ የአገልግሎት አካባቢዎችዎንና ለምክክር መገኘትዎን ያዘምኑ።"
+
+#: expert_reviews/templates/expert_reviews/settings_account.html:14
+msgid "Consultation languages"
+msgstr "የምክክር ቋንቋዎች"
+
+#: users/forms.py:126
+msgid "Each part of the name must be %(limit)s characters or fewer."
+msgstr "እያንዳንዱ የስም ክፍል %(limit)s ፊደላት ወይም ከዚያ ያነሰ መሆን አለበት።"
+
+#: expert_reviews/forms.py:70
+msgid "Use %(limit_value)s characters or fewer."
+msgstr "%(limit_value)s ፊደላት ወይም ከዚያ ያነሰ ይጠቀሙ።"
+
+#: expert_reviews/models.py:16
+msgid "Verified"
+msgstr "ተረጋግጧል"
+
+#: expert_reviews/models.py:15
+msgid "Unverified"
+msgstr "አልተረጋገጠም"
+
+#: expert_reviews/models.py:11
+msgid "Available"
+msgstr "ይገኛል"
+
+#: expert_reviews/models.py:12
+msgid "Unavailable"
+msgstr "አይገኝም"
+
+# Nationwide geographic hierarchy labels
+#: weather/geography_views.py:25
+msgid "Subcity"
+msgstr "ክፍለ ከተማ"
+
+#: weather/geography_views.py:26
+msgid "Constituency"
+msgstr "የምርጫ ክልል"
+
+#: weather/geography_views.py:26
+msgid "Division"
+msgstr "ክፍል"
+
+#: weather/geography_views.py:27
+msgid "Sublocation"
+msgstr "ንዑስ አካባቢ"
+
+#: weather/geography_views.py:27
+msgid "Census area"
+msgstr "የቆጠራ አካባቢ"
+
+#: weather/geography_views.py:28
+msgid "City administration"
+msgstr "የከተማ አስተዳደር"
+
+#: weather/geography_views.py:28
+msgid "Contested area"
+msgstr "አከራካሪ አካባቢ"
+
+#: weather/geography_views.py:29
+msgid "Special zone"
+msgstr "ልዩ ዞን"
+
+#: weather/geography_views.py:29
+msgid "Special woreda"
+msgstr "ልዩ ወረዳ"
+
+#: weather/geography_views.py:25
+msgid "Locality"
+msgstr "አካባቢ"
+
+#: weather/geography_views.py:30
+msgid "Special administrative area"
+msgstr "ልዩ የአስተዳደር አካባቢ"
+
+# Compact crop follow-up form
+#: diagnoses/forms.py:114
+#: diagnoses/templates/diagnoses/_follow_up_observation.html:3
+msgid "Crop condition"
+msgstr "የሰብሉ ሁኔታ"
+
+#: diagnoses/models.py:134
+msgid "Improving"
+msgstr "እየተሻሻለ ነው"
+
+#: diagnoses/models.py:135
+msgid "No change"
+msgstr "ለውጥ የለም"
+
+#: diagnoses/models.py:136
+msgid "Getting worse"
+msgstr "እየባሰ ነው"
+
+#: diagnoses/forms.py:114
+#: diagnoses/templates/diagnoses/_follow_up_observation.html:4
+msgid "Changes in symptoms"
+msgstr "በምልክቶች ላይ የታዩ ለውጦች"
+
+#: diagnoses/forms.py:115
+msgid "New crop photograph (optional)"
+msgstr "አዲስ የሰብል ፎቶ (አማራጭ)"
+
+#: diagnoses/forms.py:115
+msgid "Observation date and time"
+msgstr "የምልከታ ቀን እና ሰዓት"
+
+#: diagnoses/forms.py:116
+#: diagnoses/templates/diagnoses/_follow_up_observation.html:6
+msgid "Actions or treatments attempted (optional)"
+msgstr "የተሞከሩ እርምጃዎች ወይም ህክምናዎች (አማራጭ)"
+
+#: diagnoses/forms.py:129 diagnoses/forms.py:130
+msgid "Select the crop condition"
+msgstr "የሰብሉን ሁኔታ ይምረጡ"
+
+#: diagnoses/forms.py:130
+msgid "Select a valid crop condition."
+msgstr "ትክክለኛ የሰብል ሁኔታ ይምረጡ።"
+
+#: diagnoses/templates/diagnoses/_follow_up_form.html:5
+msgid "Please correct the follow-up fields below."
+msgstr "እባክዎ ከታች ያሉትን የክትትል መስኮች ያስተካክሉ።"
+
+#: diagnoses/templates/diagnoses/_follow_up_form.html:15
+msgid "Saving an observation does not change the original diagnosis."
+msgstr "ምልከታን ማስቀመጥ የመጀመሪያውን ምርመራ አይለውጠውም።"
+
+#: diagnoses/forms.py:118
+msgid "Select an observation date and time."
+msgstr "የምልከታ ቀን እና ሰዓት ይምረጡ።"
+
+#: diagnoses/forms.py:118
+msgid "Enter a valid observation date and time."
+msgstr "ትክክለኛ የምልከታ ቀን እና ሰዓት ያስገቡ።"
+
+#: diagnoses/forms.py:109 diagnoses/forms.py:117 diagnoses/views.py:306
+#: diagnoses/views.py:310
+msgid "Reload the follow-up form and try again."
+msgstr "የክትትል ቅጹን እንደገና ይክፈቱ እና ደግመው ይሞክሩ።"
+
+# Agricultural consultation and follow-up presentation
+#: diagnoses/templates/diagnoses/experts.html:8
+msgid "Crop advice and consultation"
+msgstr "የሰብል ምክር እና ምክክር"
+
+#: diagnoses/templates/diagnoses/experts.html:10
+msgid ""
+"Find agricultural support for your crop. Choose a completed diagnosis to "
+"request a review."
+msgstr "ለሰብልዎ የግብርና ድጋፍ ያግኙ። የባለሙያ ግምገማ ለመጠየቅ የተጠናቀቀ ምርመራ ይምረጡ።"
+
+#: diagnoses/templates/diagnoses/experts.html:12
+msgid "Choose a diagnosis for review"
+msgstr "ለግምገማ ምርመራ ይምረጡ"
+
+#: diagnoses/templates/diagnoses/experts.html:14
+msgid "Consultation sections"
+msgstr "የምክክር ክፍሎች"
+
+#: diagnoses/templates/diagnoses/experts.html:19
+msgid "How crop consultation works"
+msgstr "የሰብል ምክክር እንዴት ይሠራል"
+
+#: diagnoses/templates/diagnoses/experts.html:21
+msgid ""
+"Open your completed diagnosis, choose a recipient and give explicit consent."
+msgstr "የተጠናቀቀውን ምርመራ ይክፈቱ፣ ተቀባይ ይምረጡ እና ግልጽ ፈቃድ ይስጡ።"
+
+#: diagnoses/templates/diagnoses/experts.html:22
+msgid ""
+"The authorized agricultural expert reviews your crop case and observations."
+msgstr "ፈቃድ የተሰጠው የግብርና ባለሙያ የሰብልዎን ጉዳይ እና ምልከታዎች ይገመግማል።"
+
+#: diagnoses/templates/diagnoses/experts.html:23
+msgid "Read the response on your diagnosis page. You can revoke access there."
+msgstr "ምላሹን በምርመራዎ ገጽ ላይ ያንብቡ። የመዳረሻ ፈቃዱንም እዚያ መሰረዝ ይችላሉ።"
+
+#: diagnoses/templates/diagnoses/experts.html:44
+msgid "Profile details"
+msgstr "የመገለጫ ዝርዝሮች"
+
+#: diagnoses/templates/diagnoses/experts.html:48
+msgid ""
+"Your saved diagnoses and existing consultations are still available below."
+msgstr "የተቀመጡ ምርመራዎችዎ እና ነባር ምክክሮችዎ ከታች ይገኛሉ።"
+
+#: diagnoses/templates/diagnoses/experts.html:61
+msgid "Open consultation"
+msgstr "ምክክሩን ይክፈቱ"
+
+#: diagnoses/templates/diagnoses/experts.html:65
+msgid "No consultations yet"
+msgstr "እስካሁን ምክክሮች የሉም"
+
+#: diagnoses/templates/diagnoses/experts.html:65
+msgid ""
+"Choose a completed crop diagnosis and give consent to request an "
+"agricultural review."
+msgstr "የግብርና ግምገማ ለመጠየቅ የተጠናቀቀ የሰብል ምርመራ ይምረጡ እና ፈቃድ ይስጡ።"
+
+#: diagnoses/templates/diagnoses/_follow_up_form.html:13
+msgid "Selected crop photo preview"
+msgstr "የተመረጠው የሰብል ፎቶ ቅድመ እይታ"
+
+#: diagnoses/templates/diagnoses/_follow_up_form.html:13
+msgid "Preview only. Save the follow-up to upload this photo."
+msgstr "ይህ ቅድመ እይታ ብቻ ነው። ፎቶውን ለመጫን ክትትሉን ያስቀምጡ።"
+
+#: diagnoses/templates/diagnoses/_follow_up_form.html:16
+msgid "Saving follow-up..."
+msgstr "ክትትሉ እየተቀመጠ ነው..."
+
+#: diagnoses/templates/diagnoses/case_detail.html:257
+msgid "Crop Follow-up"
+msgstr "የሰብል ክትትል"
+
+#: diagnoses/templates/diagnoses/case_detail.html:276
+msgid "Previous follow-ups"
+msgstr "ቀደም ያሉ ክትትሎች"
+
+#: advisory/templates/advisory/_floating_chat.html:5
+msgid "AI"
+msgstr "AI"
+
+#: users/models.py:22
+msgid "Administrator"
+msgstr "አስተዳዳሪ"
+
+#: advisory/templates/advisory/_floating_chat.html:8
+msgid "Agricultural assistant"
+msgstr "የግብርና ረዳት"
+
+#: expert_reviews/models.py:121
+msgid "Alternative Assessment"
+msgstr "አማራጭ ግምገማ"
+
+#: advisory/templates/advisory/_floating_chat.html:32
+msgid "Ask about tomato, potato or maize…"
+msgstr "ስለ ቲማቲም፣ ድንች ወይም በቆሎ ይጠይቁ…"
+
+#: advisory/templates/advisory/_floating_chat.html:12
+msgid "Ask about your crops"
+msgstr "ስለ ሰብሎችዎ ይጠይቁ"
+
+#: advisory/templates/advisory/chat.html:11
+msgid "Ask follow-up questions about your crop or diagnosis."
+msgstr "ስለ ሰብልዎ ወይም የምርመራ ውጤቱ ተጨማሪ ጥያቄዎችን ይጠይቁ።"
+
+#: advisory/templates/advisory/_floating_chat.html:74
+msgid "Ask your first agricultural question."
+msgstr "የመጀመሪያ የግብርና ጥያቄዎን ይጠይቁ።"
+
+#: expert_reviews/models.py:55
+msgid "Awaiting Assignment"
+msgstr "ባለሙያ እስኪመደብ በመጠባበቅ ላይ"
+
+#: diagnoses/templates/diagnoses/guidance.html:89
+msgid ""
+"Begomovirus transmitted by Bemisia tabaci whiteflies. Upward curling and "
+"stunting."
+msgstr ""
+"Begomovirus በBemisia tabaci ነጭ ዝንቦች ይተላለፋል። ቅጠሎች ወደ ላይ ይጠቀለላሉ፣ እድገትም ይቀጭጫል።"
+
+#: advisory/views.py:207
+msgid "Check the question and selected crop or case."
+msgstr "ጥያቄውንና የተመረጠውን ሰብል ወይም ጉዳይ ያረጋግጡ።"
+
+#: diagnoses/templates/diagnoses/guidance.html:101
+msgid "Cigar-shaped elliptical gray-green lesions."
+msgstr "ሲጋራ የሚመስሉ ረዣዥም ሞላላ ግራጫማ አረንጓዴ ቁስሎች።"
+
+#: advisory/templates/advisory/_floating_chat.html:14
+msgid "Close agricultural assistant"
+msgstr "የግብርና ረዳቱን ዝጋ"
+
+#: diagnoses/templates/diagnoses/guidance.html:100
+msgid "Common Rust"
+msgstr "የተለመደ ዝገት"
+
+#: advisory/models.py:107 diagnoses/models.py:31
+msgid "Completed"
+msgstr "ተጠናቋል"
+
+#: diagnoses/templates/diagnoses/guidance.html:86
+msgid "Concentric rings, lower leaf yellowing. Prevent with drip irrigation."
+msgstr "ተደራራቢ ክብ ምልክቶችና የታችኛው ቅጠል ቢጫ መሆን። ለመከላከል የጠብታ መስኖ ይጠቀሙ።"
+
+#: notifications/models.py:12
+msgid "Coordinator Request"
+msgstr "ለአስተባባሪ የቀረበ ጥያቄ"
+
+#: crops/templates/crops/crop_detail.html:15
+msgid "Crop Details"
+msgstr "የሰብል ዝርዝሮች"
+
+#: templates/base.html:11
+msgid "Crop Health Intelligence"
+msgstr "የሰብል ጤና መረጃ"
+
+#: crops/templates/crops/crop_detail.html:23
+msgid "Diagnoses"
+msgstr "የምርመራ ውጤቶች"
+
+#: users/templates/users/workspace_unavailable.html:9
+msgid "EXPERT ACCOUNT"
+msgstr "የባለሙያ መለያ"
+
+#: diagnoses/templates/diagnoses/guidance.html:111
+#: diagnoses/templates/diagnoses/guidance.html:86
+msgid "Early Blight"
+msgstr "ቀደምት ዋግ"
+
+#: crops/templates/crops/crop_detail.html:8
+msgid "Edit Crop"
+msgstr "ሰብል አርትዕ"
+
+#: users/models.py:21
+msgid "Expert"
+msgstr "ባለሙያ"
+
+#: users/templates/users/workspace_unavailable.html:10
+msgid "Expert workspace is not available yet"
+msgstr "የባለሙያ የሥራ ቦታ ገና አይገኝም"
+
+#: diagnoses/models.py:32
+msgid "Failed"
+msgstr "አልተሳካም"
+
+#: advisory/templates/advisory/_floating_chat.html:11
+msgid "FarmSra Assistant"
+msgstr "የFarmSra ረዳት"
+
+#: advisory/templates/advisory/_floating_chat.html:35
+msgid "Finding agricultural evidence…"
+msgstr "የግብርና ማስረጃ በመፈለግ ላይ…"
+
+#: advisory/templates/advisory/_floating_chat.html:18
+msgid "General crop question"
+msgstr "አጠቃላይ የሰብል ጥያቄ"
+
+#: diagnoses/templates/diagnoses/guidance.html:100
+msgid "Golden-brown to cinnamon powdery pustules on both leaf surfaces."
+msgstr "በሁለቱም የቅጠል ገጽታዎች ላይ ከወርቃማ ቡናማ እስከ ቀረፋ ቀለም ያላቸው ዱቄታማ እብጠቶች።"
+
+#: diagnoses/templates/diagnoses/guidance.html:99
+msgid "Gray Leaf Spot"
+msgstr "ግራጫ የቅጠል ነጠብጣብ"
+
+#: crops/models.py:50
+msgid "Harvested"
+msgstr "ተሰብስቧል"
+
+#: expert_reviews/models.py:122
+msgid "Inconclusive"
+msgstr "ግልጽ ውሳኔ አልተሰጠም"
+
+#: weather/geography_views.py:73
+msgid "Invalid page."
+msgstr "ትክክለኛ ያልሆነ ገጽ።"
+
+#: diagnoses/templates/diagnoses/upload.html:69
+msgid "JPEG, PNG, or WebP · Maximum 10 MB"
+msgstr "JPEG፣ PNG ወይም WebP · ከፍተኛው መጠን 10 MB"
+
+#: diagnoses/templates/diagnoses/guidance.html:112
+#: diagnoses/templates/diagnoses/guidance.html:87
+msgid "Late Blight"
+msgstr "ዘግይቶ የሚከሰት ዋግ"
+
+#: diagnoses/templates/diagnoses/guidance.html:88
+msgid "Leaf Mold"
+msgstr "የቅጠል ሻጋታ"
+
+#: users/templates/users/workspace_unavailable.html:16
+msgid "Log out"
+msgstr "ውጣ"
+
+#: notifications/models.py:13
+msgid "New Message"
+msgstr "አዲስ መልዕክት"
+
+#: crops/templates/crops/crop_detail.html:36
+msgid "No diagnoses associated with this crop."
+msgstr "ከዚህ ሰብል ጋር የተያያዙ የምርመራ ውጤቶች የሉም።"
+
+#: diagnoses/templates/diagnoses/guidance.html:101
+msgid "Northern Leaf Blight"
+msgstr "ሰሜናዊ የቅጠል ዋግ"
+
+#: crops/templates/crops/crop_detail.html:20
+msgid "Notes"
+msgstr "ማስታወሻዎች"
+
+#: diagnoses/templates/diagnoses/guidance.html:88
+msgid "Olive-green fungal velvety growth on lower leaf surfaces."
+msgstr "በቅጠሎች የታችኛው ገጽ ላይ ቬልቬት የሚመስል ወይራማ አረንጓዴ የፈንገስ እድገት።"
+
+#: diagnoses/templates/diagnoses/guidance.html:112
+msgid "Oomycete causing rapid rot of foliar canopy and tuber blight."
+msgstr "Oomycete ቅጠሎችን በፍጥነት የሚያበሰብስና ድንችን በዋግ የሚያጠቃ ተውሳክ ነው።"
+
+#: advisory/templates/advisory/_floating_chat.html:5
+msgid "Open agricultural assistant"
+msgstr "የግብርና ረዳቱን ክፈት"
+
+#: diagnoses/models.py:29
+msgid "Pending"
+msgstr "በመጠባበቅ ላይ"
+
+#: crops/templates/crops/crop_detail.html:17
+msgid "Planting Date"
+msgstr "የተከለበት ቀን"
+
+#: diagnoses/models.py:30
+msgid "Processing"
+msgstr "በሂደት ላይ"
+
+#: diagnoses/templates/diagnoses/guidance.html:99
+msgid "Rectangular parallel lesions delimited by leaf veins."
+msgstr "በቅጠል ሥርዎች የተወሰኑ ትይዩ አራት ማዕዘን ቁስሎች።"
+
+#: crops/templates/crops/crop_detail.html:11
+msgid "Registered"
+msgstr "ተመዝግቧል"
+
+#: advisory/templates/advisory/_floating_chat.html:150
+msgid "Retry"
+msgstr "እንደገና ሞክር"
+
+#: expert_reviews/models.py:57
+msgid "Review Completed"
+msgstr "ግምገማው ተጠናቋል"
+
+#: advisory/views.py:218
+msgid "Select tomato, potato or maize for a general question."
+msgstr "ለአጠቃላይ ጥያቄ ቲማቲም፣ ድንች ወይም በቆሎ ይምረጡ።"
+
+#: expert_reviews/models.py:53
+msgid "Specific expert"
+msgstr "የተወሰነ ባለሙያ"
+
+#: diagnoses/templates/diagnoses/guidance.html:111
+msgid ""
+"Target-spot brown lesions with chlorotic halos, favored by alternating "
+"wet/dry cycles."
+msgstr "ቢጫ ክበቦች ያሏቸው ዒላማ የሚመስሉ ቡናማ ቁስሎች፤ እርጥበትና ደረቅነት በሚፈራረቁበት ጊዜ ይበረታሉ።"
+
+#: advisory/templates/advisory/_floating_chat.html:97
+msgid "The assistant could not load. Close and try again."
+msgstr "ረዳቱ መከፈት አልቻለም። ዝጉትና እንደገና ይሞክሩ።"
+
+#: advisory/templates/advisory/_floating_chat.html:142
+msgid "The assistant is unavailable. Retry your question."
+msgstr "ረዳቱ አይገኝም። ጥያቄዎን እንደገና ይላኩ።"
+
+#: diagnoses/templates/diagnoses/guidance.html:107
+msgid "Tuberous"
+msgstr "እንቡጥ ሥር ያለው"
+
+#: expert_reviews/templates/expert_reviews/case_detail.html:46
+msgid "Version %(version)s"
+msgstr "ስሪት %(version)s"
+
+#: diagnoses/templates/diagnoses/guidance.html:87
+msgid ""
+"Water-soaked dark lesions, rapid foliar collapse in cool, humid weather."
+msgstr "ውሃ የጠጡ የሚመስሉ ጥቁር ቁስሎች፤ በቀዝቃዛና እርጥብ አየር ቅጠሎች በፍጥነት ይወድቃሉ።"
+
+#: users/templates/users/workspace_unavailable.html:4
+msgid "Workspace unavailable"
+msgstr "የሥራ ቦታ አይገኝም"
+
+#: diagnoses/templates/diagnoses/guidance.html:89
+msgid "Yellow Leaf Curl"
+msgstr "የቅጠል ቢጫነትና መጠቅለል"
+
+#: users/templates/users/workspace_unavailable.html:12
+msgid ""
+"Your account is active, but the agricultural-expert workspace belongs to a "
+"later implementation milestone. You have not been granted Django "
+"administration access."
+msgstr ""
+"መለያዎ ንቁ ነው፣ ነገር ግን የግብርና ባለሙያ የሥራ ቦታ በሚቀጥለው የትግበራ ደረጃ ይገኛል። የDjango አስተዳደር "
+"መዳረሻ አልተሰጠዎትም።"
+
+#: advisory/templates/advisory/_floating_chat.html:31
+msgid "Your agricultural question"
+msgstr "የግብርና ጥያቄዎ"
+
+msgid "This field is required."
+msgstr "ይህ መስክ መሞላት አለበት።"
+
+msgid "Enter a valid email address."
+msgstr "ትክክለኛ የኢሜይል አድራሻ ያስገቡ።"
+
+msgid "Enter a valid date."
+msgstr "ትክክለኛ ቀን ያስገቡ።"
+
+msgid "Enter a valid date/time."
+msgstr "ትክክለኛ ቀንና ሰዓት ያስገቡ።"
+
+msgid "Enter a valid UUID."
+msgstr "መለያው ትክክል አይደለም። ቅጹን እንደገና ይክፈቱ።"
+
+msgid "Enter a valid value."
+msgstr "ትክክለኛ እሴት ያስገቡ።"
+
+msgid "Enter a whole number."
+msgstr "ሙሉ ቁጥር ያስገቡ።"
+
+msgid "Enter a number."
+msgstr "ቁጥር ያስገቡ።"
+
+msgid "Select a valid choice. %(value)s is not one of the available choices."
+msgstr "ትክክለኛ ምርጫ ይምረጡ። %(value)s ከሚገኙት ምርጫዎች አንዱ አይደለም።"
+
+msgid ""
+"Select a valid choice. That choice is not one of the available choices."
+msgstr "ትክክለኛ ምርጫ ይምረጡ። ያ ምርጫ ከሚገኙት ምርጫዎች አንዱ አይደለም።"
+
+msgid "Ensure this value is less than or equal to %(limit_value)s."
+msgstr "ይህ እሴት ከ%(limit_value)s ያነሰ ወይም እኩል መሆን አለበት።"
+
+msgid "Ensure this value is greater than or equal to %(limit_value)s."
+msgstr "ይህ እሴት ከ%(limit_value)s የበለጠ ወይም እኩል መሆን አለበት።"
+
+msgid "No file was submitted. Check the encoding type on the form."
+msgstr "ፋይል አልተላከም። ፋይል መርጠው እንደገና ይሞክሩ።"
+
+msgid "No file was submitted."
+msgstr "ፋይል አልተላከም።"
+
+msgid "The submitted file is empty."
+msgstr "የተላከው ፋይል ባዶ ነው።"
+
+msgid ""
+"Upload a valid image. The file you uploaded was either not an image or a "
+"corrupted image."
+msgstr "ትክክለኛ ምስል ይስቀሉ። የሰቀሉት ፋይል ምስል አይደለም ወይም የተበላሸ ምስል ነው።"
+
+msgid "This password is too common."
+msgstr "ይህ የይለፍ ቃል በብዛት የሚጠቀሙበት ነው። ሌላ ይምረጡ።"
+
+msgid "This password is entirely numeric."
+msgstr "ይህ የይለፍ ቃል ሙሉ በሙሉ ቁጥሮችን ብቻ ይዟል።"
+
+msgid "The password is too similar to the %(verbose_name)s."
+msgstr "የይለፍ ቃሉ ከ%(verbose_name)s ጋር በጣም ይመሳሰላል።"
+
+msgid "The two password fields didn’t match."
+msgstr "ሁለቱ የይለፍ ቃሎች አይዛመዱም።"
+
+msgid "Your password can’t be too similar to your other personal information."
+msgstr "የይለፍ ቃልዎ ከሌሎች የግል መረጃዎችዎ ጋር በጣም መመሳሰል የለበትም።"
+
+msgid "Your password can’t be a commonly used password."
+msgstr "በብዛት የሚጠቀሙበትን የይለፍ ቃል መጠቀም የለብዎትም።"
+
+msgid "Your password can’t be entirely numeric."
+msgstr "የይለፍ ቃልዎ ቁጥሮችን ብቻ መያዝ የለበትም።"
+
+msgid ""
+"Ensure this value has at most %(limit_value)d character (it has "
+"%(show_value)d)."
+msgid_plural ""
+"Ensure this value has at most %(limit_value)d characters (it has "
+"%(show_value)d)."
+msgstr[0] "ይህ እሴት ቢበዛ %(limit_value)d ቁምፊ መያዝ አለበት (የገባው %(show_value)d ነው)።"
+msgstr[1] ""
+"ይህ እሴት ቢበዛ %(limit_value)d ቁምፊዎች መያዝ አለበት (የገባው %(show_value)d ነው)።"
+
+msgid ""
+"Ensure this value has at least %(limit_value)d character (it has "
+"%(show_value)d)."
+msgid_plural ""
+"Ensure this value has at least %(limit_value)d characters (it has "
+"%(show_value)d)."
+msgstr[0] "ይህ እሴት ቢያንስ %(limit_value)d ቁምፊ መያዝ አለበት (የገባው %(show_value)d ነው)።"
+msgstr[1] ""
+"ይህ እሴት ቢያንስ %(limit_value)d ቁምፊዎች መያዝ አለበት (የገባው %(show_value)d ነው)።"
+
+msgid ""
+"This password is too short. It must contain at least %(min_length)d "
+"character."
+msgid_plural ""
+"This password is too short. It must contain at least %(min_length)d "
+"characters."
+msgstr[0] "ይህ የይለፍ ቃል በጣም አጭር ነው። ቢያንስ %(min_length)d ቁምፊ መያዝ አለበት።"
+msgstr[1] "ይህ የይለፍ ቃል በጣም አጭር ነው። ቢያንስ %(min_length)d ቁምፊዎች መያዝ አለበት።"
+
+msgid "Your password must contain at least %(min_length)d character."
+msgid_plural "Your password must contain at least %(min_length)d characters."
+msgstr[0] "የይለፍ ቃልዎ ቢያንስ %(min_length)d ቁምፊ መያዝ አለበት።"
+msgstr[1] "የይለፍ ቃልዎ ቢያንስ %(min_length)d ቁምፊዎች መያዝ አለበት።"
+
+#: expert_reviews/views.py:48
+msgid "Case is not completed."
+msgstr "የዚህ ጉዳይ ምርመራ አልተጠናቀቀም።"
+
+#: expert_reviews/views.py:175 expert_reviews/views.py:318
+msgid "Farmer has revoked consent for this case."
+msgstr "ገበሬው ለዚህ ጉዳይ የሰጠውን ፈቃድ ሰርዟል።"
+
+#: expert_reviews/views.py:283
+msgid "Referral is not assigned or is already reviewed/revoked."
+msgstr "ጥያቄው ለባለሙያ አልተመደበም፣ ወይም አስቀድሞ ተገምግሟል ወይም ፈቃዱ ተሰርዟል።"
+
+msgid "email address"
+msgstr "የኢሜይል አድራሻ"
+
+msgid "first name"
+msgstr "የመጀመሪያ ስም"
+
+msgid "last name"
+msgstr "የአባት ስም"
+
+#: crops/templates/crops/crop_detail.html:20
+msgid "None"
+msgstr "የለም"
+
+#: crops/templates/crops/crop_detail.html:17
+msgid "Not specified"
+msgstr "አልተገለጸም"
+
+#: expert_reviews/templates/expert_reviews/case_detail.html:18
+msgid "Registered Farm"
+msgstr "የተመዘገበ እርሻ"
+
+#: advisory/models.py:105
+msgid "Not Started"
+msgstr "አልተጀመረም"
+
+#: advisory/models.py:106
+msgid "In Progress"
+msgstr "በሂደት ላይ"
+
+#: advisory/models.py:108
+msgid "Skipped"
+msgstr "ታልፏል"
+
+msgid "January"
+msgstr "ጃንዋሪ"
+
+msgid "February"
+msgstr "ፌብሩዋሪ"
+
+msgid "March"
+msgstr "ማርች"
+
+msgid "April"
+msgstr "ኤፕሪል"
+
+msgid "May"
+msgstr "ሜይ"
+
+msgid "June"
+msgstr "ጁን"
+
+msgid "July"
+msgstr "ጁላይ"
+
+msgid "August"
+msgstr "ኦገስት"
+
+msgid "September"
+msgstr "ሴፕቴምበር"
+
+msgid "October"
+msgstr "ኦክቶበር"
+
+msgid "November"
+msgstr "ኖቬምበር"
+
+msgid "December"
+msgstr "ዲሴምበር"
+
+msgid "jan"
+msgstr "ጃን"
+
+msgid "feb"
+msgstr "ፌብ"
+
+msgid "mar"
+msgstr "ማርች"
+
+msgid "apr"
+msgstr "ኤፕ"
+
+msgid "may"
+msgstr "ሜይ"
+
+msgid "jun"
+msgstr "ጁን"
+
+msgid "jul"
+msgstr "ጁላይ"
+
+msgid "aug"
+msgstr "ኦገ"
+
+msgid "sep"
+msgstr "ሴፕ"
+
+msgid "oct"
+msgstr "ኦክ"
+
+msgid "nov"
+msgstr "ኖቬ"
+
+msgid "dec"
+msgstr "ዲሴ"
+
+msgid "Monday"
+msgstr "ሰኞ"
+
+msgid "Tuesday"
+msgstr "ማክሰኞ"
+
+msgid "Wednesday"
+msgstr "ረቡዕ"
+
+msgid "Thursday"
+msgstr "ሐሙስ"
+
+msgid "Friday"
+msgstr "ዓርብ"
+
+msgid "Saturday"
+msgstr "ቅዳሜ"
+
+msgid "Sunday"
+msgstr "እሑድ"
+
+msgid "Mon"
+msgstr "ሰኞ"
+
+msgid "Tue"
+msgstr "ማክሰኞ"
+
+msgid "Wed"
+msgstr "ረቡዕ"
+
+msgid "Thu"
+msgstr "ሐሙስ"
+
+msgid "Fri"
+msgstr "ዓርብ"
+
+msgid "Sat"
+msgstr "ቅዳሜ"
+
+msgid "Sun"
+msgstr "እሑድ"
+
+msgid "%(num)d year"
+msgid_plural "%(num)d years"
+msgstr[0] "%(num)d ዓመት"
+msgstr[1] "%(num)d ዓመታት"
+
+msgid "%(num)d month"
+msgid_plural "%(num)d months"
+msgstr[0] "%(num)d ወር"
+msgstr[1] "%(num)d ወራት"
+
+msgid "%(num)d week"
+msgid_plural "%(num)d weeks"
+msgstr[0] "%(num)d ሳምንት"
+msgstr[1] "%(num)d ሳምንታት"
+
+msgid "%(num)d day"
+msgid_plural "%(num)d days"
+msgstr[0] "%(num)d ቀን"
+msgstr[1] "%(num)d ቀናት"
+
+msgid "%(num)d hour"
+msgid_plural "%(num)d hours"
+msgstr[0] "%(num)d ሰዓት"
+msgstr[1] "%(num)d ሰዓታት"
+
+msgid "%(num)d minute"
+msgid_plural "%(num)d minutes"
+msgstr[0] "%(num)d ደቂቃ"
+msgstr[1] "%(num)d ደቂቃዎች"
+
+#: expert_reviews/templates/expert_reviews/case_detail.html:146
+msgid "Crop Findings"
+msgstr "የሰብል ምርመራ ግኝቶች"
+
+#: diagnoses/templates/diagnoses/case_detail.html:343
+msgid "Crop Findings & Observations"
+msgstr "የሰብል ምርመራ ግኝቶችና ምልከታዎች"
+
+#: expert_reviews/templates/expert_reviews/history.html:89
+msgid ""
+"Once you assess assigned cases, they will be archived here in your permanent"
+" crop review history."
+msgstr "የተመደቡልዎትን ጉዳዮች ከገመገሙ በኋላ፣ እዚህ በቋሚ የሰብል ግምገማ ታሪክዎ ውስጥ ይቀመጣሉ።"
+
+#: expert_reviews/templates/expert_reviews/dashboard.html:19
+msgid ""
+"Review consented farmer leaf specimens, evaluate model inferences, and "
+"provide crop-health findings."
+msgstr ""
+"የገበሬውን የፈቀዱትን የቅጠል ናሙናዎች ይገምግሙ፣ የሞዴል መደምደሚያዎችን ይገምግሙ እና ክሊኒካዊ የግብርና ግኝቶችን "
+"ያቅርቡ።"
+
+msgid "The tomato model is unavailable."
+msgstr "የቲማቲም ሞዴል አይገኝም።"
+
+msgid "The potato model is unavailable."
+msgstr "የድንች ሞዴል አይገኝም።"
+
+msgid "The maize model is unavailable."
+msgstr "የበቆሎ ሞዴል አይገኝም።"
+
+msgid "The tomato model artifacts could not be read."
+msgstr "የቲማቲም ሞዴል ፋይሎች ሊነበቡ አልቻሉም።"
+
+msgid "The potato model artifacts could not be read."
+msgstr "የድንች ሞዴል ፋይሎች ሊነበቡ አልቻሉም።"
+
+msgid "The maize model artifacts could not be read."
+msgstr "የበቆሎ ሞዴል ፋይሎች ሊነበቡ አልቻሉም።"
+
+msgid "The tomato class labels are invalid."
+msgstr "የቲማቲም ምድብ መለያዎች ትክክል አይደሉም።"
+
+msgid "The potato class labels are invalid."
+msgstr "የድንች ምድብ መለያዎች ትክክል አይደሉም።"
+
+msgid "The maize class labels are invalid."
+msgstr "የበቆሎ ምድብ መለያዎች ትክክል አይደሉም።"
+
+msgid "The tomato model metadata does not match its artifacts."
+msgstr "የቲማቲም ሞዴል መግለጫ ከፋይሎቹ ጋር አይዛመድም።"
+
+msgid "The potato model metadata does not match its artifacts."
+msgstr "የድንች ሞዴል መግለጫ ከፋይሎቹ ጋር አይዛመድም።"
+
+msgid "The maize model metadata does not match its artifacts."
+msgstr "የበቆሎ ሞዴል መግለጫ ከፋይሎቹ ጋር አይዛመድም።"
+
+msgid "The tomato model could not be loaded."
+msgstr "የቲማቲም ሞዴል ሊጫን አልቻለም።"
+
+msgid "The potato model could not be loaded."
+msgstr "የድንች ሞዴል ሊጫን አልቻለም።"
+
+msgid "The maize model could not be loaded."
+msgstr "የበቆሎ ሞዴል ሊጫን አልቻለም።"
+
+msgid "The tomato model input dimensions are incompatible."
+msgstr "የቲማቲም ሞዴል የግቤት ልኬቶች ተስማሚ አይደሉም።"
+
+msgid "The potato model input dimensions are incompatible."
+msgstr "የድንች ሞዴል የግቤት ልኬቶች ተስማሚ አይደሉም።"
+
+msgid "The maize model input dimensions are incompatible."
+msgstr "የበቆሎ ሞዴል የግቤት ልኬቶች ተስማሚ አይደሉም።"
+
+msgid "The tomato model output dimensions are incompatible."
+msgstr "የቲማቲም ሞዴል የውጤት ልኬቶች ተስማሚ አይደሉም።"
+
+msgid "The potato model output dimensions are incompatible."
+msgstr "የድንች ሞዴል የውጤት ልኬቶች ተስማሚ አይደሉም።"
+
+msgid "The maize model output dimensions are incompatible."
+msgstr "የበቆሎ ሞዴል የውጤት ልኬቶች ተስማሚ አይደሉም።"
+
+msgid "The saved image could not be decoded."
+msgstr "የተቀመጠው ምስል ሊከፈት አልቻለም።"
+
+msgid "The saved image could not be read."
+msgstr "የተቀመጠው ምስል ሊነበብ አልቻለም።"
+
+msgid "The model could not analyze this image."
+msgstr "ሞዴሉ ይህን ምስል መተንተን አልቻለም።"
+
+msgid "The model returned probabilities with an invalid shape."
+msgstr "ሞዴሉ ያወጣው የዕድል ውጤት ቅርጽ ትክክል አይደለም።"
+
+msgid "The model returned non-finite probabilities."
+msgstr "ሞዴሉ ትክክለኛ ያልሆኑ የዕድል እሴቶችን መልሷል።"
+
+msgid "The model returned probabilities outside the 0 to 1 range."
+msgstr "ሞዴሉ ከ0 እስከ 1 ወሰን ውጭ የሆኑ የዕድል እሴቶችን መልሷል።"
+
+msgid "The model returned probabilities that do not sum to 1."
+msgstr "ሞዴሉ የመለሳቸው የዕድል እሴቶች ድምር 1 አይደለም።"
+
+msgid "Registered crop (optional)"
+msgstr "የተመዘገበ ሰብል (አማራጭ)"
+
+msgid "No registered crop — Quick diagnosis"
+msgstr "የተመዘገበ ሰብል የለም — ፈጣን ምርመራ"
+
+msgid "Additional Symptoms (optional)"
+msgstr "ተጨማሪ ምልክቶች (አማራጭ)"
+
+msgid "Registered growing location"
+msgstr "የተመዘገበ የማሳ አካባቢ"
+
+msgid "Growing location not recorded. Weather will be unavailable."
+msgstr "የማሳው አካባቢ አልተመዘገበም። የአየር ሁኔታ መረጃ አይገኝም።"
+
+msgid "Add growing location for weather (optional)"
+msgstr "ለአየር ሁኔታ መረጃ የማሳ አካባቢ ያክሉ (አማራጭ)"
+
+msgid ""
+"Choose the most specific available location. Weather will be approximate for"
+" that area. You can continue without a location."
+msgstr ""
+"ከሚገኙት ውስጥ በጣም ዝርዝር የሆነውን አካባቢ ይምረጡ። የአየር ሁኔታው ለዚያ አካባቢ ግምታዊ ይሆናል። አካባቢ "
+"ሳይመርጡም መቀጠል ይችላሉ።"
+
+msgid ""
+"Without a growing location, diagnosis continues and weather is unavailable."
+msgstr "የማሳ አካባቢ ባይመረጥም ምርመራው ይቀጥላል፣ የአየር ሁኔታ መረጃ ግን አይገኝም።"
+
+msgid ""
+"Weather is unavailable because this diagnosis has no usable growing "
+"location."
+msgstr "ይህ ምርመራ ሊጠቀምበት የሚችል የማሳ አካባቢ ስለሌለው የአየር ሁኔታ መረጃ አይገኝም።"
+
+msgid "Please confirm that you understand the limits of AI results."
+msgstr "እባክዎ የAI ውጤቶችን ውስንነት እንደተረዱ ያረጋግጡ።"
+
+msgid "Creating your account…"
+msgstr "መለያዎ እየተፈጠረ ነው…"
+
+msgid "Please correct the highlighted fields."
+msgstr "እባክዎ የተጠቆሙትን መስኮች ያስተካክሉ።"
+
+msgid "Show password"
+msgstr "የይለፍ ቃል አሳይ"
+
+msgid "Hide password"
+msgstr "የይለፍ ቃል ደብቅ"
+
+msgid "Password requirements"
+msgstr "የይለፍ ቃል መስፈርቶች"
+
+msgid "This password is too short. It must contain at least %d character."
+msgid_plural ""
+"This password is too short. It must contain at least %d characters."
+msgstr[0] "ይህ የይለፍ ቃል በጣም አጭር ነው። ቢያንስ %d ቁምፊዎች መያዝ አለበት።"
+msgstr[1] "ይህ የይለፍ ቃል በጣም አጭር ነው። ቢያንስ %d ቁምፊዎች መያዝ አለበት።"
+
+msgid ""
+"You can write in English, Swahili or Amharic. Up to %(limit)s characters. "
+"Replies follow your question's language; ambiguous messages use conversation"
+" or interface language."
+msgstr ""
+"በእንግሊዝኛ፣ በስዋሂሊ ወይም በአማርኛ መጻፍ ይችላሉ። እስከ %(limit)s ቁምፊዎች። መልሶች የጥያቄዎን ቋንቋ "
+"ይከተላሉ፤ ግልጽ ላልሆነ መልዕክት የውይይቱን ወይም የገጹን ቋንቋ ይጠቀማሉ።"
+
+msgid ""
+"This historical advisory contains limited guidance for an uncertain result. "
+"Its saved content is unchanged. Request a new evidence-grounded version to "
+"obtain fuller guidance."
+msgstr ""
+"ይህ የቀድሞ ምክር እርግጠኛ ላልሆነ ውጤት ውስን መመሪያ ይዟል። የተቀመጠው ይዘት አልተቀየረም። የተሟላ መመሪያ ለማግኘት"
+" በማስረጃ የተደገፈ አዲስ ስሪት ይጠይቁ።"
+
+msgid "Request a new advisory version"
+msgstr "አዲስ የምክር ስሪት ይጠይቁ"
+
+msgid ""
+"Uncertain image result: this guidance supports inspection and safe next "
+"steps; it does not confirm a disease."
+msgstr ""
+"የምስሉ ውጤት እርግጠኛ አይደለም፤ ይህ መመሪያ ለምርመራ እና ለደህንነት የተጠበቁ ቀጣይ እርምጃዎች ይረዳል፤ በሽታን "
+"አያረጋግጥም።"
+
+msgid ""
+"The worker returned obsolete guidance. Restart the advisory worker and "
+"request a new version."
+msgstr "አሰሪው የቆየ መመሪያ መልሷል። የምክር አሰሪውን እንደገና ያስጀምሩ እና አዲስ ስሪት ይጠይቁ።"
+
+msgid "Generated guidance failed evidence validation. Please retry."
+msgstr "የተዘጋጀው መመሪያ የማስረጃ ማረጋገጫን አላለፈም። እባክዎ እንደገና ይሞክሩ።"
+
+msgid ""
+"The earlier advisory was incomplete. It remains saved in history; new "
+"guidance is generated as a separate version."
+msgstr "የቀደመው ምክር ያልተሟላ ነበር። በታሪክ ውስጥ ተቀምጧል፤ አዲስ መመሪያ እንደ ተለየ ስሪት ይዘጋጃል።"
+
+msgid ""
+"New evidence-grounded guidance is being prepared. Earlier versions remain "
+"saved."
+msgstr "በማስረጃ የተደገፈ አዲስ መመሪያ እየተዘጋጀ ነው። የቀደሙ ስሪቶች ተቀምጠዋል።"
+
+msgid "Evidence-grounded agricultural guidance"
+msgstr "በማስረጃ የተደገፈ የግብርና መመሪያ"
+
+msgid "Retrieved evidence"
+msgstr "የተገኘ ማስረጃ"
+
+msgid "Saved guidance"
+msgstr "የተቀመጠ መመሪያ"
+
+msgid ""
+"Approximate administrative-area weather, not an exact farm observation."
+msgstr "ይህ የአስተዳደር አካባቢው ግምታዊ የአየር ሁኔታ እንጂ በእርሻው ቦታ የተለካ መረጃ አይደለም።"
+
+msgid "Earlier advisory versions remain unchanged."
+msgstr "የቀድሞ የምክር ስሪቶች ሳይቀየሩ ይቀመጣሉ።"
+
+msgid "Generate a new advisory with this weather"
+msgstr "ይህን የአየር ሁኔታ በመጠቀም አዲስ ምክር ያዘጋጁ"
+
+msgid "Growing location"
+msgstr "ሰብሉ የሚበቅልበት ቦታ"
+
+msgid "Relative humidity"
+msgstr "አንጻራዊ የአየር እርጥበት"
+
+msgid "Retry Weather"
+msgstr "የአየር ሁኔታውን እንደገና ይጠይቁ"
+
+msgid ""
+"Saved weather belongs to a different growing location and is shown only in "
+"history."
+msgstr "የተቀመጠው የአየር ሁኔታ ለሌላ የእርሻ ቦታ ስለሆነ በታሪክ ክፍል ብቻ ይታያል።"
+
+msgid ""
+"The growing location is saved, but verified weather coordinates are "
+"unavailable."
+msgstr "ሰብሉ የሚበቅልበት ቦታ ተቀምጧል፤ ነገር ግን ለአየር ሁኔታ መረጃ የተረጋገጠ ኬክሮስና ኬንትሮስ አልተገኘም።"
+
+msgid "The weather provider did not respond. Please retry."
+msgstr "የአየር ሁኔታ አቅራቢው ምላሽ አልሰጠም። እባክዎ እንደገና ይሞክሩ።"
+
+msgid "Weather has not yet been retrieved for this saved growing location."
+msgstr "ለዚህ የተቀመጠ የእርሻ ቦታ የአየር ሁኔታ መረጃ እስካሁን አልተገኘም።"
+
+msgid "Weather reference area"
+msgstr "የአየር ሁኔታ ማጣቀሻ አካባቢ"
+
+msgid "Weather retrieval is in progress."
+msgstr "የአየር ሁኔታ መረጃ እየተፈለገ ነው።"
+
+msgid "Weather was retrieved but could not be saved. Please retry."
+msgstr "የአየር ሁኔታ መረጃ ተገኝቷል፤ ነገር ግን ማስቀመጥ አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
+
+msgid ""
+"Case-specific guidance uses retrieved agricultural publications. Consult the"
+" source titles and publishers to understand their origin and scope."
+msgstr ""
+"ለጉዳዩ የሚሰጠው ምክር የተገኙ የግብርና ህትመቶችን ይጠቀማል። መነሻቸውንና የሚሸፍኑትን ጉዳይ ለማወቅ የምንጮቹን "
+"ርዕሶችና አሳታሚዎች ይመልከቱ።"
+
+msgid ""
+"Evidence-supported crop inspection, management, and prevention guidance."
+msgstr "በማስረጃ የተደገፈ የሰብል ምርመራ፣ አያያዝና መከላከያ መመሪያ።"
+
+msgid "Generate New Advisory"
+msgstr "አዲስ ምክር ያዘጋጁ"
+
+msgid "Guidance grounded in retrieved agricultural sources"
+msgstr "ከተገኙ የግብርና ምንጮች የተዘጋጀ ምክር"
+
+msgid "Recorded after the original diagnosis."
+msgstr "ከመጀመሪያው ምርመራ በኋላ የተመዘገበ።"
+
+msgid "Recorded near the diagnosis time."
+msgstr "በምርመራው ጊዜ አካባቢ የተመዘገበ።"
+
+msgid ""
+"Saved observation, not live weather; weather alone cannot confirm a disease."
+msgstr "ይህ የተቀመጠ ልኬት እንጂ ቀጥታ የአየር ሁኔታ አይደለም፤ የአየር ሁኔታ ብቻ በሽታን አያረጋግጥም።"
+
+msgid "Approximate administrative area"
+msgstr "ግምታዊ የአስተዳደር አካባቢ"
+
+msgid "Cached observation"
+msgstr "ከጊዜያዊ ማህደር የቀረበ ልኬት"
+
+msgid "Current Weather"
+msgstr "ወቅታዊ የአየር ሁኔታ"
+
+msgid ""
+"Current weather is unavailable. Previous observations remain in Weather "
+"History."
+msgstr "ወቅታዊ የአየር ሁኔታ አይገኝም። የቀድሞ ልኬቶች በአየር ሁኔታ ታሪክ ውስጥ ተቀምጠዋል።"
+
+msgid "Last observed"
+msgstr "የመጨረሻ ልኬት ጊዜ"
+
+msgid "Latest provider observation"
+msgstr "የአቅራቢው የቅርብ ጊዜ ልኬት"
+
+msgid "Precision not recorded"
+msgstr "የቦታው ትክክለኛነት አልተመዘገበም"
+
+msgid "Recently checked weather is shown to respect the refresh interval."
+msgstr "በቅርቡ የተፈተሸው የአየር ሁኔታ በጥያቄዎች መካከል ያለውን የጊዜ ገደብ ለማክበር ይታያል።"
+
+msgid "Refresh Weather"
+msgstr "የአየር ሁኔታውን ያድሱ"
+
+msgid "Refreshing weather…"
+msgstr "የአየር ሁኔታው እየታደሰ ነው…"
+
+msgid "Registered farm coordinates"
+msgstr "የተመዘገበው እርሻ መጋጠሚያዎች"
+
+msgid ""
+"The provider has no newer observation. The recorded observation time is "
+"unchanged."
+msgstr "አቅራቢው ከዚህ የበለጠ አዲስ ልኬት የለውም። የተመዘገበው የልኬት ጊዜ አልተቀየረም።"
+
+msgid "Updated weather observation saved."
+msgstr "የታደሰው የአየር ሁኔታ ልኬት ተቀምጧል።"
+
+msgid "Weather History"
+msgstr "የአየር ሁኔታ ታሪክ"
+
+msgid "Choose a leaf photograph"
+msgstr "የቅጠል ፎቶ ይምረጡ"
+
+msgid ""
+"Required. Browse or drag and drop a JPEG, PNG, or WebP image, up to 10 MB."
+msgstr "ያስፈልጋል። እስከ 10 MB የሆነ JPEG፣ PNG ወይም WebP ፎቶ ይምረጡ ወይም ጎትተው እዚህ ይጣሉ።"
+
+msgid "Replace photo"
+msgstr "ፎቶውን ይቀይሩ"
+
+msgid "Remove photo"
+msgstr "ፎቶውን ያስወግዱ"
+
+msgid ""
+"This image result is uncertain: confidence is below the provisional "
+"%(threshold)s%% threshold. Agricultural guidance remains available."
+msgstr ""
+"የዚህ ፎቶ ውጤት እርግጠኛ አይደለም፤ የእምነት መጠኑ ከጊዜያዊው %(threshold)s%% ገደብ በታች ነው። የእርሻ "
+"ምክር አሁንም ይገኛል።"
+
+msgid ""
+"Model uncertainty: the confidence is below the provisional %(threshold)s%% "
+"threshold, so this result is uncertain."
+msgstr ""
+"የሞዴሉ እርግጠኛነት፦ የእምነት መጠኑ ከጊዜያዊው %(threshold)s%% ገደብ በታች ስለሆነ ውጤቱ እርግጠኛ አይደለም።"
+
+msgid "Profile location"
+msgstr "በመገለጫ የተመዘገበ አካባቢ"
+
+msgid "Verified (simulated for local demonstration)"
+msgstr "ተረጋግጧል (ለአካባቢያዊ ማሳያ የተመሰለ ሁኔታ)"
+
+msgid ""
+"Local demonstration only; not independent professional credential "
+"verification."
+msgstr "ለአካባቢያዊ ማሳያ ብቻ፤ የሙያ ብቃት በገለልተኛ አካል አልተረጋገጠም።"
+
+msgid "Administrator-managed verification"
+msgstr "በአስተዳዳሪ የሚተዳደር ማረጋገጥ"
+
+msgid "Translated from the original English message"
+msgstr "ከመጀመሪያው የእንግሊዝኛ መልእክት የተተረጎመ"
+
+msgid "Bacterial Spot"
+msgstr "በባክቴሪያ የሚከሰት ነጠብጣብ"
+
+msgid "Healthy"
+msgstr "ጤናማ"
+
+msgid "Septoria Leaf Spot"
+msgstr "የSeptoria ቅጠል ነጠብጣብ"
+
+msgid "Target Spot"
+msgstr "ዒላማ የሚመስል ነጠብጣብ"
+
+msgid "Tomato Mosaic Virus"
+msgstr "የቲማቲም ሞዛይክ ቫይረስ"
+
+msgid "Tomato Yellow Leaf Curl Virus"
+msgstr "የቲማቲም ቢጫ ቅጠል መጠምዘዝ ቫይረስ"
+
+msgid "Two-spotted Spider Mite"
+msgstr "ባለሁለት ነጠብጣብ ሸረሪት ሚጥ"
+
+msgid "Translated from the original English text"
+msgstr "ከመጀመሪያው የእንግሊዝኛ ጽሑፍ የተተረጎመ"

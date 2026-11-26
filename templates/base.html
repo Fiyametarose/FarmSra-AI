@@ -8,10 +8,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}FarmSra AI — Crop Health Intelligence{% endblock %}</title>
+    <title>{% block title %}FarmSra AI — {% trans "Crop Health Intelligence" %}{% endblock %}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/app.css' %}">
     {% block extra_head %}{% endblock %}
   </head>
@@ -36,6 +36,7 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
               <span>{% trans "Dashboard" %}</span>
             </a>
+            <a href="{% url 'farm-list' %}"{% if request.resolver_match.url_name == 'farm-list' or request.resolver_match.url_name == 'farm-edit' or request.resolver_match.url_name == 'farm-add' %} class="active"{% endif %}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 10 9-7 9 7v11H3Z"/><path d="M9 21v-8h6v8"/></svg><span>{% trans "My Farms" %}</span></a>
             <a href="{% url 'crop-list' %}" class="{% block nav_my_crops %}{% endblock %}">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
               <span>{% trans "My Crops" %}</span>
@@ -105,7 +106,7 @@
           </div>
           <form method="post" action="{% url 'logout' %}" style="margin-top: 0.5rem;">
             {% csrf_token %}
-            <button class="link-button" style="color: rgba(255,255,255,0.7); font-size: 0.75rem; text-decoration: none; display: flex; align-items: center; gap: 0.25rem;">
+            <button class="sidebar-logout-btn" type="submit">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
               <span>{% trans "Sign out" %}</span>
             </button>
@@ -116,7 +117,7 @@
       <div class="workspace-main">
         <header class="topbar">
           <div style="display: flex; align-items: center; gap: 0.75rem;">
-            <button class="icon-button mobile-menu-btn" id="sidebarToggle" type="button" aria-label="{% trans 'Open navigation' %}" aria-controls="appSidebar" aria-expanded="false">
+            <button class="icon-button mobile-menu-btn" id="sidebarToggle" type="button" data-open-label="{{ open_navigation_label }}" data-close-label="{{ close_navigation_label }}" aria-label="{% trans 'Open navigation' %}" aria-controls="appSidebar" aria-expanded="false">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
             </button>
             <div class="topbar-breadcrumbs" style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; color: var(--muted);">
@@ -130,7 +131,7 @@
             <!-- Language Selector with Globe Icon -->
             <form action="{% url 'set_language' %}" method="post" class="language-switcher" style="display: flex; align-items: center; gap: 0.35rem; margin: 0;">
               {% csrf_token %}
-              <input name="next" type="hidden" value="{{ request.get_full_path }}">
+              <input name="next" type="hidden" value="{{ language_switch_url|default:request.get_full_path }}">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--muted);"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
               <select name="language" onchange="this.form.submit()" style="padding: 0.25rem 0.5rem; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.82rem; font-weight: 500; cursor: pointer;">
                 {% for lang in LANGUAGES %}
@@ -210,38 +211,7 @@
       {% include "advisory/_floating_chat.html" %}
     {% endif %}
 
-    <script>
-      (() => {
-        const sidebar = document.getElementById('appSidebar');
-        const backdrop = document.getElementById('sidebarBackdrop');
-        const toggle = document.getElementById('sidebarToggle');
-        if (!sidebar || !backdrop || !toggle) return;
-
-        const setSidebarOpen = (open) => {
-          sidebar.classList.toggle('open', open);
-          backdrop.classList.toggle('active', open);
-          toggle.setAttribute('aria-expanded', String(open));
-          toggle.setAttribute('aria-label', open ? "{{ close_navigation_label|escapejs }}" : "{{ open_navigation_label|escapejs }}");
-        };
-
-        toggle.addEventListener('click', () => setSidebarOpen(!sidebar.classList.contains('open')));
-        backdrop.addEventListener('click', () => setSidebarOpen(false));
-        sidebar.addEventListener('click', (event) => {
-          if (event.target.closest('a') && window.matchMedia('(max-width: 900px)').matches) {
-            setSidebarOpen(false);
-          }
-        });
-        document.addEventListener('keydown', (event) => {
-          if (event.key === 'Escape' && sidebar.classList.contains('open')) {
-            setSidebarOpen(false);
-            toggle.focus();
-          }
-        });
-        window.addEventListener('resize', () => {
-          if (!window.matchMedia('(max-width: 900px)').matches) setSidebarOpen(false);
-        });
-      })();
-    </script>
+    <script src="{% static 'js/workspace-navigation.js' %}" defer></script>
     {% block scripts %}{% endblock %}
   </body>
 </html>

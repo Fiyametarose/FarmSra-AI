@@ -481,7 +481,9 @@ def _evidence_item(chunk_id, document, meta, text_en=None, language_fallback=Fal
     }
 
 
-def _ranked_english_chunks(collection, where, query, limit):
+def _ranked_english_chunks(collection, where, query, limit, language="en"):
+    if limit <= 0:
+        return []
     try:
         results = collection.query(query_texts=[query], n_results=limit, where=where)
     except Exception:
@@ -489,7 +491,47 @@ def _ranked_english_chunks(collection, where, query, limit):
         return []
     if not results or not results.get("documents") or not results["documents"][0]:
         return []
-    return list(zip(results["ids"][0], results["documents"][0], results["metadatas"][0]))
+    ranked = list(zip(results["ids"][0], results["documents"][0], results["metadatas"][0]))
+    # The default embedding model is English-focused. Explicitly selected locales
+    # can match their own words without translating questions or detecting language.
+    if language != "en":
+        localized_where = {"$and": [
+            clause if "language" not in clause else {"language": {"$eq": language}}
+            for clause in where["$and"]
+        ]}
+        try:
+            local = collection.get(where=localized_where)
+        except Exception:
+            logger.exception("Prototype localized ranking unavailable; using English ranking")
+            return ranked[:limit]
+        def terms(text):
+            tokens = re.findall(r"[^\W\d_]{3,}", text.casefold())
+            # Amharic possessive prefixes commonly join the symptom noun.
+            return {word.removeprefix("የ") if language == "am" else word for word in tokens}
+
+        words = terms(query)
+        matches = []
+        for text, meta in zip(local.get("documents", []), local.get("metadatas", [])):
+            overlap = words & terms(text)
+            title_overlap = words & terms(meta.get("document_title", ""))
+            if len(overlap) >= 2 or title_overlap:
+                matches.append((len(overlap) + 3 * len(title_overlap), meta))
+        matches.sort(key=lambda item: item[0], reverse=True)
+        twins = []
+        for _score, meta in matches[:limit]:
+            try:
+                twin = collection.get(where={"$and": [
+                    {"topic_id": {"$eq": meta["topic_id"]}},
+                    {"section": {"$eq": meta["section"]}},
+                    {"language": {"$eq": "en"}},
+                ]})
+            except Exception:
+                logger.exception("Prototype English grounding lookup unavailable")
+                continue
+            twins.extend(zip(twin.get("ids", []), twin.get("documents", []), twin.get("metadatas", [])))
+        seen = set()
+        ranked = [item for item in twins + ranked if not (item[0] in seen or seen.add(item[0]))]
+    return ranked[:limit]
 
 
 def _localized(collection, chunk, language):
@@ -529,8 +571,14 @@ def retrieve_prototype_evidence(crop, condition, query, language="en", n_results
     else:
         specific = {"$and": [{"crop": {"$eq": crop}}, english]}
     general = {"$and": [{"crop": {"$eq": GENERAL_CROP}}, {"condition": {"$eq": GENERAL_CONDITION}}, english]}
-    chunks = _ranked_english_chunks(collection, specific, query, n_results)
-    chunks += _ranked_english_chunks(collection, general, query, general_results)
+    chunks = _ranked_english_chunks(collection, specific, query, n_results, language)
+    # Symptom guides belong to their crop, not the all-crop general collection.
+    # Include differential evidence alongside an exact model class for case advice.
+    if condition:
+        symptoms = {"$and": [{"crop": {"$eq": crop}},
+                              {"topic_type": {"$eq": "symptom"}}, english]}
+        chunks += _ranked_english_chunks(collection, symptoms, query, general_results, language)
+    chunks += _ranked_english_chunks(collection, general, query, general_results, language)
     if not chunks:
         return []
     localized = [_localized(collection, chunk, language) for chunk in chunks]

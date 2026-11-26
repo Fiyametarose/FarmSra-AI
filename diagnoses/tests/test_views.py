@@ -10,7 +10,7 @@ from django.utils import timezone
 
 from diagnoses.inference import InferenceError, Prediction
 from diagnoses.models import DiagnosisCase
-from diagnoses.tests.test_forms import image_upload
+from diagnoses.tests.fixtures import image_upload
 
 
 class DiagnosisWorkflowTests(TestCase):

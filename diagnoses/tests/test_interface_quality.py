@@ -1,6 +1,7 @@
 import io
 import shutil
 import tempfile
+from unittest.mock import patch
 from PIL import Image
 
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -186,22 +187,21 @@ class InterfaceQualityTests(TestCase):
         self.client.force_login(self.farmer)
         response = self.client.get(reverse("settings-notifications"))
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Notification Delivery")
+        self.assertContains(response, "In-App Notification Center")
         self.assertContains(response, reverse("notifications:inbox"))
         self.assertNotContains(response, 'name="notify_weather"')
         self.assertNotContains(response, 'name="notify_reviews"')
         self.assertNotContains(response, "Save Notification Settings")
 
-    def test_preferences_page_metric_units_and_language_selector(self):
+    def test_preferences_page_supported_language_selector(self):
         """
-        Preferences page must retain working Django language selector,
-        remove nonfunctional Imperial selector, and state metric unit standard.
+        Preferences must expose working language selection without unsupported controls.
         """
         self.client.force_login(self.farmer)
         response = self.client.get(reverse("settings-preferences"))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, reverse("set_language"))
-        self.assertContains(response, "Metric")
+        self.assertContains(response, "Preferred language")
         self.assertNotContains(response, "Imperial (°F")
 
     def test_expert_dashboard_truthful_metrics(self):
@@ -247,8 +247,8 @@ class InterfaceQualityTests(TestCase):
         # Upload screen claims
         upload_resp = self.client.get(reverse("case-upload", args=["tomato"]))
         self.assertEqual(upload_resp.status_code, 200)
-        self.assertContains(upload_resp, "Local server inference")
-        self.assertContains(upload_resp, "Protected private storage")
+        self.assertContains(upload_resp, "Choose a leaf photograph")
+        self.assertContains(upload_resp, "Always verify with an agricultural expert before applying chemical treatments.")
         self.assertNotContains(upload_resp, "Edge AI classification")
         self.assertNotContains(upload_resp, "Encrypted storage")
 
@@ -287,38 +287,26 @@ class InterfaceQualityTests(TestCase):
         self.assertNotContains(expert_response, reverse("guidance-index"))
         self.assertNotContains(expert_response, "floating-chat-bubble")
 
-    def test_registration_step_copy_translations_and_attributes(self):
-        """
-        Registration template must render data-step1 and data-step2 attributes on #step-copy,
-        and dynamically localize them when requested in Swahili and Amharic.
-        """
-        # English
-        resp_en = self.client.get(reverse("register"))
-        self.assertEqual(resp_en.status_code, 200)
-        self.assertContains(resp_en, 'data-step1="Step 1 of 2 · Add your personal details to continue."')
-        self.assertContains(resp_en, 'data-step2="Step 2 of 2 · Personal details complete. Add your farm location."')
-        self.assertContains(resp_en, "Create Farmer Account")
+    def test_registration_account_copy_translations_and_no_farm_editor(self):
+        for language in ('en','sw','am'):
+            response=self.client.get(reverse('register'),HTTP_ACCEPT_LANGUAGE=language)
+            self.assertEqual(response.status_code,200)
+            self.assertContains(response,'id_preferred_language')
+            self.assertNotContains(response,'id_country')
+            self.assertNotContains(response,'farm-map')
+            self.assertNotContains(response,'registration-next')
+            self.assertNotContains(response,'????')
 
-        # Swahili
-        resp_sw = self.client.get(reverse("register"), HTTP_ACCEPT_LANGUAGE="sw")
-        self.assertEqual(resp_sw.status_code, 200)
-        self.assertContains(resp_sw, "Fungua Akaunti ya Mkulima")
-        self.assertContains(resp_sw, "Hatua ya 1 ya 2")
-        self.assertContains(resp_sw, "Hatua 2 ya 2")
-
-        # Amharic
-        resp_am = self.client.get(reverse("register"), HTTP_ACCEPT_LANGUAGE="am")
-        self.assertEqual(resp_am.status_code, 200)
-        self.assertContains(resp_am, "የገበሬ መለያ ፍጠር")
-        self.assertContains(resp_am, "ደረጃ 1 ከ 2")
-        self.assertContains(resp_am, "ደረጃ 2 ከ 2")
-
-    def test_important_screens_render_swahili_and_amharic(self):
+    @patch('weather.views.get_weather_by_coords', return_value=None)
+    @patch('weather.services.get_weather_by_coords', return_value=None)
+    def test_important_screens_render_swahili_and_amharic(self, _case_weather, _dashboard_weather):
         """
         Verify that important screens render meaningful translated text in both Swahili and Amharic:
         farmer dashboard, diagnosis results, guidance, expert workflow, notification inbox,
         settings, and weather.
         """
+        from weather.coordinates import save_coordinates
+        save_coordinates(self.farmer, -0.42, 36.95, 'map_confirmed', 'farm')
         case = DiagnosisCase.objects.create(
             farmer=self.farmer,
             crop=DiagnosisCase.Crop.TOMATO,
@@ -341,7 +329,7 @@ class InterfaceQualityTests(TestCase):
         resp = self.client.get(reverse("dashboard"), HTTP_ACCEPT_LANGUAGE="sw")
         self.assertEqual(resp.status_code, 200)
         self.assertContains(resp, "Dashibodi")
-        self.assertContains(resp, "Chunguza Mmea")
+        self.assertContains(resp, "Chunguza zao")
 
         # Diagnosis Results / Case Detail
         resp = self.client.get(reverse("case-detail", args=[case.id]), HTTP_ACCEPT_LANGUAGE="sw")
@@ -363,20 +351,20 @@ class InterfaceQualityTests(TestCase):
         resp = self.client.get(reverse("settings-preferences"), HTTP_ACCEPT_LANGUAGE="sw")
         self.assertEqual(resp.status_code, 200)
         self.assertContains(resp, "Mipangilio")
-        self.assertContains(resp, "Lugha ya Mfumo")
+        self.assertContains(resp, "Lugha unayopendelea")
 
-        # Weather Widget / Search
+        # Registered-location weather and unavailable status; arbitrary city search was removed.
         resp = self.client.get(reverse("weather:widget") + "?search=", HTTP_ACCEPT_LANGUAGE="sw")
         self.assertEqual(resp.status_code, 200)
-        self.assertContains(resp, "Tafadhali ingiza jina la jiji au mji")
-        self.assertContains(resp, "Tafuta")
+        self.assertContains(resp, "Hali ya hewa haipatikani")
+        self.assertContains(resp, "Chagua viwianishi")
 
         # 2. Farmer screens in Amharic
         # Farmer Dashboard
         resp = self.client.get(reverse("dashboard"), HTTP_ACCEPT_LANGUAGE="am")
         self.assertEqual(resp.status_code, 200)
         self.assertContains(resp, "ዳሽቦርድ")
-        self.assertContains(resp, "ሰብል መመርመር")
+        self.assertContains(resp, "ሰብል መርምር")
 
         # Diagnosis Results / Case Detail
         resp = self.client.get(reverse("case-detail", args=[case.id]), HTTP_ACCEPT_LANGUAGE="am")
@@ -398,13 +386,13 @@ class InterfaceQualityTests(TestCase):
         resp = self.client.get(reverse("settings-preferences"), HTTP_ACCEPT_LANGUAGE="am")
         self.assertEqual(resp.status_code, 200)
         self.assertContains(resp, "ቅንብሮች")
-        self.assertContains(resp, "የበይነገጽ ቋንቋ")
+        self.assertContains(resp, "የሚመርጡት ቋንቋ")
 
         # Weather Widget / Search
         resp = self.client.get(reverse("weather:widget") + "?search=", HTTP_ACCEPT_LANGUAGE="am")
         self.assertEqual(resp.status_code, 200)
-        self.assertContains(resp, "የአየር ሁኔታን ለመመልከት እባክዎ")
-        self.assertContains(resp, "ፈልግ")
+        self.assertContains(resp, "የአየር ሁኔታ አሁን አይገኝም")
+        self.assertContains(resp, "መጋጠሚያዎች")
 
         # 3. Expert screens in Swahili and Amharic
         self.client.force_login(self.expert)

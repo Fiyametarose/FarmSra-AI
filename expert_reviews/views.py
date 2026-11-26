@@ -15,6 +15,7 @@ from .models import ExpertMessage, ExpertProfile, ExpertReferral, ExpertReview
 from .forms import ExpertMessageForm, ExpertProfileForm, RequestReviewForm
 from .services import notify, notify_assignment, notify_coordinators
 from notifications.models import Notification
+from django.contrib import messages
 
 
 from django.utils.translation import gettext_lazy as _
@@ -44,7 +45,7 @@ def expert_required(view_func):
 def request_review(request, case_id):
     case = get_object_or_404(DiagnosisCase, id=case_id, farmer=request.user)
     if case.status != DiagnosisCase.Status.COMPLETED:
-        raise PermissionDenied("Case is not completed.")
+        raise PermissionDenied(_("Case is not completed."))
     form = RequestReviewForm(request.POST)
     if not form.is_valid():
         from django.http import HttpResponseBadRequest
@@ -158,13 +159,20 @@ def history(request):
 
 @expert_required
 def case_detail(request, referral_id):
+    return render_expert_case_detail(request, referral_id)
+
+
+def render_expert_case_detail(request, referral_id, *, message_form=None, review_form=None, status=200):
+    """Use the full case context only after checking current assignment and consent."""
+    if request.user.role != User.Role.EXPERT:
+        raise PermissionDenied
     referral = get_object_or_404(
         ExpertReferral,
         id=referral_id,
         assigned_expert=request.user
     )
     if referral.state == ExpertReferral.State.REVOKED:
-        raise PermissionDenied("Farmer has revoked consent for this case.")
+        raise PermissionDenied(_("Farmer has revoked consent for this case."))
 
     if referral.state not in (ExpertReferral.State.ASSIGNED, ExpertReferral.State.REVIEWED):
         raise PermissionDenied
@@ -177,8 +185,10 @@ def case_detail(request, referral_id):
     return render(request, "expert_reviews/case_detail.html", {
         "referral": referral,
         "case": case,
+        "language_switch_url": reverse("expert-case-detail", args=[referral.pk]),
         "expert_messages": referral.messages.select_related("sender"),
-        "message_form": ExpertMessageForm(),
+        "message_form": message_form if message_form is not None else ExpertMessageForm(),
+        "review_form": review_form if review_form is not None else SubmitReviewForm(),
         "follow_ups": root_case.follow_ups.select_related("reassessment"),
         "assessments": [root_case, *root_case.reassessments.order_by("created_at")],
         "advisory_versions": AdvisoryVersion.objects.filter(
@@ -191,7 +201,24 @@ def case_detail(request, referral_id):
         "weather_observations": WeatherSnapshot.objects.filter(
             diagnosis_id__in=family_ids
         ).select_related("diagnosis").order_by("-observed_at"),
-    })
+    }, status=status)
+
+
+@expert_required
+def follow_up_image(request, referral_id, follow_up_id):
+    referral=get_object_or_404(ExpertReferral,pk=referral_id,assigned_expert=request.user)
+    if referral.state not in (ExpertReferral.State.ASSIGNED,ExpertReferral.State.REVIEWED):
+        raise PermissionDenied
+    case=referral.diagnosis.parent_case or referral.diagnosis
+    from diagnoses.models import CaseFollowUp
+    from diagnoses.views import image_response
+    from django.http import Http404
+    observation=get_object_or_404(CaseFollowUp,pk=follow_up_id,diagnosis=case)
+    if not observation.image:
+        raise Http404
+    response=image_response(observation.image)
+    response['Cache-Control']='private, no-store'
+    return response
 
 
 def _message_referral_for(request, referral_id):
@@ -210,11 +237,15 @@ def send_message(request, referral_id):
     form = ExpertMessageForm(request.POST)
     if not form.is_valid():
         if is_farmer:
-            return redirect("case-detail", case_id=referral.diagnosis_id)
-        return render(request, "expert_reviews/case_detail.html", {
-            "referral": referral, "case": referral.diagnosis,
-            "expert_messages": referral.messages.select_related("sender"), "message_form": form,
-        }, status=400)
+            # Recheck consent after validation, then reuse the farmer's normal
+            # ownership-checked case page with the bound message form.
+            referral, _is_farmer = _message_referral_for(request, referral_id)
+            if request.user.role != User.Role.FARMER:
+                raise PermissionDenied
+            from diagnoses.views import owned_case, render_case_detail
+            return render_case_detail(request, owned_case(request, referral.diagnosis_id),
+                                      message_form=form, status=400)
+        return render_expert_case_detail(request, referral_id, message_form=form, status=400)
     with transaction.atomic():
         locked = ExpertReferral.objects.select_for_update().get(pk=referral.pk)
         if locked.state not in (ExpertReferral.State.ASSIGNED, ExpertReferral.State.REVIEWED):
@@ -249,15 +280,11 @@ def submit_review(request, referral_id):
         )
 
         if referral.state != ExpertReferral.State.ASSIGNED:
-            raise PermissionDenied("Referral is not assigned or is already reviewed/revoked.")
+            raise PermissionDenied(_("Referral is not assigned or is already reviewed/revoked."))
 
         form = SubmitReviewForm(request.POST)
         if not form.is_valid():
-            return render(request, "expert_reviews/case_detail.html", {
-                "referral": referral,
-                "case": referral.diagnosis,
-                "error": _("Outcome and findings are required and must be valid.")
-            })
+            return render_expert_case_detail(request, referral.id, review_form=form, status=400)
 
         if not hasattr(referral, 'review'):
             review = form.save(commit=False)
@@ -288,7 +315,7 @@ def case_image(request, referral_id):
         assigned_expert=request.user
     )
     if referral.state == ExpertReferral.State.REVOKED:
-        raise PermissionDenied("Farmer has revoked consent for this case.")
+        raise PermissionDenied(_("Farmer has revoked consent for this case."))
 
     case = referral.diagnosis
     from PIL import Image
@@ -322,15 +349,35 @@ def case_image(request, referral_id):
 @expert_required
 def settings_account(request):
     profile, _created = ExpertProfile.objects.get_or_create(user=request.user)
-    form = FarmerAccountForm(request.POST or None, instance=request.user)
-    profile_form = ExpertProfileForm(request.POST or None, instance=profile)
-    if request.method == "POST" and form.is_valid() and profile_form.is_valid():
+    form = FarmerAccountForm(request.POST if request.method=='POST' else None, instance=request.user)
+    data=request.POST.copy() if request.method=='POST' else None
+    if data is not None and not data.get('profile_fields_present'):
+        # Legacy account-only submissions must not erase unsubmitted profile data.
+        for name in ExpertProfileForm.Meta.fields:
+            if name not in data:data[name]=getattr(profile,name)
+    profile_form = ExpertProfileForm(data, instance=profile)
+    valid_account=form.is_valid() if request.method=='POST' else False
+    valid_profile=profile_form.is_valid() if request.method=='POST' else False
+    if request.method == "POST" and valid_account and valid_profile:
         with transaction.atomic():
             form.save()
-            profile_form.save()
+            saved_profile=profile_form.save(commit=False)
+            saved_profile.save(update_fields=ExpertProfileForm.Meta.fields)
+        messages.success(request,_('Account and professional profile saved.'))
         return redirect("expert-settings")
     return render(request, "expert_reviews/settings_account.html", {
         "form": form,
         "profile_form": profile_form,
         "profile": profile,
     })
+
+
+@expert_required
+def settings_preferences(request):
+    from users.views import preferences_page
+    return preferences_page(request,'expert-settings-preferences')
+
+
+@expert_required
+def settings_notifications(request):
+    return render(request,'users/settings_notifications.html')

@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load i18n static %}
+{% block nav_settings %}active{% endblock %}{% block nav_expert_settings %}active{% endblock %}
+{% block breadcrumb %}{% trans "Settings" %} / {% block settings_section %}{% trans "Account Details" %}{% endblock %}{% endblock %}
+{% block content %}
+<div class="settings-shell">
+<header class="settings-heading"><p class="settings-eyebrow">FarmSra AI</p><h1>{% if user.role == 'expert' %}{% trans "Expert Settings" %}{% else %}{% trans "Farmer Settings" %}{% endif %}</h1><p>{% trans "Manage your account, language and notifications." %}</p></header>
+<div class="settings-layout">
+<aside class="card settings-sidebar">
+<div class="settings-identity"><span class="user-avatar-circle" aria-hidden="true">{{ user.first_name|default:user.email|slice:":1"|upper }}</span><div><strong>{{ user.get_full_name|default:user.email }}</strong><span>{% if user.role == 'expert' %}{% trans "Agricultural Expert" %}{% else %}{% trans "Farmer" %}{% endif %}</span></div></div>
+<nav class="settings-nav" aria-label="{% trans 'Settings navigation' %}">
+{% if user.role == 'expert' %}{% url 'expert-settings' as account_url %}{% url 'expert-settings-preferences' as preferences_url %}{% url 'expert-settings-notifications' as notification_url %}{% else %}{% url 'settings-account' as account_url %}{% url 'settings-preferences' as preferences_url %}{% url 'settings-notifications' as notification_url %}{% endif %}
+<a href="{{ account_url }}" {% if request.path == account_url %}class="is-active" aria-current="page"{% endif %}>{% include 'users/_settings_icon.html' with icon='account' %}{% trans "Account Details" %}</a>
+<a href="{{ preferences_url }}" {% if request.path == preferences_url %}class="is-active" aria-current="page"{% endif %}>{% include 'users/_settings_icon.html' with icon='language' %}{% trans "Preferences" %}</a>
+<a href="{{ notification_url }}" {% if request.path == notification_url %}class="is-active" aria-current="page"{% endif %}>{% include 'users/_settings_icon.html' with icon='notification' %}{% trans "Notifications" %}</a>
+</nav>
+{% if user.role == 'farmer' %}<div class="settings-related"><p>{% trans "Growing locations are managed in My Farms." %}</p><a href="{% url 'farm-list' %}">{% trans "My Farms" %} <span aria-hidden="true">→</span></a></div>{% endif %}
+</aside>
+<div class="settings-content">{% block settings_content %}{% endblock %}</div>
+</div></div>
+{% endblock %}
+{% block scripts %}{{ block.super }}<script src="{% static 'js/settings.js' %}" defer></script>{% endblock %}

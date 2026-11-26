@@ -3,17 +3,11 @@ import tempfile
 from django.conf import settings
 from django.test import TestCase
 from django.urls import reverse
-from django.core.files.uploadedfile import SimpleUploadedFile
 from diagnoses.models import DiagnosisCase
 from crops.models import Crop
 from users.models import User
-from io import BytesIO
-from PIL import Image
 
-def image_upload(image_format="PNG", size=(20, 20), name="leaf.png"):
-    content = BytesIO()
-    Image.new("RGB", size, "green").save(content, image_format)
-    return SimpleUploadedFile(name, content.getvalue(), content_type=f"image/{image_format.lower()}")
+from diagnoses.tests.fixtures import image_upload
 
 class DiagnosisUploadIntegrationTests(TestCase):
     def setUp(self):
@@ -75,13 +69,13 @@ class DiagnosisUploadIntegrationTests(TestCase):
         case = DiagnosisCase.objects.get()
         self.assertIsNone(case.registered_crop)
 
-    def test_explicit_case_location_overrides_crop_and_profile(self):
+    def test_posted_location_cannot_override_the_selected_crop_location(self):
         self.client.post(self.url, {
             "image": image_upload(),
             "location": "Field Override",
             "registered_crop": self.tomato1.id,
         })
-        self.assertEqual(DiagnosisCase.objects.get().location, "Field Override")
+        self.assertEqual(DiagnosisCase.objects.get().location, "Crop Plot")
 
     def test_crop_location_precedes_profile_fallback(self):
         self.client.post(self.url, {
@@ -91,20 +85,21 @@ class DiagnosisUploadIntegrationTests(TestCase):
         })
         self.assertEqual(DiagnosisCase.objects.get().location, "Crop Plot")
 
-    def test_profile_location_is_last_fallback(self):
+    def test_quick_diagnosis_does_not_inherit_profile_location(self):
         self.client.post(self.url, {
             "image": image_upload(),
             "location": "",
             "registered_crop": "",
         })
-        self.assertIn("Profile Town", DiagnosisCase.objects.get().location)
+        self.assertEqual(DiagnosisCase.objects.get().location, "")
 
-    def test_gps_is_only_offered_as_an_explicit_action(self):
+    def test_device_location_and_free_text_location_are_not_offered(self):
         response = self.client.get(self.url)
-        self.assertContains(response, 'id="use-device-location"')
+        self.assertNotContains(response, 'id="use-device-location"')
+        self.assertNotContains(response, 'name="location"')
         self.assertNotContains(response, "getCurrentPosition(")
 
-    def test_browser_geolocation_provenance_is_saved_as_unverified(self):
+    def test_posted_device_location_is_ignored_for_new_quick_diagnoses(self):
         self.client.post(self.url, {
             "image": image_upload(),
             "location": "0.5, 35.2",
@@ -114,5 +109,6 @@ class DiagnosisUploadIntegrationTests(TestCase):
         case = DiagnosisCase.objects.get()
         self.assertEqual(
             case.location_source,
-            DiagnosisCase.LocationSource.BROWSER_GEOLOCATION,
+            "",
         )
+        self.assertEqual(case.location, "")

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n consultation_content %}
 {% block nav_expert_cases %}active{% endblock %}
 {% block breadcrumb %}<a href="{% url 'expert-assigned-cases' %}" style="color: var(--muted); text-decoration: none;">{% trans "Assigned Cases" %}</a> / {% trans "Review Case" %} #{{ case.reference }}{% endblock %}
 
@@ -9,13 +9,13 @@
     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
       <div>
         <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: var(--brand-soft); color: var(--brand); font-size: 0.8rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 9999px; margin-bottom: 0.4rem;">
-          {{ case.get_crop_display }} · Case #{{ case.reference }}
+          {{ case.get_crop_display }} · {% trans "Case" %} #{{ case.reference }}
         </div>
         <h1 style="font-size: 2rem; font-weight: 800; color: var(--text); margin: 0 0 0.35rem 0;">
           {% trans "Case Diagnostic Review" %}
         </h1>
         <p style="font-size: 0.92rem; color: var(--muted); margin: 0;">
-          {% trans "Submitted on" %} {{ case.created_at|date:"d M Y, H:i" }} · {% trans "Location" %}: {{ case.location|default:"Registered Farm" }}
+          {% trans "Submitted on" %} {{ case.created_at|date:"d M Y, H:i" }} · {% trans "Location" %}: {{ case.location|default:_("Registered Farm") }}
         </p>
       </div>
       <a href="{% url 'expert-assigned-cases' %}" class="button button-outline" style="font-size: 0.85rem; padding: 0.5rem 1rem;">
@@ -24,8 +24,8 @@
       <section class="card" style="padding: 1.5rem; margin-top: 1.5rem;">
         <h2>{% trans "Case Messages" %}</h2>
         <p><strong>{% trans "Selected recipient" %}:</strong> {% if referral.recipient_choice == 'specific' %}{{ referral.selected_expert.get_full_name|default:_('Unnamed expert') }}{% else %}{% trans "Any available expert" %}{% endif %} · <strong>{% trans "Referral state" %}:</strong> {{ referral.get_state_display }}</p>
-        {% for item in expert_messages %}<p><strong>{{ item.sender.get_full_name|default:item.sender.get_role_display }}</strong> · {{ item.created_at|date:"d M Y, H:i" }}{% if item.read_at %} · {% trans "Read" %}{% endif %}<br>{{ item.body|linebreaksbr }}</p>{% empty %}<p>{% trans "No messages yet." %}</p>{% endfor %}
-        <form action="{% url 'expert-send-message' referral.id %}" method="post">{% csrf_token %}{{ message_form.body }}<button class="button button-primary" type="submit">{% trans "Send Message" %}</button></form>
+        {% for item in expert_messages %}<p><strong>{{ item.sender.get_full_name|default:item.sender.get_role_display }}</strong> · {{ item.created_at|date:"d M Y, H:i" }}{% if item.read_at %} · {% trans "Read" %}{% endif %}<br>{% consultation_message item as displayed_message %}{{ displayed_message.text|linebreaksbr }}{% if displayed_message.translated %}<br><small class="muted">{% trans "Translated from the original English message" %}</small>{% endif %}</p>{% empty %}<p>{% trans "No messages yet." %}</p>{% endfor %}
+        <form action="{% url 'expert-send-message' referral.id %}" method="post">{% csrf_token %}{{ message_form.non_field_errors }}{{ message_form.body }}{{ message_form.body.errors }}<button class="button button-primary" type="submit">{% trans "Send Message" %}</button></form>
       </section>
     </div>
 
@@ -33,22 +33,22 @@
       <h2>{% trans "Case History Shared by Consent" %}</h2>
       <h3>{% trans "Follow-up observations" %}</h3>
       {% for item in follow_ups %}
-        <p><strong>{{ item.observed_at|date:"d M Y, H:i" }}</strong>{% if item.symptoms %} · {{ item.symptoms }}{% endif %}{% if item.actions_taken %}<br>{% trans "Actions taken" %}: {{ item.actions_taken }}{% endif %}</p>
+        <article class="follow-up-entry">{% include "diagnoses/_follow_up_observation.html" %}</article>
       {% empty %}<p>{% trans "No follow-up observations yet." %}</p>{% endfor %}
 
       <h3>{% trans "Assessments and reassessments" %}</h3>
       {% for item in assessments %}
-        <p>{{ item.created_at|date:"d M Y, H:i" }} · {{ item.display_prediction }}{% if item.model_confidence is not None %} · {{ item.confidence_percent }}%{% endif %}</p>
+        <p>{{ item.created_at|date:"d M Y, H:i" }} · {{ item.localized_prediction }}{% if item.model_confidence is not None %} · {{ item.confidence_percent }}%{% endif %}</p>
       {% endfor %}
 
       <h3>{% trans "Advisory history" %}</h3>
       {% for item in advisory_versions %}
-        <details><summary>{{ item.diagnosis.created_at|date:"d M Y" }} · {{ item.get_language_display }} · {% blocktrans with version=item.version %}Version {{ version }}{% endblocktrans %}</summary><div style="white-space: pre-wrap;">{{ item.content }}</div></details>
+        <details><summary>{{ item.diagnosis.created_at|date:"d M Y" }} · {{ item.get_language_display }} · {% blocktrans with version=item.version %}Version {{ version }}{% endblocktrans %}</summary>{% include "advisory/_advisory_sections.html" with version=item only %}</details>
       {% empty %}<p>{% trans "No advisory history is available." %}</p>{% endfor %}
 
       <h3>{% trans "Recommendation action progress" %}</h3>
       {% for item in action_progress %}
-        <p><strong>{{ item.get_status_display }}</strong> · {{ item.recommendation }}{% if item.farmer_notes %}<br>{{ item.farmer_notes }}{% endif %}</p>
+        <p><strong>{% trans item.get_status_display %}</strong> · {{ item.recommendation }}{% if item.farmer_notes %}<br>{{ item.farmer_notes }}{% endif %}</p>
       {% empty %}<p>{% trans "No recommendation actions are being tracked." %}</p>{% endfor %}
 
       <h3>{% trans "Weather observations" %}</h3>
@@ -80,7 +80,7 @@
           {% if case.symptoms %}
             <div style="background: var(--surface-alt); padding: 1rem; border-radius: 8px; border: 1px solid var(--border); font-size: 0.85rem;">
               <strong style="color: var(--text); display: block; margin-bottom: 0.25rem;">{% trans "Farmer's Observed Symptoms" %}:</strong>
-              <p style="margin: 0; color: var(--muted); line-height: 1.5; white-space: pre-wrap;">{{ case.symptoms }}</p>
+              <p style="margin: 0; color: var(--muted); line-height: 1.5; white-space: pre-wrap;">{% consultation_text case 'symptoms' as displayed_narrative %}{{ displayed_narrative.text }}{% if displayed_narrative.translated %}<small class="muted">{% trans "Translated from the original English text" %}</small>{% endif %}</p>
             </div>
           {% endif %}
         </section>
@@ -91,7 +91,7 @@
             {% trans "Tentative Automated Inference" %}
           </span>
           <h3 style="font-size: 1.4rem; font-weight: 800; color: var(--text); margin: 0.25rem 0 0.75rem 0;">
-            {{ case.display_prediction }}
+            {{ case.localized_prediction }}
           </h3>
 
           <div style="background: var(--surface-alt); padding: 1rem; border-radius: 8px; border: 1px solid var(--border);">
@@ -106,7 +106,7 @@
             <div style="height: 6px; width: 100%; background: var(--border); border-radius: 9999px; overflow: hidden; margin-bottom: 0.5rem;">
               <div style="height: 100%; width: {{ case.confidence_percent|default:0 }}%; background: var(--brand); border-radius: 9999px;"></div>
             </div>
-            <small style="color: var(--muted); font-size: 0.75rem;">Model: {{ case.model_identifier|default:"—" }}</small>
+            <small style="color: var(--muted); font-size: 0.75rem;">{% trans "Model" %}: {{ case.model_identifier|default:"—" }}</small>
           </div>
         </section>
 
@@ -143,14 +143,14 @@
             </div>
 
             <div style="margin-bottom: 1.25rem;">
-              <strong style="font-size: 0.85rem; color: var(--text); display: block; margin-bottom: 0.25rem;">{% trans "Clinical Findings" %}:</strong>
-              <p style="font-size: 0.92rem; color: var(--muted); margin: 0; line-height: 1.5; white-space: pre-wrap;">{{ referral.review.findings }}</p>
+              <strong style="font-size: 0.85rem; color: var(--text); display: block; margin-bottom: 0.25rem;">{% trans "Crop Findings" %}:</strong>
+              <p style="font-size: 0.92rem; color: var(--muted); margin: 0; line-height: 1.5; white-space: pre-wrap;">{% consultation_text referral.review 'findings' as displayed_narrative %}{{ displayed_narrative.text }}{% if displayed_narrative.translated %}<small class="muted">{% trans "Translated from the original English text" %}</small>{% endif %}</p>
             </div>
 
             {% if referral.review.next_steps %}
               <div style="padding-top: 1rem; border-top: 1px solid var(--border); margin-bottom: 1rem;">
                 <strong style="font-size: 0.85rem; color: var(--text); display: block; margin-bottom: 0.25rem;">{% trans "Recommended Next Steps" %}:</strong>
-                <p style="font-size: 0.92rem; color: var(--muted); margin: 0; line-height: 1.5; white-space: pre-wrap;">{{ referral.review.next_steps }}</p>
+                <p style="font-size: 0.92rem; color: var(--muted); margin: 0; line-height: 1.5; white-space: pre-wrap;">{% consultation_text referral.review 'next_steps' as displayed_narrative %}{{ displayed_narrative.text }}{% if displayed_narrative.translated %}<small class="muted">{% trans "Translated from the original English text" %}</small>{% endif %}</p>
               </div>
             {% endif %}
 
@@ -163,32 +163,36 @@
           <!-- Active Submission Form -->
           <form action="{% url 'expert-submit-review' referral.id %}" method="post">
             {% csrf_token %}
+            {{ review_form.non_field_errors }}
 
             <div class="form-group" style="margin-bottom: 1.25rem;">
               <label for="outcome" style="display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 0.4rem; color: var(--text);">
                 {% trans "Assessment Outcome" %} <span style="color: var(--danger);">*</span>
               </label>
-              <select id="outcome" name="outcome" required style="width: 100%; padding: 0.65rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface);">
-                <option value="" disabled selected>{% trans "Select diagnostic verdict" %}</option>
-                <option value="agrees">{% trans "Agrees with AI Prediction" %}</option>
-                <option value="alternative">{% trans "Alternative Assessment (Different Disease/Pest)" %}</option>
-                <option value="inconclusive">{% trans "Inconclusive (Image quality/symptoms ambiguous)" %}</option>
-                <option value="more_info_needed">{% trans "More Information Needed" %}</option>
+              <select id="outcome" name="outcome" required aria-invalid="{% if review_form.outcome.errors %}true{% else %}false{% endif %}" {% if review_form.outcome.errors %}aria-describedby="review-outcome-errors"{% endif %} style="width: 100%; padding: 0.65rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface);">
+                <option value="" disabled {% if not review_form.outcome.value %}selected{% endif %}>{% trans "Select diagnostic verdict" %}</option>
+                <option value="agrees" {% if review_form.outcome.value == 'agrees' %}selected{% endif %}>{% trans "Agrees with AI Prediction" %}</option>
+                <option value="alternative" {% if review_form.outcome.value == 'alternative' %}selected{% endif %}>{% trans "Alternative Assessment (Different Disease/Pest)" %}</option>
+                <option value="inconclusive" {% if review_form.outcome.value == 'inconclusive' %}selected{% endif %}>{% trans "Inconclusive (Image quality/symptoms ambiguous)" %}</option>
+                <option value="more_info_needed" {% if review_form.outcome.value == 'more_info_needed' %}selected{% endif %}>{% trans "More Information Needed" %}</option>
               </select>
+              {% if review_form.outcome.errors %}<div id="review-outcome-errors" role="alert">{{ review_form.outcome.errors }}</div>{% endif %}
             </div>
 
             <div class="form-group" style="margin-bottom: 1.25rem;">
               <label for="findings" style="display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 0.4rem; color: var(--text);">
                 {% trans "Professional Findings & Rationale" %} <span style="color: var(--danger);">*</span>
               </label>
-              <textarea id="findings" name="findings" rows="5" required placeholder="{% trans "Detail visible lesion characteristics, leaf margins, tissue discoloration, and diagnostic rationale..." %}" style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border); font-family: inherit; font-size: 0.9rem;"></textarea>
+              <textarea id="findings" name="findings" rows="5" required aria-invalid="{% if review_form.findings.errors %}true{% else %}false{% endif %}" {% if review_form.findings.errors %}aria-describedby="review-findings-errors"{% endif %} placeholder="{% trans "Detail visible lesion characteristics, leaf margins, tissue discoloration, and diagnostic rationale..." %}" style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border); font-family: inherit; font-size: 0.9rem;">{{ review_form.findings.value|default_if_none:"" }}</textarea>
+              {% if review_form.findings.errors %}<div id="review-findings-errors" role="alert">{{ review_form.findings.errors }}</div>{% endif %}
             </div>
 
             <div class="form-group" style="margin-bottom: 1.5rem;">
               <label for="next_steps" style="display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 0.4rem; color: var(--text);">
                 {% trans "Suggested Next Steps & Remediation" %} <small style="color: var(--muted); font-weight: 400;">({% trans "optional" %})</small>
               </label>
-              <textarea id="next_steps" name="next_steps" rows="3" placeholder="{% trans "Advise on sanitation, cultural controls, or specific fungicide/pesticide treatments..." %}" style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border); font-family: inherit; font-size: 0.9rem;"></textarea>
+              <textarea id="next_steps" name="next_steps" rows="3" {% if review_form.next_steps.errors %}aria-invalid="true" aria-describedby="review-next-steps-errors"{% endif %} placeholder="{% trans "Advise on sanitation, cultural controls, or specific fungicide/pesticide treatments..." %}" style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border); font-family: inherit; font-size: 0.9rem;">{{ review_form.next_steps.value|default_if_none:"" }}</textarea>
+              {% if review_form.next_steps.errors %}<div id="review-next-steps-errors" role="alert">{{ review_form.next_steps.errors }}</div>{% endif %}
             </div>
 
             <div style="background: var(--surface-alt); padding: 0.85rem; border-radius: 8px; font-size: 0.82rem; color: var(--muted); margin-bottom: 1.5rem;">

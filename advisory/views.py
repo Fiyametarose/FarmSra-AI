@@ -2,7 +2,7 @@ import json
 from datetime import timedelta
 from django.conf import settings
 from django.shortcuts import render, get_object_or_404, redirect
-from django.http import JsonResponse
+from django.http import JsonResponse, Http404
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.contrib import messages
@@ -16,6 +16,8 @@ from users.models import normalize_language
 from users.views import farmer_required
 from . import chat, library
 from .forms import ChatQuestionForm, GlobalChatForm, RecommendationActionForm
+from .language import conversation_language
+from .chat_context import build_chat_context
 from .models import AIChatMessage, AIChatSession, RecommendationAction
 
 @login_required
@@ -29,9 +31,6 @@ def generate_case_advisory(request, case_id):
 
     if request.user.role != 'farmer':
         raise PermissionDenied
-
-    if hasattr(case, "advisory") and not case.advisory_versions.exists():
-        return redirect('case-detail', case_id=case.id)
 
     if case.status != DiagnosisCase.Status.COMPLETED or not case.predicted_class:
         messages.error(request, _("Advisory generation is only available for completed cases."))
@@ -66,7 +65,7 @@ def update_action(request, action_id):
     else:
         messages.error(request, _("The action could not be updated."))
     return redirect(
-        reverse("case-detail", args=[action.advisory_version.diagnosis_id]) + "#action-tracking"
+        reverse("case-detail", args=[action.advisory_version.diagnosis_id]) + "#follow-ups"
     )
 
 
@@ -75,29 +74,35 @@ def update_action(request, action_id):
 def advisory_status(request, case_id):
     case = get_object_or_404(DiagnosisCase, id=case_id, farmer=request.user)
     language = normalize_language(get_language())
-    version = case.advisory_versions.filter(language=language).order_by("-version").first()
-    job = case.advisory_jobs.filter(language=language).order_by("-created_at").first()
-    status = version.status if version else (job.status if job else "missing")
-    stage = job.stage if job else ("ready" if status == "succeeded" else "preparing")
+    from .selection import advisory_state
+    state = advisory_state(case, language)
+    version, job = state["version"], state["job"]
     return JsonResponse({
-        "status": status,
-        "stage": stage,
-        "error": job.error_message if job and job.status == job.Status.FAILED else "",
-        "retry_available": bool(job and job.status == job.Status.FAILED),
+        "status": state["status"],
+        "stage": state["stage"],
+        "error": state["error"],
+        "retry_available": state["status"] == "failed",
+        "version_id": str(version.pk) if version else None,
+        "version": version.version if version else None,
         "detail_url": redirect("case-detail", case_id=case.id).url,
     })
 
 
 def _chat_page(request, case, form, error=None, status=200):
-    session = AIChatSession.objects.filter(case=case).first()
+    session = AIChatSession.objects.filter(case=case, farmer=request.user).first()
+    chat_messages = list(session.messages.all()) if session else []
+    for message in chat_messages:
+        if message.role == "assistant":
+            message.content = chat.display_answer(message.content, message.sources)
     return render(
         request,
         "advisory/chat.html",
         {
             "case": case,
             "form": form,
-            "chat_messages": list(session.messages.all()) if session else [],
+            "chat_messages": chat_messages,
             "error": error,
+            "chat_weather": build_chat_context(request.user, case, normalize_language(get_language()))["weather"],
             "active_referral": case.expert_referrals.exclude(state="revoked").first(),
             "max_question_chars": chat.MAX_QUESTION_CHARS,
             "confidence_threshold_percent": round(settings.DIAGNOSIS_CONFIDENCE_THRESHOLD * 100, 1),
@@ -113,7 +118,15 @@ def _send_question(request, case, question, token, language):
             case=case, defaults={"farmer": request.user}
         )
         session = AIChatSession.objects.select_for_update().get(pk=session.pk)
+        if session.farmer_id != request.user.pk:
+            raise PermissionDenied
         if session.messages.filter(client_token=token).exists():
+            existing = session.messages.get(client_token=token)
+            if not session.messages.filter(role="assistant", id__gt=existing.id).exists():
+                return chat.translated(language,
+                    "Your previous question is still being answered. Please retry shortly.",
+                    "Swali lako la awali bado linajibiwa. Jaribu tena baada ya muda mfupi.",
+                    "የቀደመው ጥያቄዎ እየተመለሰ ነው። ከጥቂት ጊዜ በኋላ ይሞክሩ።")
             return None
         questions = session.messages.filter(role=AIChatMessage.Role.FARMER)
         if questions.count() >= chat.MAX_QUESTIONS_PER_CASE:
@@ -126,6 +139,7 @@ def _send_question(request, case, question, token, language):
         if recent >= chat.MAX_QUESTIONS_PER_HOUR:
             return _("Too many questions in the last hour. Please try again later.")
         history = list(session.messages.order_by("-created_at", "-id")[:20])[::-1]
+        language = conversation_language(question, language, history)
         # Saving the question claims its token, so the lock is not needed during the external calls.
         AIChatMessage.objects.create(
             session=session, role=AIChatMessage.Role.FARMER, kind=AIChatMessage.Kind.QUESTION,
@@ -139,25 +153,29 @@ def _send_question(request, case, question, token, language):
         kind, content, sources = chat.reply_to_question(
             request.user, case, question, language, history
         )
+        with transaction.atomic():
+            AIChatMessage.objects.create(
+                session=session, role=AIChatMessage.Role.ASSISTANT, kind=kind,
+                content=content, language=language, sources=sources,
+            )
+            session.save(update_fields=["updated_at"])
     except chat.ChatUnavailable as exc:
         release_question()
         return str(exc)
-    except Exception:
+    except PermissionDenied:
         release_question()
         raise
-    with transaction.atomic():
-        AIChatMessage.objects.create(
-            session=session, role=AIChatMessage.Role.ASSISTANT, kind=kind,
-            content=content, language=language, sources=sources,
-        )
-        session.save(update_fields=["updated_at"])
+    except Exception:
+        release_question()
+        chat.diagnostic("request_or_persistence_failure")
+        return _("The assistant is unavailable. Retry your question.")
     return None
 
 
 def _message_data(message):
     return {
         "id": message.id, "role": message.role, "kind": message.kind,
-        "content": message.content, "language": message.language,
+        "content": chat.display_answer(message.content, message.sources) if message.role == "assistant" else message.content, "language": message.language,
         "sources": message.sources, "created_at": message.created_at.isoformat(),
     }
 
@@ -178,7 +196,20 @@ def global_chat_state(request):
     general, _created = AIChatSession.objects.get_or_create(
         farmer=request.user, case=None
     )
-    sessions = AIChatSession.objects.filter(farmer=request.user).select_related("case")
+    from django.db.models import Q
+    sessions = AIChatSession.objects.filter(farmer=request.user).filter(
+        Q(case__isnull=True) | Q(case__farmer=request.user),
+    ).select_related("case")
+    selected_case = request.GET.get("case")
+    if selected_case:
+        import uuid
+        try:
+            selected_case = uuid.UUID(selected_case)
+        except (ValueError, TypeError):
+            raise Http404 from None
+        selected = get_object_or_404(DiagnosisCase, pk=selected_case, farmer=request.user, status="completed")
+    else:
+        selected = None
     return JsonResponse({
         "general_session": str(general.id),
         "sessions": [_session_data(item) for item in sessions],
@@ -186,11 +217,11 @@ def global_chat_state(request):
             {
                 "id": str(case.id), "reference": case.reference,
                 "crop": case.crop, "crop_label": case.get_crop_display(),
-                "prediction": case.display_prediction,
+                "prediction": case.localized_prediction,
             }
-            for case in request.user.diagnosis_cases.filter(
+            for case in (list(request.user.diagnosis_cases.filter(pk=selected.pk)) if selected else []) + list(request.user.diagnosis_cases.filter(
                 status=DiagnosisCase.Status.COMPLETED
-            ).order_by("-created_at")[:30]
+            ).exclude(pk=selected.pk if selected else None).order_by("-created_at")[:30])
         ],
     })
 
@@ -204,6 +235,12 @@ def global_chat_send(request):
     if not form.is_valid():
         return JsonResponse({"error": _("Check the question and selected crop or case.")}, status=400)
     case_id = form.cleaned_data.get("case")
+    session_id = form.cleaned_data.get("session")
+    if session_id:
+        selected = get_object_or_404(AIChatSession, pk=session_id, farmer=request.user)
+        if case_id and selected.case_id != case_id:
+            return JsonResponse({"error": _("Check the question and selected crop or case.")}, status=400)
+        case_id = selected.case_id
     case = None
     crop = form.cleaned_data.get("crop")
     if case_id:
@@ -212,8 +249,6 @@ def global_chat_send(request):
             status=DiagnosisCase.Status.COMPLETED,
         )
         crop = case.crop
-    elif not crop:
-        return JsonResponse({"error": _("Select tomato, potato or maize for a general question.")}, status=400)
 
     with transaction.atomic():
         session, _created = AIChatSession.objects.get_or_create(
@@ -225,6 +260,13 @@ def global_chat_send(request):
         token = form.cleaned_data["token"]
         existing = session.messages.filter(client_token=token).first()
         if existing:
+            if not session.messages.filter(role="assistant", id__gt=existing.id).exists():
+                chat.diagnostic("duplicate_pending", "persistence")
+                return JsonResponse({"error": chat.translated(normalize_language(get_language()),
+                    "Your previous question is still being answered. Please retry shortly.",
+                    "Swali lako la awali bado linajibiwa. Jaribu tena baada ya muda mfupi.",
+                    "የቀደመው ጥያቄዎ እየተመለሰ ነው። ከጥቂት ጊዜ በኋላ ይሞክሩ።"),
+                    "retry": True}, status=409)
             return JsonResponse({"duplicate": True, "session": _session_data(session)})
         if session.messages.filter(role=AIChatMessage.Role.FARMER).count() >= chat.MAX_QUESTIONS_PER_CASE:
             return JsonResponse({"error": _("This conversation has reached its question limit.")}, status=429)
@@ -236,7 +278,7 @@ def global_chat_send(request):
             return JsonResponse({"error": _("Too many questions in the last hour. Please try again later.")}, status=429)
         history = list(session.messages.order_by("-created_at", "-id")[:20])[::-1]
         question = form.cleaned_data["question"]
-        language = normalize_language(get_language())
+        language = conversation_language(question, normalize_language(get_language()), history)
         AIChatMessage.objects.create(
             session=session, role=AIChatMessage.Role.FARMER,
             kind=AIChatMessage.Kind.QUESTION, content=question,
@@ -247,18 +289,23 @@ def global_chat_send(request):
         kind, content, sources = chat.reply_to_question(
             request.user, case, question, language, history, crop=crop
         )
+        with transaction.atomic():
+            AIChatMessage.objects.create(
+                session=session, role=AIChatMessage.Role.ASSISTANT, kind=kind,
+                content=content, language=language, sources=sources,
+            )
+            session.save(update_fields=["updated_at"])
     except chat.ChatUnavailable as exc:
         session.messages.filter(client_token=token).delete()
         return JsonResponse({"error": str(exc), "retry": True}, status=503)
-    except Exception:
+    except PermissionDenied:
         session.messages.filter(client_token=token).delete()
         raise
-    AIChatMessage.objects.create(
-        session=session, role=AIChatMessage.Role.ASSISTANT, kind=kind,
-        content=content, language=language, sources=sources,
-    )
-    session.save(update_fields=["updated_at"])
-    return JsonResponse({"session": _session_data(session)})
+    except Exception:
+        session.messages.filter(client_token=token).delete()
+        chat.diagnostic("request_or_persistence_failure")
+        return JsonResponse({"error": _("The assistant is unavailable. Retry your question."), "retry": True}, status=503)
+    return JsonResponse({"session": _session_data(session), "request_id": chat._correlation.get()})
 
 
 @farmer_required

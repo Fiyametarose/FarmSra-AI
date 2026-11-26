@@ -43,6 +43,23 @@ class ExpertProfile(models.Model):
     def is_complete(self):
         return bool(self.specialization and self.supported_languages)
 
+    def get_verification_status_display(self):
+        if self.verification_status == self.Verification.VERIFIED and self.user.is_local_demo:
+            from urllib.parse import urlsplit
+            loopback = {'localhost', '127.0.0.1', '::1'}
+            if (settings.DEBUG and getattr(settings, 'LOCAL_DEMO_PRESENTATION', False)
+                    and settings.ALLOWED_HOSTS and set(settings.ALLOWED_HOSTS) <= loopback
+                    and urlsplit(getattr(settings, 'APP_BASE_URL', '')).hostname in loopback):
+                return _('Verified')
+            return _('Verified (simulated for local demonstration)')
+        return self._get_FIELD_display(self._meta.get_field('verification_status'))
+
+    @property
+    def verification_scope(self):
+        if self.user.is_local_demo:
+            return _('Local demonstration only; not independent professional credential verification.')
+        return _('Administrator-managed verification')
+
     def __str__(self):
         return f"Profile for {self.user}"
 

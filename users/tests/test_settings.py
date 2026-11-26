@@ -50,7 +50,7 @@ class SettingsTests(TestCase):
             "town": "Addis Ababa",
             "locality": "Village",
         })
-        self.assertRedirects(response, url)
+        self.assertRedirects(response, reverse('farm-list'))
         self.farmer.refresh_from_db()
         self.assertEqual(self.farmer.country, "ET")
         self.assertEqual(self.farmer.region, "Addis Ababa")

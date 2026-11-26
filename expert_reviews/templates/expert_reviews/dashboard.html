@@ -16,8 +16,10 @@
           {% trans "Welcome" %}, {{ user.get_full_name|default:user.email }}
         </h1>
         <p style="font-size: 0.95rem; color: rgba(255,255,255,0.85); margin: 0;">
-          {% trans "Review consented farmer leaf specimens, evaluate model inferences, and provide clinical agricultural findings." %}
+          {% trans "Review consented farmer leaf specimens, evaluate model inferences, and provide crop-health findings." %}
         </p>
+        {% if user.profile_location %}<p>{% trans "Profile location" %}: {{ user.profile_location }}</p>{% endif %}
+        {% if user.expert_profile %}<p>{{ user.expert_profile.get_verification_status_display }}</p>{% endif %}
       </div>
       <a href="{% url 'expert-history' %}" class="button" style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 0.65rem 1.25rem; font-weight: 600; text-decoration: none; border-radius: 8px;">
         {% trans "Review History" %} →
@@ -105,7 +107,7 @@
                   </td>
                   <td style="padding: 1rem 0.75rem;">
                     <span style="font-weight: 600; color: var(--text);">
-                      {{ referral.diagnosis.display_prediction }}
+                      {{ referral.diagnosis.localized_prediction }}
                     </span>
                   </td>
                   <td style="padding: 1rem 0.75rem;">

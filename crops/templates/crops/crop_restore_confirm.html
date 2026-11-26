@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}<section class="card registration-card">
+<h1>{% trans "Restore crop" %}</h1><p>{{ crop.name }}</p>
+<form method="post">{% csrf_token %}<button class="btn-primary" type="submit">{% trans "Restore crop" %}</button><a class="btn-secondary" href="{% url 'crop-list' %}">{% trans "Cancel" %}</a></form>
+</section>{% endblock %}

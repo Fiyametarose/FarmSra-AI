@@ -1,0 +1,10 @@
+{% load i18n consultation_content %}
+<strong>{{ item.observed_at|date:"d M Y, H:i" }}</strong>
+{% if item.condition %}<p><strong>{% trans "Crop condition" %}:</strong> {{ item.get_condition_display }}</p>{% endif %}
+{% if item.symptoms %}<p><strong>{% trans "Changes in symptoms" %}:</strong> {% consultation_text item 'symptoms' as displayed_narrative %}{{ displayed_narrative.text|linebreaksbr }}{% if displayed_narrative.translated %}<small class="muted">{% trans "Translated from the original English text" %}</small>{% endif %}</p>{% endif %}
+{% if item.notes %}<p><strong>{% trans "Progress notes" %}:</strong> {% consultation_text item 'notes' as displayed_narrative %}{{ displayed_narrative.text|linebreaksbr }}{% if displayed_narrative.translated %}<small class="muted">{% trans "Translated from the original English text" %}</small>{% endif %}</p>{% endif %}
+{% if item.actions_taken %}<p><strong>{% trans "Actions or treatments attempted (optional)" %}:</strong> {% consultation_text item 'actions_taken' as displayed_narrative %}{{ displayed_narrative.text|linebreaksbr }}{% if displayed_narrative.translated %}<small class="muted">{% trans "Translated from the original English text" %}</small>{% endif %}</p>{% endif %}
+{% if item.image %}
+  <img class="follow-up-photo" alt="{% trans 'Follow-up photograph' %}"
+       src="{% if referral %}{% url 'expert-follow-up-image' referral.id item.id %}{% else %}{% url 'follow-up-image' root_case.id item.id %}{% endif %}" loading="lazy">
+{% endif %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}<div class="registration-list">
+<div class="registration-heading"><h1>{% trans "My Farms" %}</h1><a class="btn-secondary" href="{% url 'farm-add' %}">{% trans "Add farm" %}</a></div>
+<p>{% trans "A farm registration does not register crops automatically. Add each crop under its growing farm." %}</p>
+<div class="registration-cards">
+{% for farm in farms %}<section class="card registration-entry" data-farm-id="{{ farm.pk }}">
+<h2>{{ farm.name|default:_("Registered farm") }}</h2><p>{{ farm.location }}</p>
+{% if farm.archived_at %}<p><strong>{% trans "Archived" %}</strong></p>{% endif %}
+<p>{% trans "Registered crops" %}: {{ farm.crop_count }}</p>
+<div class="registration-actions"><a href="{% url 'crop-list' %}?farm={{ farm.pk }}&amp;state=all">{% trans "View Crops" %}</a>
+{% if not farm.archived_at %}<a href="{% url 'crop-add' %}?farm={{ farm.pk }}">{% trans "Add Crop" %}</a>{% endif %}
+<a href="{% url 'farm-edit' farm.pk %}">{% trans "Edit Farm" %}</a><a class="farm-delete-action" href="{% url 'farm-delete' farm.pk %}">{% trans "Delete Farm" %}</a></div>
+</section>{% empty %}<section class="card registration-entry"><p>{% trans "No registered farms yet." %}</p></section>{% endfor %}
+</div></div>{% endblock %}

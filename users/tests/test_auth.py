@@ -53,7 +53,7 @@ class AuthenticationTests(TestCase):
         )
         user = self.User.objects.get(email="new@example.com")
         self.assertEqual(user.role, self.User.Role.FARMER)
-        self.assertRedirects(response, reverse("dashboard"))
+        self.assertRedirects(response, reverse("farm-add"))
 
     def test_expert_login_routes_to_dashboard(self):
         expert = self.User.objects.create_user(

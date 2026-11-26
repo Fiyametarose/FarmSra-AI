@@ -1,0 +1,43 @@
+{% load i18n static %}
+<div id="location-selector" data-areas-url="{% url 'weather:areas' %}" data-suggestions-url="{% url 'weather:suggestions' %}"
+     data-region="{% trans 'Region' %}" data-county="{% trans 'County' %}" data-zone="{% trans 'Zone' %}" data-subcounty="{% trans 'Subcounty' %}"
+     data-woreda="{% trans 'Woreda' %}" data-ward="{% trans 'Ward' %}" data-locality="{% trans 'Kebele' %}" data-village="{% trans 'Locality / Village' %}" data-area="{% trans 'Area' %}"
+     data-district="{% trans 'District' %}"
+     data-search="{% trans 'Search' %}" data-choose="{% trans 'Select an area' %}"
+     data-choose-region="{% trans 'Select a region' %}" data-choose-zone="{% trans 'Select a zone' %}"
+     data-choose-woreda="{% trans 'Select a woreda' %}" data-choose-kebele="{% trans 'Select a kebele' %}"
+     data-choose-county="{% trans 'Select a county' %}" data-choose-subcounty="{% trans 'Select a subcounty' %}"
+     data-choose-ward="{% trans 'Select a ward' %}" data-choose-locality="{% trans 'Select a locality' %}"
+     data-unavailable="{% trans 'Detailed geography is unavailable here. Confirm the farm on the map.' %}"
+     data-failed="{% trans 'Location options could not be loaded. Use the map or enter coordinates.' %}">
+  {% if form.legacy_location %}<p role="status" class="weather-unavailable">{% trans "Your previous location is preserved. Review the administrative selectors and confirm a farm pin to correct this legacy registration." %}</p>{% endif %}
+  {% if form.instance.location %}<p>{{ form.instance.location }}</p>{% endif %}
+  {% if form.instance.legacy_location_text %}<details><summary>{% trans "Previous recorded location" %}</summary>{{ form.instance.legacy_location_text }}</details>{% endif %}
+  {% if form.farm_name %}<p><label for="{{ form.farm_name.id_for_label }}">{% trans "Farm name" %}</label>{{ form.farm_name }}{{ form.farm_name.errors }}</p>{% endif %}
+  <label for="id_country">{% trans "Country" %}</label>{{ form.country }}{{ form.country.errors }}
+  {{ form.area_id }}{{ form.area_id.errors }}{{ form.location_schema }}
+  <div id="administrative-selectors" class="coordinate-inputs"></div>
+  <p id="geography-status" role="status" class="weather-note"></p>
+  <details class="weather-note"><summary>{% trans "Geographic data sources and currency" %}</summary><p>{% trans "Reference data may be historical or incomplete. Source years appear below each control. Missing areas can be located on the map." %}</p><a href="https://data.humdata.org/dataset/cod-ab-eth">OCHA / HDX</a> · <a href="https://www.geoboundaries.org/">geoBoundaries</a> · <a href="https://www.geonames.org/">GeoNames</a></details>
+  <label for="place-search">{% trans "Search a named locality or road" %}</label>
+  <input type="search" id="place-search" autocomplete="off">
+  <button type="button" id="place-search-button" class="weather-refresh">{% trans "Search" %}</button>
+  <div id="place-search-results" aria-live="polite"></div>
+  <p>{% trans "Search results only center the map. Confirm your actual farm pin." %}</p>
+  <div id="farm-map" style="height:340px;border:1px solid var(--line);border-radius:8px;" aria-label="{% trans 'Farm Location' %}"></div>
+  <p id="map-status" role="status" data-failed="{% trans 'Map tiles are unavailable. Try again later, or use your position while at the farm and confirm it.' %}" data-located="{% trans 'Check this position and confirm it only if you are at your farm.' %}" data-denied="{% trans 'Position could not be obtained. Search a nearby locality or try the map again.' %}">{% trans "Click the map to mark the farm, then confirm the pin." %}</p>
+  <button type="button" id="locate-farm" class="weather-refresh">{% trans "Use my position while at the farm" %}</button>
+  <details><summary>{% trans "Advanced: enter coordinates" %}</summary>
+  <div class="coordinate-inputs">
+    <div><label for="id_latitude">{{ form.pin_latitude.label }}</label>{{ form.pin_latitude }}{{ form.pin_latitude.errors }}</div>
+    <div><label for="id_longitude">{{ form.pin_longitude.label }}</label>{{ form.pin_longitude }}{{ form.pin_longitude.errors }}</div>
+  </div>
+  </details>
+  <label class="coordinate-confirm" for="id_confirm">{{ form.pin_confirmed }}<span>{{ form.pin_confirmed.label }}</span></label>{{ form.pin_confirmed.errors }}
+</div>
+{{ form.location_config|json_script:"farm-map-config" }}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="{% static 'js/farm-location-picker.js' %}" defer></script>
+<script src="{% static 'js/search-combobox.js' %}" defer></script>
+<script src="{% static 'js/location-selectors.js' %}" defer></script>

@@ -64,6 +64,10 @@ class ExpertProfileForm(forms.ModelForm):
             "professional_description": forms.Textarea(attrs={"rows": 4}),
             "service_areas": forms.Textarea(attrs={"rows": 3}),
         }
+        labels = {'professional_description':_('Professional description'),'specialization':_('Specialization'),
+            'speaks_english':_('English'),'speaks_swahili':_('Swahili'),'speaks_amharic':_('Amharic'),
+            'service_areas':_('Service areas'),'availability':_('Availability')}
+        error_messages = {name:{'max_length':_('Use %(limit_value)s characters or fewer.')} for name in ('professional_description','specialization','service_areas')}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

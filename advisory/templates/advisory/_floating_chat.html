@@ -1,15 +1,15 @@
 {% load i18n %}
-<div class="floating-chat" id="floatingChat">
+<div class="floating-chat" id="floatingChat" data-case="{{ case.pk|default:'' }}">
   <button class="floating-chat-launcher" id="floatingChatLauncher" type="button"
           aria-controls="floatingChatPanel" aria-expanded="false">
-    <span aria-hidden="true">AI</span><span class="sr-only">{% trans "Open agricultural assistant" %}</span>
+    <span aria-hidden="true">{% trans "AI" %}</span><span class="sr-only">{% trans "Open agricultural assistant" %}</span>
   </button>
   <section class="floating-chat-panel" id="floatingChatPanel" hidden
            aria-label="{% trans 'Agricultural assistant' %}" aria-live="polite">
     <header class="floating-chat-header">
       <div>
         <strong>{% trans "FarmSra Assistant" %}</strong>
-        <small>{% trans "Answers cite agricultural advisory sources" %}</small>
+        <small>{% trans "Ask about your crops" %}</small>
       </div>
       <button id="floatingChatClose" type="button" aria-label="{% trans 'Close agricultural assistant' %}">✕</button>
     </header>
@@ -49,8 +49,10 @@
   const form = document.getElementById("floatingChatForm");
   const error = document.getElementById("floatingChatError");
   const loading = document.getElementById("floatingChatLoading");
+  const localizedFailure = "{% trans 'The assistant is unavailable. Retry your question.' as interface_js_text_8 %}{{ interface_js_text_8|escapejs }}";
   let state = null;
   let retryQuestion = "";
+  let retryPayload = null;
 
   const escape = (value) => { const node = document.createElement("div"); node.textContent = value || ""; return node.innerHTML; };
   const selectedSession = () => state?.sessions.find(item => item.id === scope.value || (scope.value === "general" && item.case_id === null));
@@ -58,29 +60,10 @@
     const session = selectedSession();
     messages.innerHTML = session?.messages.length ? session.messages.map(item => {
       const isFarmer = item.role === "farmer";
-      const roleLabel = isFarmer ? "{% trans 'You' %}" : "{% trans 'AI Assistant' %}";
+      const roleLabel = isFarmer ? "{% trans 'You' as interface_js_text_1 %}{{ interface_js_text_1|escapejs }}" : "{% trans 'AI Assistant' as interface_js_text_2 %}{{ interface_js_text_2|escapejs }}";
       const langBadge = escape((item.language || "en").toUpperCase());
       let kindBadge = "";
-      if (!isFarmer && item.kind === "excerpts") {
-        kindBadge = ` · <span class="badge badge-yellow">{% trans 'Source excerpts' %}</span>`;
-      } else if (!isFarmer && item.kind === "notice") {
-        kindBadge = ` · <span class="badge badge-yellow">{% trans 'Notice' %}</span>`;
-      }
       const formattedContent = escape(item.content).replace(/\n/g, "<br>");
-      let sourcesHtml = "";
-      if (item.sources && item.sources.length) {
-        sourcesHtml = `<div class="floating-chat-sources-title">{% trans 'Sources' %}:</div><ul>` + item.sources.map(source => {
-          const title = source.url ? `<a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer">${escape(source.title)} ↗</a>` : `<strong>${escape(source.title)}</strong>`;
-          const publisher = source.publisher ? ` — ${escape(source.publisher)}` : "";
-          const date = source.date ? ` · ${escape(source.date)}` : "";
-          const prototype = source.evidence_tier === "educational_prototype" ? `<div class="floating-chat-prototype-warning">{% trans 'Educational prototype evidence, not professionally verified' %}</div>` : "";
-          return `<li>${title}${publisher}${date}${prototype}</li>`;
-        }).join("") + `</ul>`;
-      }
-      let disclaimerHtml = "";
-      if (!isFarmer) {
-        disclaimerHtml = `<div class="floating-chat-disclaimer">{% trans 'AI guidance, not a confirmed diagnosis. Verify any chemical product on the official local label with local extension services.' %}</div>`;
-      }
       return `<article class="floating-chat-message ${item.role}">
         <div class="floating-chat-message-meta">
           <span>${roleLabel}</span>
@@ -89,10 +72,8 @@
           ${kindBadge}
         </div>
         <div>${formattedContent}</div>
-        ${sourcesHtml}
-        ${disclaimerHtml}
       </article>`;
-    }).join("") : `<p class="floating-chat-empty">{% trans "Ask your first agricultural question." %}</p>`;
+    }).join("") : `<p class="floating-chat-empty">{% trans "Ask your first agricultural question." as interface_js_text_3 %}{{ interface_js_text_3|escapejs }}</p>`;
     messages.scrollTop = messages.scrollHeight;
     const general = scope.value === "general";
     crop.hidden = cropLabel.hidden = !general;
@@ -100,9 +81,11 @@
   };
   const load = async () => {
     try {
-      const response = await fetch("{% url 'global-chat-state' %}", {headers: {"X-Requested-With": "XMLHttpRequest"}});
+      const pageCase = root.dataset.case;
+      const response = await fetch("{% url 'global-chat-state' %}" + (pageCase ? "?case=" + encodeURIComponent(pageCase) : ""), {headers: {"X-Requested-With": "XMLHttpRequest"}});
       if (!response.ok) throw new Error();
       state = await response.json();
+      while (scope.options.length > 1) scope.remove(1);
       state.cases.forEach(item => {
         const session = state.sessions.find(entry => entry.case_id === item.id);
         const option = document.createElement("option");
@@ -111,11 +94,12 @@
         option.textContent = `${item.crop_label} · ${item.reference} · ${item.prediction}`;
         scope.appendChild(option);
       });
-      const saved = localStorage.getItem("farmsra-chat-session");
-      if ([...scope.options].some(item => item.value === saved)) scope.value = saved;
+      // Page case wins over old browser state. General pages never choose a case.
+      const pageOption = [...scope.options].find(item => pageCase && item.dataset.case === pageCase);
+      scope.value = pageOption ? pageOption.value : "general";
       render();
     } catch (_) {
-      error.textContent = "{% trans 'The assistant could not load. Close and try again.' %}"; error.hidden = false;
+      error.textContent = "{% trans 'The assistant could not load. Close and try again.' as interface_js_text_4 %}{{ interface_js_text_4|escapejs }}"; error.hidden = false;
     }
   };
   const setOpen = open => {
@@ -126,7 +110,7 @@
   };
   launcher.addEventListener("click", () => setOpen(panel.hidden));
   close.addEventListener("click", () => setOpen(false));
-  scope.addEventListener("change", render);
+  scope.addEventListener("change", () => {error.hidden = true; retryPayload = null; render();});
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && !panel.hidden) {
       event.preventDefault();
@@ -151,30 +135,47 @@
 
   form.addEventListener("submit", async event => {
     event.preventDefault(); if (form.dataset.busy === "1") return;
+    if (!state) {
+      error.textContent = "{% trans 'The assistant could not load. Close and try again.' as interface_js_text_7 %}{{ interface_js_text_7|escapejs }}";
+      error.hidden = false; return;
+    }
     form.dataset.busy = "1"; loading.hidden = false; error.hidden = true;
     const data = new FormData(form); const option = scope.selectedOptions[0];
-    data.set("token", crypto.randomUUID());
+    const contextKey = scope.value + ":" + crop.value;
+    if (!retryPayload || retryPayload.question !== data.get("question") || retryPayload.context !== contextKey) {
+      retryPayload = {question: data.get("question"), context: contextKey, token: crypto.randomUUID()};
+    }
+    data.set("token", retryPayload.token);
     if (scope.value === "general") data.set("crop", crop.value);
     else data.set("case", option.dataset.case);
+    const session = selectedSession();
+    if (session) data.set("session", session.id);
+    scope.disabled = crop.disabled = form.querySelector("button[type=submit]").disabled = true;
     retryQuestion = data.get("question");
     try {
       const response = await fetch(form.action, {method: "POST", body: data, headers: {"X-Requested-With": "XMLHttpRequest"}});
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "{% trans 'The assistant is unavailable. Retry your question.' %}");
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const failure = new Error(result.error || localizedFailure);
+        failure.userFacing = true; throw failure;
+      }
       const index = state.sessions.findIndex(item => item.id === result.session.id);
       if (index >= 0) state.sessions[index] = result.session; else state.sessions.push(result.session);
       if (result.session.case_id) { option.value = result.session.id; scope.value = result.session.id; }
       else scope.value = "general";
-      form.reset(); render();
+      retryPayload = null; form.reset(); render();
     } catch (problem) {
       form.elements.question.value = retryQuestion;
-      error.innerHTML = `<span>${escape(problem.message)}</span> <button type="button" class="button button-outline" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-top: 0.35rem; display: inline-block;">{% trans 'Retry' %}</button>`;
+      error.innerHTML = `<span>${escape(problem.userFacing ? problem.message : localizedFailure)}</span> <button type="button" class="button button-outline" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-top: 0.35rem; display: inline-block;">{% trans 'Retry' as interface_js_text_6 %}{{ interface_js_text_6|escapejs }}</button>`;
       error.hidden = false;
       error.querySelector("button")?.addEventListener("click", () => {
         error.hidden = true;
         form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
       });
-    } finally { form.dataset.busy = "0"; loading.hidden = true; }
+    } finally {
+      form.dataset.busy = "0"; loading.hidden = true;
+      scope.disabled = crop.disabled = form.querySelector("button[type=submit]").disabled = false;
+    }
   });
   if (localStorage.getItem("farmsra-chat-open") === "1") setOpen(true);
 })();

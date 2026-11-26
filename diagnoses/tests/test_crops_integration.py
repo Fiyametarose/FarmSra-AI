@@ -1,15 +1,9 @@
 from django.test import TestCase
-from django.core.files.uploadedfile import SimpleUploadedFile
 from diagnoses.forms import DiagnosisUploadForm
 from crops.models import Crop
 from users.models import User
-from io import BytesIO
-from PIL import Image
 
-def image_upload(image_format="PNG", size=(20, 20), name="leaf.png"):
-    content = BytesIO()
-    Image.new("RGB", size, "green").save(content, image_format)
-    return SimpleUploadedFile(name, content.getvalue(), content_type=f"image/{image_format.lower()}")
+from diagnoses.tests.fixtures import image_upload
 
 class DiagnosisCropIntegrationTests(TestCase):
     def setUp(self):

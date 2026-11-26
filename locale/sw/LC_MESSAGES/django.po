@@ -7,25 +7,41 @@ msgstr ""
 "PO-Revision-Date: 2023-01-01 00:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: sw\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: diagnoses/templates/diagnoses/dashboard.html:4 templates/base.html:126
+#: templates/base.html:37 templates/base.html:75
+#: weather/templates/weather/location_picker.html:26
 msgid "Dashboard"
 msgstr "Dashibodi"
 
+#: crops/templates/crops/crop_detail.html:4
+#: crops/templates/crops/crop_list.html:3
+#: crops/templates/crops/crop_list.html:6 templates/base.html:42
 msgid "My Crops"
 msgstr "Mimea Yangu"
 
+#: diagnoses/templates/diagnoses/analyzing.html:5
+#: diagnoses/templates/diagnoses/case_detail.html:4
+#: diagnoses/templates/diagnoses/select_crop.html:4
+#: diagnoses/templates/diagnoses/upload.html:4 templates/base.html:46
 msgid "Diagnose Crop"
-msgstr "Chunguza Mmea"
+msgstr "Chunguza zao"
 
 msgid "History"
 msgstr "Historia"
 
+#: templates/base.html:67 templates/base.html:92
+#: users/templates/users/settings_base.html:3
+#: users/templates/users/settings_location.html:4
 msgid "Settings"
 msgstr "Mipangilio"
 
+#: diagnoses/templates/diagnoses/dashboard.html:12
 msgid "Welcome back"
 msgstr "Karibu tena"
 
@@ -33,20 +49,39 @@ msgid "Your registered crops"
 msgstr "Mimea yako iliyosajiliwa"
 
 msgid "Recent diagnoses"
-msgstr "Uchunguzi wa hivi karibuni"
+msgstr "Matokeo ya utambuzi ya hivi karibuni"
 
+#: diagnoses/templates/diagnoses/dashboard.html:200
 msgid "Local Weather"
 msgstr "Hali ya Hewa ya Ndani"
 
+#: diagnoses/templates/diagnoses/dashboard.html:64
+#: notifications/templates/notifications/inbox.html:12
+#: notifications/templates/notifications/inbox.html:5 templates/base.html:146
+#: templates/base.html:62 templates/base.html:87
+#: users/templates/users/settings_base.html:14
+#: users/templates/users/settings_location.html:29
+#: users/templates/users/settings_notifications.html:2
+#: users/templates/users/settings_notifications.html:3
 msgid "Notifications"
 msgstr "Arifa"
 
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:11
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:4
+#: expert_reviews/templates/expert_reviews/case_detail.html:4
+#: expert_reviews/templates/expert_reviews/history.html:15
+#: templates/base.html:79
 msgid "Assigned Cases"
 msgstr "Kesi Zilizopangwa"
 
+#: expert_reviews/templates/expert_reviews/dashboard.html:23
+#: expert_reviews/templates/expert_reviews/history.html:11
+#: expert_reviews/templates/expert_reviews/history.html:4
+#: templates/base.html:83
 msgid "Review History"
 msgstr "Historia ya Mapitio"
 
+#: templates/base.html:124
 msgid "Workspace"
 msgstr "Sehemu ya kazi"
 
@@ -62,33 +97,43 @@ msgstr "Inapakia..."
 msgid "Failed to load weather."
 msgstr "Imeshindwa kupakia hali ya hewa."
 
+#: users/templates/users/welcome.html:3
 msgid "Understand Your Crop's Health"
 msgstr "Elewa Afya ya Mmea Wako"
 
+#: users/templates/users/welcome.html:10
 msgid "AI for healthier crops and stronger farmers"
 msgstr "AI kwa mimea yenye afya"
 
+#: users/templates/users/welcome.html:16
 msgid ""
 "FarmSra AI helps farmers identify possible crop problems from a leaf photo "
 "and keep a secure history of their results."
 msgstr ""
 "FarmSra AI inasaidia wakulima kutambua matatizo ya mimea kupitia picha."
 
+#: users/templates/users/welcome.html:20
 msgid "Create Account"
 msgstr "Tengeneza Akaunti"
 
+#: templates/base.html:201 users/templates/users/login.html:4
 msgid "Log in"
 msgstr "Ingia"
 
+#: users/templates/users/login.html:72 users/templates/users/register.html:9
+#: users/templates/users/welcome.html:23
 msgid "Log In"
 msgstr "Ingia"
 
+#: users/templates/users/welcome.html:29
 msgid "AI-powered insights"
 msgstr "Uchambuzi wa AI"
 
+#: users/templates/users/welcome.html:33
 msgid "Saved case history"
 msgstr "Historia iliyohifadhiwa"
 
+#: users/templates/users/welcome.html:37
 msgid "Private farmer data"
 msgstr "Data binafsi"
 
@@ -98,6 +143,9 @@ msgstr "Shamba lako, kwa mtazamo wazi."
 msgid "Photo-based crop-health estimates for tomato, potato, and maize."
 msgstr "Uchunguzi kwa picha kwa nyanya, viazi, na mahindi."
 
+#: expert_reviews/templates/expert_reviews/dashboard.html:4
+#: expert_reviews/templates/expert_reviews/history.html:4
+#: templates/base.html:126
 msgid "Expert Dashboard"
 msgstr "Dashibodi ya Mtaalam"
 
@@ -113,12 +161,24 @@ msgstr "Rufaa Zilizopangwa"
 msgid "Date Assigned"
 msgstr "Tarehe Iliyopangwa"
 
+#: advisory/templates/advisory/_floating_chat.html:19
+#: advisory/templates/advisory/chat.html:18
+#: advisory/templates/advisory/library.html:19
+#: diagnoses/templates/diagnoses/case_detail.html:43
 msgid "Crop"
 msgstr "Mmea"
 
+#: diagnoses/templates/diagnoses/dashboard.html:107
+#: diagnoses/templates/diagnoses/history.html:39
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:47
+#: expert_reviews/templates/expert_reviews/dashboard.html:92
+#: expert_reviews/templates/expert_reviews/history.html:38
 msgid "Action"
 msgstr "Hatua"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:4
+#: expert_reviews/templates/expert_reviews/dashboard.html:130
+#: notifications/templates/notifications/inbox.html:86
 msgid "Review Case"
 msgstr "Kagua Kesi"
 
@@ -128,15 +188,21 @@ msgstr "Huna kesi zozote zinazosubiri kwa sasa."
 msgid "A clearer view of your crop checks and what to do next."
 msgstr "Mtazamo wazi wa uchunguzi wa mmea wako."
 
+#: diagnoses/templates/diagnoses/dashboard.html:95
 msgid "View all"
 msgstr "Tazama yote"
 
+#: diagnoses/templates/diagnoses/dashboard.html:176
 msgid "Planted"
 msgstr "Imepandwa"
 
+#: diagnoses/templates/diagnoses/dashboard.html:176
 msgid "No date"
 msgstr "Hakuna tarehe"
 
+#: crops/templates/crops/crop_form.html:5
+#: diagnoses/templates/diagnoses/dashboard.html:186
+#: diagnoses/templates/diagnoses/dashboard.html:23
 msgid "Register Crop"
 msgstr "Sajili Mmea"
 
@@ -155,6 +221,8 @@ msgstr "Hakuna uchunguzi uliohifadhiwa"
 msgid "Your completed analyses will appear here."
 msgstr "Uchambuzi uliokamilika utaonekana hapa."
 
+#: crops/templates/crops/crop_detail.html:37
+#: diagnoses/templates/diagnoses/dashboard.html:20
 msgid "Start Diagnosis"
 msgstr "Anza Uchunguzi"
 
@@ -162,15 +230,18 @@ msgid ""
 "Understand your crops and revisit saved results whenever you need them."
 msgstr "Elewa mimea yako na tembelea matokeo yaliyohifadhiwa unapoyahitaji."
 
+#: users/templates/users/login.html:39
 msgid "Welcome Back"
 msgstr "Karibu Tena"
 
 msgid "Log in to continue to FarmSra AI."
 msgstr "Ingia ili uendelee na FarmSra AI."
 
+#: users/forms.py:118 users/forms.py:55 users/templates/users/login.html:52
 msgid "Email Address"
 msgstr "Anuani ya Barua Pepe"
 
+#: users/forms.py:56 users/templates/users/login.html:60
 msgid "Password"
 msgstr "Nenosiri"
 
@@ -206,15 +277,19 @@ msgstr "Akaunti ya MKULIMA · inapewa moja kwa moja"
 msgid "1 Personal details · Step 1 of 2"
 msgstr "1 Taarifa binafsi · Hatua ya 1 ya 2"
 
+#: users/forms.py:113 users/forms.py:24
 msgid "Full Name"
 msgstr "Jina Kamili"
 
+#: users/forms.py:57
 msgid "Confirm Password"
 msgstr "Thibitisha Nenosiri"
 
 msgid "Continue"
 msgstr "Endelea"
 
+#: diagnoses/templates/diagnoses/case_detail.html:320
+#: expert_reviews/models.py:56
 msgid "Assigned"
 msgstr "Iliyopangwa"
 
@@ -224,6 +299,9 @@ msgstr "2 Eneo la shamba · Hatua ya 2 ya 2"
 msgid "Choose Kenya or Ethiopia, then describe your farm location."
 msgstr "Chagua Kenya au Ethiopia, kisha elezea eneo la shamba lako."
 
+#: weather/admin_forms.py:16 weather/location_forms.py:16
+#: weather/templates/weather/admin_location_fields.html:10
+#: weather/templates/weather/location_fields.html:17
 msgid "Country"
 msgstr "Nchi"
 
@@ -266,9 +344,11 @@ msgstr "Upepo:"
 msgid "Precip:"
 msgstr "Mvua:"
 
+#: weather/templates/weather/widget.html:40
 msgid "3-Day Forecast"
 msgstr "Utabiri wa Siku 3"
 
+#: weather/templates/weather/widget.html:50
 msgid "Weather data provided by"
 msgstr "Data ya hali ya hewa imetolewa na"
 
@@ -293,60 +373,85 @@ msgstr "Idhini imebatilishwa kwa kesi uliyopewa."
 msgid "Mark All Read"
 msgstr "Weka Zote Zimesomwa"
 
+#: notifications/templates/notifications/inbox.html:70
 msgid "Mark Read"
 msgstr "Weka Imesomwa"
 
+#: notifications/templates/notifications/inbox.html:95
 msgid "View Case"
 msgstr "Tazama Kesi"
 
 msgid "You have no notifications."
 msgstr "Huna arifa zozote."
 
+#: diagnoses/templates/diagnoses/case_detail.html:409
+#: expert_reviews/models.py:58
+#: expert_reviews/templates/expert_reviews/history.html:61
+#: notifications/models.py:11
+#: notifications/templates/notifications/inbox.html:78
 msgid "Consent Revoked"
 msgstr "Idhini Imebatilishwa"
 
+#: notifications/models.py:8
 msgid "Expert Assigned"
 msgstr "Mtaalamu Amekabidhiwa"
 
+#: notifications/models.py:9
 msgid "Request Assigned"
 msgstr "Ombi Limekabidhiwa"
 
+#: notifications/models.py:10
 msgid "Review Submitted"
 msgstr "Tathmini Imewasilishwa"
 
+#: weather/templates/weather/options.html:3
 msgid "Multiple locations found. Please select your location:"
 msgstr "Maeneo mengi yamepatikana. Tafadhali chagua eneo lako:"
 
+#: weather/templates/weather/options.html:12
 msgid "No matching locations found."
 msgstr "Hakuna maeneo yanayolingana yaliyopatikana."
 
+#: weather/templates/weather/search.html:9
 msgid "Please enter a city or town name to check the weather:"
 msgstr "Tafadhali ingiza jina la jiji au mji ili kuangalia hali ya hewa:"
 
+#: weather/templates/weather/options.html:15
 msgid "Search again"
 msgstr "Tafuta tena"
 
 msgid "Searching..."
 msgstr "Inatafuta..."
 
+#: advisory/templates/advisory/library.html:15
+#: weather/templates/weather/location_fields.html:24
+#: weather/templates/weather/location_fields.html:6
+#: weather/templates/weather/search.html:13
 msgid "Search"
 msgstr "Tafuta"
 
 msgid "Failed to search."
 msgstr "Imeshindwa kutafuta."
 
+#: weather/templates/weather/search.html:12
 msgid "e.g. Nairobi"
 msgstr "k.m. Nairobi"
 
 msgid "your location"
 msgstr "eneo lako"
 
+#: expert_reviews/forms.py:68 expert_reviews/models.py:37 users/forms.py:162
+#: users/models.py:29
 msgid "English"
 msgstr "Kiingereza"
 
+#: expert_reviews/forms.py:68 expert_reviews/models.py:38 users/forms.py:162
+#: users/models.py:30
 msgid "Swahili"
 msgstr "Kiswahili"
 
+#: expert_reviews/forms.py:68 expert_reviews/models.py:39 users/forms.py:162
+#: users/models.py:31
 msgid "Amharic"
 msgstr "Kiamhari"
 
@@ -359,6 +464,7 @@ msgstr ""
 "dalili, na ushauri unaohusika na mtaalamu wa kilimo kwa ukaguzi. Jina langu,"
 " barua pepe, na eneo langu kamili halitashirikiwa."
 
+#: expert_reviews/forms.py:12
 msgid "Explicit consent is required to request an expert review."
 msgstr "Idhini ya wazi inahitajika ili kuomba ukaguzi wa mtaalamu."
 
@@ -370,6 +476,7 @@ msgstr ""
 "Unaweza kushiriki kesi hii na mtaalamu wa kilimo kwa tathmini ya pili. "
 "Mtaalamu ataona maelezo ya zao lako, picha, na utabiri wa AI."
 
+#: diagnoses/templates/diagnoses/case_detail.html:395
 msgid "Request Expert Review"
 msgstr "Omba Ukaguzi wa Mtaalamu"
 
@@ -419,6 +526,7 @@ msgstr ""
 "Ujasiri uko chini ya kiwango cha mpito cha 70%%. Jaribu picha nyingine wazi "
 "ya jani au tafuta ukaguzi wa mtaalamu."
 
+#: diagnoses/templates/diagnoses/case_detail.html:186
 msgid "Analysis could not be completed"
 msgstr "Uchambuzi haukuweza kukamilika"
 
@@ -472,6 +580,8 @@ msgstr "Ukaguzi wa Mtaalamu"
 msgid "Status:"
 msgstr "Hali:"
 
+#: diagnoses/templates/diagnoses/case_detail.html:337
+#: diagnoses/templates/diagnoses/case_detail.html:408
 msgid "Review by Expert"
 msgstr "Ukaguzi na Mtaalamu"
 
@@ -499,59 +609,81 @@ msgstr "Kagua Zao Jingine"
 msgid "Saved Case"
 msgstr "Kesi Iliyohifadhiwa"
 
+#: diagnoses/templates/diagnoses/case_detail.html:53
 msgid "View History"
 msgstr "Tazama Historia"
 
+#: advisory/templates/advisory/chat.html:4
+#: diagnoses/templates/diagnoses/analyzing.html:29
+#: diagnoses/templates/diagnoses/case_detail.html:28
+#: diagnoses/templates/diagnoses/case_detail.html:39
+#: diagnoses/templates/diagnoses/case_detail.html:4
+#: diagnoses/templates/diagnoses/select_crop.html:28
+#: diagnoses/templates/diagnoses/upload.html:28
 msgid "Diagnosis Result"
-msgstr "Matokeo ya Utambuzi"
+msgstr "Matokeo ya utambuzi"
 
 msgid "Check"
 msgstr "Kagua"
 
+#: users/forms.py:137 users/forms.py:67
 msgid "An account with this email address already exists."
 msgstr "Akaunti yenye anwani hii ya barua pepe tayari ipo."
 
+#: crops/forms.py:44
 msgid ""
 "Cannot change the species of a crop that has associated diagnosis cases."
 msgstr "Huwezi kubadilisha aina ya zao lenye kesi za utambuzi zinazohusika."
 
+#: diagnoses/forms.py:50 weather/models.py:49
 msgid "Case location"
 msgstr "Eneo la kesi"
 
+#: diagnoses/forms.py:48
 msgid "Describe visible changes (optional)"
 msgstr "Eleza mabadiliko yanayoonekana (hiari)"
 
+#: users/forms.py:104
 msgid "Enter a valid email address and password."
 msgstr "Ingiza barua pepe na nenosiri sahihi."
 
 msgid "Outcome and findings are required and must be valid."
 msgstr "Matokeo na matokeo ya uchunguzi yanahitajika na lazima yawe sahihi."
 
+#: crops/forms.py:52
 msgid "Planting date cannot be in the future."
 msgstr "Tarehe ya kupanda haiwezi kuwa ya baadaye."
 
+#: diagnoses/forms.py:62
 msgid "Select a registered crop (optional)"
 msgstr "Chagua zao lililosajiliwa (hiari)"
 
+#: diagnoses/forms.py:29
 msgid "The decoded image dimensions are too large."
 msgstr "Vipimo vya picha iliyosimbuliwa ni vikubwa mno."
 
+#: diagnoses/forms.py:21
 msgid "The image must be %(limit)s or smaller."
 msgstr "Picha lazima iwe %(limit)s au ndogo zaidi."
 
+#: users/forms.py:106
 msgid "This account is inactive."
 msgstr "Akaunti hii haifanyi kazi."
 
+#: diagnoses/forms.py:34
 msgid "Upload a valid, uncorrupted image."
 msgstr "Pakia picha halali isiyoharibika."
 
+#: diagnoses/forms.py:38
 msgid "Use a JPEG, PNG, or WebP image."
 msgstr "Tumia picha ya JPEG, PNG, au WebP."
 
+#: users/forms.py:26
 msgid "I understand that AI results are estimates, not confirmed diagnoses."
 msgstr ""
 "Ninaelewa kuwa matokeo ya AI ni makadirio, si utambuzi uliothibitishwa."
 
+#: notifications/templates/notifications/inbox.html:82
 msgid "Case Reassigned"
 msgstr "Kesi Imekabidhiwa Tena"
 
@@ -561,18 +693,22 @@ msgstr "1. Idhini ya Wazi"
 msgid "2. Human Agronomist Review"
 msgstr "2. Ukaguzi wa Mtaalamu wa Kilimo"
 
+#: diagnoses/templates/diagnoses/upload.html:83
 msgid "224×224 normalized input"
 msgstr "Picha ya kawaida ya 224×224"
 
 msgid "3. Verified Verdict"
 msgstr "3. Uamuzi Uliothibitishwa"
 
+#: expert_reviews/templates/expert_reviews/history.html:75
 msgid "Access Revoked"
 msgstr "Ufikiaji Umebatilishwa"
 
+#: expert_reviews/templates/expert_reviews/history.html:37
 msgid "Access Status"
 msgstr "Hali ya Ufikiaji"
 
+#: diagnoses/templates/diagnoses/dashboard.html:217
 msgid ""
 "Access grounded advisory material and management practices for tomato, "
 "potato, and maize."
@@ -583,18 +719,27 @@ msgstr ""
 msgid "Account"
 msgstr "Akaunti"
 
+#: expert_reviews/templates/expert_reviews/settings_account.html:4
+#: users/templates/users/settings_account.html:3
+#: users/templates/users/settings_base.html:12
+#: users/templates/users/settings_base.html:3
+#: users/templates/users/settings_location.html:20
 msgid "Account Details"
 msgstr "Maelezo ya Akaunti"
 
+#: crops/models.py:49
 msgid "Active"
-msgstr "Inafanya kazi"
+msgstr "Hai"
 
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:30
 msgid "Active Case Assignments"
 msgstr "Kesi Zinazoendelea Kupangiwa"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:72
 msgid "Active Farmer Consent"
 msgstr "Idhini Hai ya Mkulima"
 
+#: expert_reviews/templates/expert_reviews/history.html:65
 msgid "Active Record"
 msgstr "Kumbukumbu Hai"
 
@@ -604,6 +749,7 @@ msgstr "Weka nambari ya simu (hiari)"
 msgid "Administrator-managed credentials"
 msgstr "Vitambulisho vinavyosimamiwa na msimamizi"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:194
 msgid ""
 "Advise on sanitation, cultural controls, or specific fungicide/pesticide "
 "treatments..."
@@ -611,12 +757,16 @@ msgstr ""
 "Toa ushauri kuhusu usafi wa shamba, udhibiti wa kitamaduni, au dawa maalum "
 "za ukungu na wadudu..."
 
+#: diagnoses/templates/diagnoses/guidance.html:65
 msgid "Advisory guidance has not yet been retrieved for this case."
 msgstr "Mwongozo wa ushauri bado haujapatikana kwa kesi hii."
 
+#: expert_reviews/models.py:120
+#: expert_reviews/templates/expert_reviews/case_detail.html:174
 msgid "Agrees with AI Prediction"
 msgstr "Inakubaliana na Utabiri wa AI"
 
+#: diagnoses/templates/diagnoses/case_detail.html:206
 msgid "Agricultural Advisory Guidance"
 msgstr "Mwongozo wa Ushauri wa Kilimo"
 
@@ -629,12 +779,16 @@ msgstr "Mtaalamu wa Kilimo · wasifu wa kitaalamu"
 msgid "Agricultural Expert · read only"
 msgstr "Mtaalamu wa Kilimo · ya kusoma tu"
 
+#: diagnoses/templates/diagnoses/experts.html:4
+#: diagnoses/templates/diagnoses/experts.html:9 templates/base.html:54
 msgid "Agricultural Experts"
 msgstr "Wataalamu wa Kilimo"
 
+#: diagnoses/templates/diagnoses/dashboard.html:215
 msgid "Agricultural Knowledge"
 msgstr "Ujuzi wa Kilimo"
 
+#: expert_reviews/templates/expert_reviews/dashboard.html:13
 msgid "Agricultural Specialist Workspace"
 msgstr "Sehemu ya Kazi ya Mtaalamu wa Kilimo"
 
@@ -647,9 +801,11 @@ msgstr ""
 "metriki (°C, mm za mvua, km/h za upepo) kulingana na utaratibu wa kikanda wa"
 " ugani."
 
+#: diagnoses/templates/diagnoses/guidance.html:49
 msgid "Agronomic Recommendations & Management"
 msgstr "Mapendekezo ya Kilimo na Usimamizi"
 
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:12
 msgid ""
 "All crop cases currently routed to your queue for secondary diagnostic "
 "assessment."
@@ -668,39 +824,55 @@ msgstr ""
 "mtaalamu kesi yako uliyoidhinisha, au mtaalamu anapowasilisha matokeo ya "
 "tathmini."
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:175
 msgid "Alternative Assessment (Different Disease/Pest)"
 msgstr "Tathmini Mbadala (Ugonjwa/Mdudu Tofauti)"
 
+#: notifications/templates/notifications/inbox.html:49
 msgid "An expert has completed their review of your crop case."
 msgstr "Mtaalamu amekamilisha ukaguzi wa kesi ya zao lako."
 
+#: diagnoses/templates/diagnoses/analyzing.html:77
 msgid ""
 "Analysis has been running longer than expected. You can restart the process."
 msgstr ""
 "Uchambuzi umechukua muda mrefu kuliko ilivyotarajiwa. Unaweza kuanzisha "
 "mchakato upya."
 
+#: diagnoses/templates/diagnoses/analyzing.html:51
 msgid "Analysis in Progress..."
 msgstr "Uchambuzi Unaendelea..."
 
+#: diagnoses/templates/diagnoses/case_detail.html:192
 msgid "Analysis is still pending"
 msgstr "Uchambuzi bado unasubiriwa"
 
+#: diagnoses/templates/diagnoses/upload.html:160
 msgid "Analyze Leaf Photo"
 msgstr "Chambua Picha ya Jani"
 
+#: diagnoses/templates/diagnoses/case_detail.html:125
 msgid "Analyzed Leaf Specimen"
 msgstr "Sampuli ya Jani Iliyochambuliwa"
 
+#: diagnoses/templates/diagnoses/analyzing.html:24
+#: diagnoses/templates/diagnoses/analyzing.html:5
+#: diagnoses/templates/diagnoses/case_detail.html:23
+#: diagnoses/templates/diagnoses/select_crop.html:23
+#: diagnoses/templates/diagnoses/upload.html:23
 msgid "Analyzing"
 msgstr "Inachambua"
 
+#: diagnoses/templates/diagnoses/case_detail.html:162
 msgid "Architecture"
 msgstr "Muundo wa Mfumo"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:170
 msgid "Assessment Outcome"
 msgstr "Matokeo ya Tathmini"
 
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:45
+#: expert_reviews/templates/expert_reviews/dashboard.html:90
 msgid "Assigned On"
 msgstr "Ilikabidhiwa Tarehe"
 
@@ -708,6 +880,7 @@ msgid "Assigned, consented cases only · Tomato, Maize, Potato"
 msgstr ""
 "Kesi zilizoidhinishwa na kupangwa pekee · Nyanya, Mahindi, Viazi Mviringo"
 
+#: diagnoses/templates/diagnoses/upload.html:97
 msgid ""
 "Associate this analysis with one of your registered crops or note field "
 "observations."
@@ -725,33 +898,45 @@ msgstr ""
 "Wataalamu wa ugani walioidhinishwa huchunguza kwa uhuru picha ya jani, "
 "uhakika wa utabiri wa ML, na dalili zilizoonwa."
 
+#: advisory/templates/advisory/chat.html:13
+#: diagnoses/templates/diagnoses/guidance.html:35
 msgid "Back to Case"
 msgstr "Rudi Kwenye Kesi"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:22
 msgid "Back to Cases"
 msgstr "Rudi Kwenye Kesi"
 
+#: diagnoses/templates/diagnoses/upload.html:157
 msgid "Back to Crops"
 msgstr "Rudi Kwenye Mazao"
 
+#: diagnoses/templates/diagnoses/upload.html:71
 msgid "Browse Files"
 msgstr "Vinjari Faili"
 
+#: diagnoses/templates/diagnoses/dashboard.html:220
 msgid "Browse Guidance Library"
 msgstr "Vinjari Maktaba ya Miongozo"
 
+#: diagnoses/templates/diagnoses/experts.html:65
 msgid "Browse Saved Diagnoses"
-msgstr "Vinjari Uchunguzi Uliohifadhiwa"
+msgstr "Vinjari matokeo ya utambuzi yaliyohifadhiwa"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:15
 msgid "Case Diagnostic Review"
 msgstr "Ukaguzi wa Uchunguzi wa Kesi"
 
+#: diagnoses/templates/diagnoses/upload.html:121
 msgid "Case Location"
 msgstr "Eneo la Kesi"
 
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:42
+#: expert_reviews/templates/expert_reviews/dashboard.html:87
 msgid "Case Reference & Crop"
 msgstr "Nambari ya Kesi na Zao"
 
+#: diagnoses/templates/diagnoses/guidance.html:121
 msgid ""
 "Case-specific guidance retrieves verbatim excerpts from embedded regional "
 "agronomic publications using Chroma vector search, providing genuine "
@@ -761,6 +946,7 @@ msgstr ""
 "kilimo ya kikanda kwa kutumia utafutaji wa vekta wa Chroma, ukitoa nukuu za "
 "kweli bila ubunifu bandia wa muundo."
 
+#: expert_reviews/templates/expert_reviews/dashboard.html:71
 msgid "Cases Awaiting Your Assessment"
 msgstr "Kesi Zinazosubiri Tathmini Yako"
 
@@ -773,12 +959,14 @@ msgstr ""
 "kwa kila kesi. Jina lako, barua pepe, na viwianishi halisi vya shamba "
 "vinabaki kuwa siri."
 
+#: diagnoses/templates/diagnoses/upload.html:42
 msgid "Change Crop"
 msgstr "Badilisha Zao"
 
 msgid "Check Weather Forecast"
 msgstr "Angalia Utabiri wa Hali ya Hewa"
 
+#: diagnoses/templates/diagnoses/select_crop.html:35
 msgid ""
 "Choose the crop you want to analyze today. Deep learning models are trained "
 "exclusively on these species."
@@ -786,30 +974,40 @@ msgstr ""
 "Chagua zao unalotaka kuchambua leo. Miundo ya kujifunza kwa kina imefunzwa "
 "mahususi kwa spishi hizi tu."
 
+#: diagnoses/templates/diagnoses/guidance.html:53
 msgid "Chroma RAG Grounded"
 msgstr "Imethibitishwa na Chroma RAG"
 
+#: diagnoses/templates/diagnoses/analyzing.html:51
 msgid "Classifying Leaf Health..."
 msgstr "Inaainisha Afya ya Jani..."
 
+#: diagnoses/templates/diagnoses/upload.html:68
 msgid "Click to upload or drag & drop leaf photo"
 msgstr "Bofya ili kupakia au kokota na uweke picha ya jani"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:146
 msgid "Clinical Findings"
-msgstr "Matokeo ya Kitabibu"
+msgstr "Matokeo ya uchunguzi wa zao"
 
+#: diagnoses/templates/diagnoses/case_detail.html:343
 msgid "Clinical Findings & Observations"
-msgstr "Matokeo ya Kitabibu na Uchunguzi"
+msgstr "Matokeo na maelezo ya uchunguzi wa zao"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:141
 msgid "Completed Assessment"
 msgstr "Tathmini Iliyokamilika"
 
+#: expert_reviews/templates/expert_reviews/dashboard.html:47
 msgid "Completed Reviews"
 msgstr "Ukaguzi Uliokamilika"
 
+#: diagnoses/templates/diagnoses/dashboard.html:105
+#: expert_reviews/templates/expert_reviews/dashboard.html:89
 msgid "Confidence"
 msgstr "Uhakika"
 
+#: diagnoses/templates/diagnoses/case_detail.html:173
 #, python-format
 msgid ""
 "Confidence is below the provisional %(confidence_threshold_percent)s%% "
@@ -823,51 +1021,66 @@ msgstr ""
 msgid "Confirm new password"
 msgstr "Thibitisha nenosiri jipya"
 
+#: diagnoses/templates/diagnoses/experts.html:58
 msgid "Consented"
 msgstr "Imeidhinishwa"
 
+#: diagnoses/templates/diagnoses/case_detail.html:193
 msgid "Continue Analysis"
 msgstr "Endelea na Uchambuzi"
 
 msgid "Continue to Farm Location"
 msgstr "Endelea hadi Eneo la Shamba"
 
+#: users/templates/users/login.html:78 users/templates/users/register.html:4
+#: users/templates/users/register.html:8
 msgid "Create Farmer Account"
 msgstr "Fungua Akaunti ya Mkulima"
 
+#: expert_reviews/templates/expert_reviews/history.html:35
 msgid "Crop & Case"
 msgstr "Zao na Kesi"
 
+#: diagnoses/templates/diagnoses/dashboard.html:103
 msgid "Crop & Case Ref"
 msgstr "Rejea ya Zao na Kesi"
 
+#: diagnoses/templates/diagnoses/history.html:34
 msgid "Crop & Case Reference"
 msgstr "Rejea ya Zao na Kesi"
 
+#: diagnoses/templates/diagnoses/upload.html:94
 msgid "Crop Context"
 msgstr "Muktadha wa Zao"
 
+#: expert_reviews/templates/expert_reviews/history.html:52
 msgid "Crop Data Hidden"
 msgstr "Data ya Zao Imefichwa"
 
+#: diagnoses/templates/diagnoses/case_detail.html:39
 msgid "Crop Health Case"
 msgstr "Kesi ya Afya ya Zao"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:69
 msgid "Crop Leaf Specimen"
 msgstr "Sampuli ya Jani la Zao"
 
+#: diagnoses/templates/diagnoses/dashboard.html:161
 msgid "Crops currently monitored across your fields."
 msgstr "Mazao yanayofuatiliwa sasa kwenye mashamba yako."
 
 msgid "Current password"
 msgstr "Nenosiri la sasa"
 
+#: diagnoses/templates/diagnoses/dashboard.html:106
 msgid "Date"
 msgstr "Tarehe"
 
+#: diagnoses/templates/diagnoses/history.html:37
 msgid "Date & Time"
 msgstr "Tarehe na Saa"
 
+#: expert_reviews/templates/expert_reviews/history.html:34
 msgid "Date Reviewed"
 msgstr "Tarehe Iliyokaguliwa"
 
@@ -881,6 +1094,7 @@ msgstr ""
 msgid "Demo workspace · fictional cases and professional profiles"
 msgstr "Sehemu ya majaribio · kesi za mfano na wasifu wa kitaalamu"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:186
 msgid ""
 "Detail visible lesion characteristics, leaf margins, tissue discoloration, "
 "and diagnostic rationale..."
@@ -888,15 +1102,18 @@ msgstr ""
 "Eleza sifa za vidonda vinavyoonekana, kingo za majani, kubadilika kwa rangi "
 "ya tishu, na sababu za kiuchunguzi..."
 
+#: diagnoses/templates/diagnoses/guidance.html:14
 msgid "Detailed Agricultural Guidance"
 msgstr "Mwongozo wa Kina wa Kilimo"
 
+#: diagnoses/templates/diagnoses/guidance.html:4 templates/base.html:50
 msgid "Detailed Guidance"
 msgstr "Mwongozo wa Kina"
 
 msgid "Details"
 msgstr "Maelezo"
 
+#: diagnoses/templates/diagnoses/select_crop.html:79
 msgid ""
 "Detects cercospora leaf spot (gray leaf spot), common rust, northern leaf "
 "blight, and healthy foliage."
@@ -904,6 +1121,7 @@ msgstr ""
 "Hutambua doa la jani la cercospora, kutu ya kawaida, ugonjwa wa kuungua kwa "
 "jani wa kaskazini, na majani yenye afya."
 
+#: diagnoses/templates/diagnoses/select_crop.html:101
 msgid ""
 "Detects early blight (Alternaria solani), late blight (Phytophthora "
 "infestans), and healthy leaves."
@@ -911,6 +1129,7 @@ msgstr ""
 "Hutambua ukungu wa mapema (Alternaria solani), ukungu wa kuchelewa "
 "(Phytophthora infestans), na majani yenye afya."
 
+#: diagnoses/templates/diagnoses/select_crop.html:57
 msgid ""
 "Detects early blight, late blight, leaf mold, bacterial spot, target spot, "
 "mosaic virus, and yellow leaf curl."
@@ -918,18 +1137,25 @@ msgstr ""
 "Hutambua ukungu wa mapema, ukungu wa kuchelewa, ukungu wa majani, doa la "
 "bakteria, doa lengwa, virusi vya mosaic, na kujikunja kwa majani ya manjano."
 
+#: crops/templates/crops/crop_list.html:25
 msgid "Diagnose"
 msgstr "Chunguza"
 
+#: diagnoses/templates/diagnoses/dashboard.html:104
 msgid "Diagnosis"
-msgstr "Uchunguzi"
+msgstr "Utambuzi"
 
+#: diagnoses/templates/diagnoses/experts.html:53
+#: diagnoses/templates/diagnoses/history.html:11
+#: diagnoses/templates/diagnoses/history.html:4 templates/base.html:58
 msgid "Diagnosis History"
-msgstr "Historia ya Uchunguzi"
+msgstr "Historia ya utambuzi"
 
+#: diagnoses/templates/diagnoses/history.html:35
 msgid "Diagnostic Verdict"
 msgstr "Uamuzi wa Uchunguzi"
 
+#: users/templates/users/login.html:77
 msgid "Don't have an account yet?"
 msgstr "Bado huna akaunti?"
 
@@ -940,12 +1166,14 @@ msgstr ""
 msgid "Email address"
 msgstr "Barua pepe"
 
+#: users/templates/users/login.html:16
 msgid "Empowering farmers across East Africa with AI diagnostics."
 msgstr "Kuwezesha wakulima kote Afrika Mashariki kwa uchunguzi wa AI."
 
 msgid "Enter current password"
 msgstr "Weka nenosiri la sasa"
 
+#: diagnoses/templates/diagnoses/analyzing.html:54
 msgid ""
 "Evaluating leaf pigmentation, lesion patterns, and structural anomalies "
 "against trained MobileNetV2 models."
@@ -953,9 +1181,11 @@ msgstr ""
 "Kutathmini mabadiliko ya rangi ya jani, mifumo ya vidonda, na hitilafu za "
 "kimaumbile dhidi ya miundo ya MobileNetV2 iliyofunzwa."
 
+#: diagnoses/templates/diagnoses/case_detail.html:178
 msgid "Evaluation notice"
 msgstr "Taarifa ya tathmini"
 
+#: diagnoses/templates/diagnoses/guidance.html:17
 msgid ""
 "Evidence-backed management practices, biological controls, and research "
 "literature for East African crops."
@@ -963,8 +1193,9 @@ msgstr ""
 "Mbinu za usimamizi zinazoungwa mkono na ushahidi, udhibiti wa kibiolojia, na"
 " machapisho ya utafiti kwa mazao ya Afrika Mashariki."
 
+#: expert_reviews/templates/expert_reviews/history.html:36
 msgid "Expert Outcome Verdict"
-msgstr "Uamuzi wa Matokeo ya Mtaalamu"
+msgstr "Matokeo ya tathmini ya mtaalamu"
 
 msgid "Expert Review Updates"
 msgstr "Taarifa za Ukaguzi wa Mtaalamu"
@@ -975,9 +1206,16 @@ msgstr "Sehemu ya kazi ya mtaalamu"
 msgid "Extension Services & Clinical Verification"
 msgstr "Huduma za Ugani na Uthibitishaji wa Kitabibu"
 
+#: diagnoses/templates/diagnoses/dashboard.html:76
+#: users/templates/users/settings_location.html:23
+#: users/templates/users/settings_location.html:4
+#: weather/templates/weather/location_fields.html:27
+#: weather/templates/weather/location_picker.html:13
+#: weather/templates/weather/location_picker.html:3
 msgid "Farm Location"
 msgstr "Eneo la Shamba"
 
+#: diagnoses/templates/diagnoses/select_crop.html:113
 msgid ""
 "FarmSra AI is strictly calibrated for tomato, potato, and maize. Uploading "
 "other crops or non-leaf photos will lead to invalid diagnostic inferences."
@@ -986,18 +1224,24 @@ msgstr ""
 "mahindi pekee. Kupakia mazao mengine au picha zisizo za majani kutasababisha"
 " makadirio yasiyo sahihi ya kiuchunguzi."
 
+#: users/templates/users/settings_base.html:6
+#: users/templates/users/settings_location.html:10
 msgid "Farmer Settings"
 msgstr "Mipangilio ya Mkulima"
 
+#: diagnoses/templates/diagnoses/dashboard.html:10
 msgid "Farmer Workspace"
 msgstr "Sehemu ya Kazi ya Mkulima"
 
+#: notifications/templates/notifications/inbox.html:51
 msgid "Farmer revoked consent for this assigned case."
 msgstr "Mkulima amebatilisha idhini kwa kesi hii iliyopangwa."
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:82
 msgid "Farmer's Observed Symptoms"
 msgstr "Dalili Zilizoonwa na Mkulima"
 
+#: expert_reviews/templates/expert_reviews/dashboard.html:74
 msgid ""
 "Farmer-consented cases assigned by administrator to your specialist queue."
 msgstr ""
@@ -1010,6 +1254,7 @@ msgstr ""
 "Wakulima na wataalamu wa kilimo waliothibitishwa huingia kwenye sehemu zao "
 "za kazi hapa."
 
+#: diagnoses/templates/diagnoses/case_detail.html:212
 msgid "Full Guidance View"
 msgstr "Muonekano Kamili wa Mwongozo"
 
@@ -1023,13 +1268,16 @@ msgstr ""
 "Tengeneza mapendekezo maalum ya kilimo na matibabu yaliyothibitishwa kwa "
 "ajili ya uchunguzi huu."
 
+#: users/templates/users/settings_notifications.html:7
 msgid "Go to Notification Inbox"
 msgstr "Nenda Kwenye Kikasha cha Arifa"
 
+#: diagnoses/templates/diagnoses/case_detail.html:207
 msgid "Grounded evidence retrieved from regional research literature"
 msgstr ""
 "Ushahidi thabiti uliopatikana kutoka kwa machapisho ya utafiti wa kikanda"
 
+#: diagnoses/templates/diagnoses/guidance.html:27
 msgid "Grounded to Saved Case"
 msgstr "Imeegemezwa Kwenye Kesi Iliyohifadhiwa"
 
@@ -1044,12 +1292,15 @@ msgstr ""
 "na mtaalamu wa kilimo aliyethibitishwa kwa tathmini ya pili. Ninaelewa kuwa "
 "ninaweza kubatilisha idhini hii wakati wowote."
 
+#: users/templates/users/settings_notifications.html:4
 msgid "In-App Notification Center"
 msgstr "Kituo cha Arifa Ndani ya Programu"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:176
 msgid "Inconclusive (Image quality/symptoms ambiguous)"
 msgstr "Haijulikani Wazi (Ubora wa picha/dalili hazieleweki)"
 
+#: diagnoses/templates/diagnoses/history.html:59
 msgid "Inference Failed"
 msgstr "Uchakataji Umeshindikana"
 
@@ -1066,12 +1317,15 @@ msgid "Keep your contact information up to date and protect your account."
 msgstr ""
 "Weka taarifa zako za mawasiliano zikiwa za kisasa na uilinde akaunti yako."
 
+#: diagnoses/templates/diagnoses/guidance.html:11
 msgid "Knowledge Library & RAG Advisory"
 msgstr "Maktaba ya Maarifa na Ushauri wa RAG"
 
+#: diagnoses/templates/diagnoses/upload.html:54
 msgid "Leaf Photograph"
 msgstr "Picha ya Jani"
 
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:23
 msgid ""
 "Leaf images and case parameters are accessible only while active farmer "
 "consent remains in place. Unauthorized sharing is strictly prohibited."
@@ -1079,27 +1333,41 @@ msgstr ""
 "Picha za majani na vigezo vya kesi hufikiwa tu wakati idhini hai ya mkulima "
 "ipo. Kushiriki bila idhini ni marufuku kabisa."
 
+#: diagnoses/templates/diagnoses/analyzing.html:61
 msgid "Leaf input normalized to 224×224 RGB [0–255]"
 msgstr "Picha ya jani imesanifishwa kuwa 224×224 RGB [0–255]"
 
+#: diagnoses/templates/diagnoses/upload.html:102
 msgid "Link to registered crop"
 msgstr "Unganisha na zao lililosajiliwa"
 
+#: diagnoses/templates/diagnoses/upload.html:84
 msgid "Local server inference"
 msgstr "Uchakataji wa ndani kwenye seva"
 
+#: crops/templates/crops/crop_detail.html:18
+#: diagnoses/templates/diagnoses/case_detail.html:42
+#: expert_reviews/templates/expert_reviews/case_detail.html:18
+#: weather/admin_forms.py:18 weather/geography_views.py:26
+#: weather/templates/weather/admin_location_fields.html:2
 msgid "Location"
 msgstr "Eneo"
 
+#: advisory/templates/advisory/_floating_chat.html:23 crops/models.py:46
+#: diagnoses/models.py:26 diagnoses/templates/diagnoses/select_crop.html:67
+#: diagnoses/templates/diagnoses/select_crop.html:74
 msgid "Maize"
 msgstr "Mahindi"
 
+#: diagnoses/templates/diagnoses/guidance.html:96
 msgid "Maize Pathologies"
 msgstr "Magonjwa ya Mahindi"
 
+#: diagnoses/templates/diagnoses/dashboard.html:163
 msgid "Manage"
 msgstr "Simamia"
 
+#: users/templates/users/settings_location.html:11
 msgid ""
 "Manage personal credentials, registered farm location, and application "
 "preferences."
@@ -1124,24 +1392,35 @@ msgstr ""
 msgid "Managed by organization admin."
 msgstr "Inasimamiwa na msimamizi wa shirika."
 
+#: notifications/templates/notifications/inbox.html:19
 msgid "Mark All as Read"
 msgstr "Weka Zote Kuwa Zimesomwa"
 
 msgid "Measurement Units: Metric"
 msgstr "Vipimo: Metriki"
 
+#: diagnoses/templates/diagnoses/analyzing.html:65
 msgid "MobileNetV2 feature extraction & probability calculation"
 msgstr "Uchimbaji wa vipengele na ukokotoaji wa uwezekano kupitia MobileNetV2"
 
+#: diagnoses/templates/diagnoses/case_detail.html:163
+#: expert_reviews/templates/expert_reviews/case_detail.html:109
 msgid "Model"
 msgstr "Muundo"
 
+#: advisory/templates/advisory/chat.html:20
+#: diagnoses/templates/diagnoses/guidance.html:31
+#: diagnoses/templates/diagnoses/history.html:36
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:44
+#: expert_reviews/templates/expert_reviews/case_detail.html:99
 msgid "Model Confidence"
 msgstr "Uhakika wa Muundo"
 
+#: diagnoses/templates/diagnoses/case_detail.html:145
 msgid "Model Prediction Confidence"
 msgstr "Uhakika wa Utabiri wa Muundo"
 
+#: diagnoses/templates/diagnoses/case_detail.html:178
 msgid ""
 "Model confidence represents probabilistic classification certainty, never "
 "disease severity in the field."
@@ -1149,6 +1428,7 @@ msgstr ""
 "Uhakika wa muundo unawakilisha uhakika wa kiuwezekano wa uainishaji, si "
 "ukali wa ugonjwa shambani kamwe."
 
+#: diagnoses/templates/diagnoses/analyzing.html:98
 msgid ""
 "Model inference is computed locally on the server without sending private "
 "crop photographs to external third-party clouds."
@@ -1156,6 +1436,7 @@ msgstr ""
 "Uchakataji wa muundo unafanyika ndani ya seva bila kutuma picha za kibinafsi"
 " za mazao kwenye wingu la watu wengine."
 
+#: diagnoses/templates/diagnoses/dashboard.html:15
 msgid ""
 "Monitor your crops, analyze leaf health with AI, and access localized "
 "agricultural guidance."
@@ -1163,58 +1444,74 @@ msgstr ""
 "Fuatilia mazao yako, chambua afya ya majani kwa AI, na upate miongozo ya "
 "kilimo ya eneo lako."
 
+#: expert_reviews/models.py:123
+#: expert_reviews/templates/expert_reviews/case_detail.html:177
 msgid "More Information Needed"
 msgstr "Taarifa Zaidi Zinahitajika"
 
+#: users/templates/users/login.html:25
 msgid "Multi-lingual guidance in English, Amharic & Swahili"
 msgstr "Mwongozo wa lugha nyingi kwa Kiingereza, Kiamhari na Kiswahili"
 
+#: diagnoses/templates/diagnoses/dashboard.html:229
 msgid "Need Expert Review?"
 msgstr "Unahitaji Ukaguzi wa Mtaalamu?"
 
+#: diagnoses/templates/diagnoses/case_detail.html:56
 msgid "New Check"
 msgstr "Uchunguzi Mpya"
 
+#: diagnoses/templates/diagnoses/history.html:15
 msgid "New Diagnosis"
 msgstr "Uchunguzi Mpya"
 
 msgid "New password"
 msgstr "Nenosiri jipya"
 
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:98
 msgid "No assigned cases"
 msgstr "Hakuna kesi zilizopangwa"
 
+#: expert_reviews/templates/expert_reviews/history.html:88
 msgid "No completed reviews yet"
 msgstr "Bado hakuna ukaguzi uliokamilika"
 
+#: diagnoses/templates/diagnoses/dashboard.html:147
 msgid "No crop checks recorded yet"
 msgstr "Bado hakuna ukaguzi wa mazao uliorekodiwa"
 
 msgid "No crops registered yet"
 msgstr "Bado hakuna mazao yaliyosajiliwa"
 
+#: notifications/templates/notifications/inbox.html:108
 msgid "No notifications"
 msgstr "Hakuna arifa"
 
+#: expert_reviews/templates/expert_reviews/dashboard.html:143
 msgid "No pending assignments"
 msgstr "Hakuna kazi zinazosubiri"
 
+#: diagnoses/templates/diagnoses/history.html:96
 msgid "No saved diagnoses yet"
-msgstr "Bado hakuna uchunguzi uliohifadhiwa"
+msgstr "Bado hakuna matokeo ya utambuzi yaliyohifadhiwa"
 
 msgid "Notification Delivery"
 msgstr "Uwasilishaji wa Arifa"
 
+#: diagnoses/templates/diagnoses/upload.html:110
 msgid "Observed Symptoms & Notes"
 msgstr "Dalili Zilizoonwa na Maelezo"
 
+#: expert_reviews/templates/expert_reviews/history.html:89
 msgid ""
 "Once you assess assigned cases, they will be archived here in your permanent"
 " clinical audit log."
 msgstr ""
-"Mara tu unapotathmini kesi ulizopangiwa, zitahifadhiwa hapa kwenye "
-"kumbukumbu yako ya kudumu ya ukaguzi wa kitabibu."
+"Baada ya kutathmini kesi ulizopangiwa, zitahifadhiwa hapa katika historia "
+"yako ya kudumu ya tathmini za mazao."
 
+#: diagnoses/templates/diagnoses/history.html:83
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:85
 msgid "Open Case"
 msgstr "Fungua Kesi"
 
@@ -1224,9 +1521,11 @@ msgstr "Ukaguzi wa hiari wa mtaalamu wa kilimo aliyethibitishwa"
 msgid "Oromia · authorized service areas"
 msgstr "Oromia · maeneo ya huduma yaliyoidhinishwa"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:135
 msgid "Outcome Verdict"
 msgstr "Uamuzi wa Matokeo"
 
+#: diagnoses/templates/diagnoses/case_detail.html:169
 msgid "Outside disease scope"
 msgstr "Nje ya wigo wa magonjwa"
 
@@ -1240,13 +1539,16 @@ msgstr ""
 "Vitambulisho vya nenosiri kwa akaunti za wataalamu vinasimamiwa na "
 "wasimamizi wa taasisi."
 
+#: expert_reviews/templates/expert_reviews/dashboard.html:35
 msgid "Pending Review"
 msgstr "Inasubiri Ukaguzi"
 
+#: diagnoses/templates/diagnoses/history.html:97
 msgid "Perform a leaf analysis to record your first crop health case."
 msgstr ""
 "Fanya uchambuzi wa jani ili kurekodi kesi yako ya kwanza ya afya ya zao."
 
+#: expert_reviews/templates/expert_reviews/history.html:12
 msgid ""
 "Permanent record of your submitted specialist evaluations, outcomes, and "
 "findings."
@@ -1260,20 +1562,27 @@ msgstr "Maelezo Binafsi"
 msgid "Phone number (optional)"
 msgstr "Nambari ya simu (hiari)"
 
+#: users/templates/users/welcome.html:47
 msgid ""
 "Photo-based crop-health estimates calibrated with agricultural research."
 msgstr ""
 "Makadirio ya afya ya mazao kwa picha yaliyorekebishwa kwa utafiti wa kilimo."
 
+#: crops/templates/crops/crop_list.html:19
 msgid "Planting date not recorded"
 msgstr "Tarehe ya kupanda haijarekodiwa"
 
+#: advisory/templates/advisory/_floating_chat.html:22 crops/models.py:45
+#: diagnoses/models.py:25 diagnoses/templates/diagnoses/select_crop.html:89
+#: diagnoses/templates/diagnoses/select_crop.html:96
 msgid "Potato"
-msgstr "Viazi Mviringo"
+msgstr "Viazi mviringo"
 
+#: diagnoses/templates/diagnoses/guidance.html:108
 msgid "Potato Pathologies"
-msgstr "Magonjwa ya Viazi"
+msgstr "Magonjwa ya viazi mviringo"
 
+#: diagnoses/templates/diagnoses/upload.html:146
 msgid ""
 "Predictions represent probabilistic model confidences, never certified "
 "diagnoses. Always verify with an agricultural expert before applying "
@@ -1283,33 +1592,45 @@ msgstr ""
 "uliothibitishwa kamwe. Daima thibitisha na mtaalamu wa kilimo kabla ya "
 "kutumia kemikali."
 
+#: users/templates/users/settings_base.html:13
+#: users/templates/users/settings_location.html:26
+#: users/templates/users/settings_preferences.html:2
+#: users/templates/users/settings_preferences.html:3
 msgid "Preferences"
 msgstr "Mapendeleo"
 
+#: diagnoses/templates/diagnoses/case_detail.html:403
 msgid "Prior Revoked Reviews"
 msgstr "Ukaguzi Uliobatilishwa Hapo Awali"
 
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:23
 msgid "Privacy Protocol"
 msgstr "Itifaki ya Faragha"
 
+#: diagnoses/templates/diagnoses/case_detail.html:310
 msgid "Professional Agricultural Review"
 msgstr "Ukaguzi wa Kitaalamu wa Kilimo"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:118
 msgid "Professional Assessment"
 msgstr "Tathmini ya Kitaalamu"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:184
 msgid "Professional Findings & Rationale"
 msgstr "Matokeo ya Kitaalamu na Sababu"
 
+#: expert_reviews/templates/expert_reviews/settings_account.html:9
 msgid "Professional Information"
 msgstr "Taarifa za Kitaalamu"
 
 msgid "Profile information"
 msgstr "Taarifa za wasifu"
 
+#: diagnoses/templates/diagnoses/upload.html:85
 msgid "Protected private storage"
 msgstr "Hifadhi salama ya faragha"
 
+#: diagnoses/templates/diagnoses/guidance.html:119
 msgid "RAG Integration Note"
 msgstr "Dokezo la Ushirikiano wa RAG"
 
@@ -1319,21 +1640,27 @@ msgstr "Rudia kuingiza nenosiri jipya"
 msgid "Read only"
 msgstr "Ya kusoma tu"
 
+#: users/templates/users/login.html:21
 msgid "Real-time crop leaf disease analysis"
 msgstr "Uchambuzi wa papo hapo wa magonjwa ya majani ya mazao"
 
+#: diagnoses/templates/diagnoses/dashboard.html:92
 msgid "Recent Health Checks"
 msgstr "Uchunguzi wa Afya wa Hivi Karibuni"
 
+#: diagnoses/templates/diagnoses/case_detail.html:349
+#: expert_reviews/templates/expert_reviews/case_detail.html:152
 msgid "Recommended Next Steps"
 msgstr "Hatua Zinazopendekezwa Zinazofuata"
 
+#: diagnoses/templates/diagnoses/analyzing.html:86
 msgid "Refresh Status"
 msgstr "Ohuisha Hali"
 
 msgid "Regional & Language Preferences"
 msgstr "Mapendeleo ya Kikanda na Lugha"
 
+#: templates/base.html:202
 msgid "Register"
 msgstr "Jisajili"
 
@@ -1343,6 +1670,7 @@ msgstr "Sajili Zao Jipya"
 msgid "Register Your First Crop"
 msgstr "Sajili Zao Lako la Kwanza"
 
+#: diagnoses/templates/diagnoses/dashboard.html:184
 msgid "Register your crops to track planting dates and health histories."
 msgstr ""
 "Sajili mazao yako ili kufuatilia tarehe za kupanda na historia ya afya."
@@ -1354,9 +1682,11 @@ msgstr ""
 "Sajili mazao yako ya nyanya, viazi mviringo, au mahindi ili kupanga "
 "kumbukumbu za shambani na kufuatilia historia ya uchunguzi kwa muda."
 
+#: diagnoses/templates/diagnoses/dashboard.html:38
 msgid "Registered Crops"
 msgstr "Mazao Yaliyosajiliwa"
 
+#: users/templates/users/settings_location.html:37
 msgid "Registered Farm Location"
 msgstr "Eneo la Shamba Lililosajiliwa"
 
@@ -1370,27 +1700,34 @@ msgstr ""
 "Omba tathmini ya kitaalamu kutoka kwa wataalamu wa kilimo waliothibitishwa "
 "kwa idhini thabiti ya mkulima."
 
+#: diagnoses/templates/diagnoses/analyzing.html:80
 msgid "Restart Interrupted Analysis"
 msgstr "Anzisha Tena Uchambuzi Uliokatizwa"
 
+#: diagnoses/templates/diagnoses/case_detail.html:234
+#: diagnoses/templates/diagnoses/guidance.html:70
 msgid "Retrieve Grounded Guidance"
 msgstr "Pata Mwongozo Uliothibitishwa"
 
 msgid "Retrieved Agricultural Citations"
 msgstr "Nukuu za Kilimo Zilizopatikana"
 
+#: diagnoses/templates/diagnoses/guidance.html:53
 msgid "Retrieved Material"
 msgstr "Nyenzo Zilizopatikana"
 
 msgid "Retrieved Research Citations & Sources"
 msgstr "Nukuu za Utafiti na Vyanzo Vilivyopatikana"
 
+#: diagnoses/templates/diagnoses/analyzing.html:69
 msgid "Retrieving localized Chroma RAG agricultural advisory"
 msgstr "Inaleta ushauri wa kilimo wa Chroma RAG wa eneo husika"
 
+#: diagnoses/templates/diagnoses/case_detail.html:325
 msgid "Review Status"
 msgstr "Hali ya Ukaguzi"
 
+#: expert_reviews/templates/expert_reviews/dashboard.html:19
 msgid ""
 "Review consented farmer leaf specimens, evaluate model inferences, and "
 "provide clinical agricultural findings."
@@ -1401,11 +1738,13 @@ msgstr ""
 msgid "Review requests you have submitted to the extension network."
 msgstr "Kagua maombi uliyowasilisha kwenye mtandao wa ugani."
 
+#: diagnoses/templates/diagnoses/dashboard.html:93
 msgid "Review your latest crop-leaf disease diagnoses and findings."
 msgstr ""
 "Kagua uchunguzi na matokeo yako ya hivi karibuni ya magonjwa ya majani ya "
 "mazao."
 
+#: diagnoses/templates/diagnoses/history.html:12
 msgid ""
 "Revisit saved leaf evaluations, model confidences, and professional review "
 "records."
@@ -1413,33 +1752,43 @@ msgstr ""
 "Pitia tena tathmini za majani zilizohifadhiwa, viwango vya uhakika wa "
 "muundo, na kumbukumbu za ukaguzi wa kitaalamu."
 
+#: diagnoses/templates/diagnoses/case_detail.html:366
 msgid "Revoke Consent & Access"
 msgstr "Batilisha Idhini na Ufikiaji"
 
+#: expert_reviews/templates/expert_reviews/settings_account.html:6
+#: users/templates/users/settings_account.html:7
 msgid "Role"
 msgstr "Wadhifa"
 
 msgid "Role: Farmer (Public Signup)"
 msgstr "Wadhifa: Mkulima (Usajili wa Umma)"
 
+#: diagnoses/templates/diagnoses/analyzing.html:46
 msgid "Running Deep Learning Inference"
 msgstr "Inaendesha Uchakataji wa Kujifunza kwa Kina"
 
+#: users/templates/users/settings_account.html:8
 msgid "Save Account Changes"
 msgstr "Hifadhi Mabadiliko ya Akaunti"
 
+#: crops/templates/crops/farm_form.html:9
+#: expert_reviews/templates/expert_reviews/settings_account.html:18
 msgid "Save Changes"
 msgstr "Hifadhi Mabadiliko"
 
 msgid "Save Language Preference"
 msgstr "Hifadhi Mapendeleo ya Lugha"
 
+#: users/templates/users/settings_location.html:56
 msgid "Save Location Changes"
 msgstr "Hifadhi Mabadiliko ya Eneo"
 
+#: diagnoses/templates/diagnoses/history.html:22
 msgid "Saved analyses"
 msgstr "Uchambuzi uliohifadhiwa"
 
+#: diagnoses/templates/diagnoses/select_crop.html:113
 msgid "Scope notice"
 msgstr "Taarifa ya wigo"
 
@@ -1448,15 +1797,25 @@ msgid ""
 msgstr ""
 "Tathmini ya pili na maafisa wa ugani waliothibitishwa kwa idhini ya mkulima"
 
+#: diagnoses/templates/diagnoses/select_crop.html:53
+#: diagnoses/templates/diagnoses/select_crop.html:75
+#: diagnoses/templates/diagnoses/select_crop.html:97
 msgid "Select"
 msgstr "Chagua"
 
+#: diagnoses/templates/diagnoses/analyzing.html:14
+#: diagnoses/templates/diagnoses/case_detail.html:13
+#: diagnoses/templates/diagnoses/select_crop.html:13
+#: diagnoses/templates/diagnoses/select_crop.html:4
+#: diagnoses/templates/diagnoses/upload.html:13
 msgid "Select Crop"
 msgstr "Chagua Zao"
 
+#: diagnoses/templates/diagnoses/select_crop.html:34
 msgid "Select a Crop"
 msgstr "Chagua Zao"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:173
 msgid "Select diagnostic verdict"
 msgstr "Chagua uamuzi wa uchunguzi"
 
@@ -1466,12 +1825,15 @@ msgstr "Chagua lugha yako kuu ya mfumo na vipimo vya kuonyesha."
 msgid "Service Areas"
 msgstr "Maeneo ya Huduma"
 
+#: users/templates/users/login.html:38
 msgid "Shared Login"
 msgstr "Kuingia kwa Pamoja"
 
+#: templates/base.html:111
 msgid "Sign out"
 msgstr "Ondoka"
 
+#: diagnoses/templates/diagnoses/upload.html:57
 msgid ""
 "Single leaf close-up works best. Avoid busy backgrounds or blurry camera "
 "angles."
@@ -1482,12 +1844,18 @@ msgstr ""
 msgid "Standard"
 msgstr "Kawaida"
 
+#: diagnoses/templates/diagnoses/dashboard.html:150
+#: diagnoses/templates/diagnoses/history.html:99
 msgid "Start First Diagnosis"
 msgstr "Anza Uchunguzi wa Kwanza"
 
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:46
 msgid "State"
 msgstr "Hali"
 
+#: crops/templates/crops/crop_detail.html:19
+#: diagnoses/templates/diagnoses/history.html:38
+#: expert_reviews/templates/expert_reviews/dashboard.html:91
 msgid "Status"
 msgstr "Hali"
 
@@ -1495,6 +1863,7 @@ msgid "Step 2 of 2 · Personal details complete. Add your farm location."
 msgstr ""
 "Hatua 2 ya 2 · Taarifa binafsi zimekamilika. Weka eneo la shamba lako."
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:199
 msgid ""
 "Submission is final and executes transactionally. The farmer receives an "
 "instant notification."
@@ -1502,9 +1871,11 @@ msgstr ""
 "Uwasilishaji ni wa mwisho na unakamilika moja kwa moja. Mkulima hupokea "
 "arifa papo hapo."
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:203
 msgid "Submit Expert Review"
 msgstr "Wasilisha Ukaguzi wa Mtaalamu"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:121
 msgid ""
 "Submit your expert judgment. Your assessment is shared with the farmer and "
 "permanently logged in review history."
@@ -1512,26 +1883,33 @@ msgstr ""
 "Wasilisha uamuzi wako wa kitaalamu. Tathmini yako inashirikiwa na mkulima na"
 " kurekodiwa kabisa kwenye historia ya ukaguzi."
 
+#: expert_reviews/templates/expert_reviews/history.html:22
 msgid "Submitted Expert Assessments"
 msgstr "Tathmini za Kitaalamu Zilizowasilishwa"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:158
+#: expert_reviews/templates/expert_reviews/case_detail.html:18
 msgid "Submitted on"
 msgstr "Iliwasilishwa mnamo"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:192
 msgid "Suggested Next Steps & Remediation"
 msgstr "Hatua Zinazopendekezwa na Urekebishaji"
 
+#: users/templates/users/welcome.html:45
 msgid "Supported Crops"
 msgstr "Mazao Yanayotumika"
 
 msgid "System Standard"
 msgstr "Kiwango cha Mfumo"
 
+#: notifications/templates/notifications/inbox.html:13
 msgid "System updates, assignment alerts, and expert assessment records."
 msgstr ""
 "Taarifa za mfumo, arifa za upangaji kazi, na kumbukumbu za tathmini za "
 "wataalamu."
 
+#: diagnoses/templates/diagnoses/upload.html:39
 msgid ""
 "Take or upload a clear, focused image of an affected leaf in natural "
 "daylight."
@@ -1539,15 +1917,21 @@ msgstr ""
 "Piga au pakia picha wazi ya jani lililoathirika kwenye mwanga wa asili wa "
 "mchana."
 
+#: diagnoses/templates/diagnoses/upload.html:36
 msgid "Target Crop"
 msgstr "Zao Lengwa"
 
+#: diagnoses/templates/diagnoses/case_detail.html:132
+#: diagnoses/templates/diagnoses/upload.html:146
 msgid "Tentative AI Assessment"
 msgstr "Tathmini ya Awali ya AI"
 
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:43
+#: expert_reviews/templates/expert_reviews/dashboard.html:88
 msgid "Tentative AI Inference"
 msgstr "Makadirio ya Awali ya AI"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:91
 msgid "Tentative Automated Inference"
 msgstr "Makadirio ya Awali ya Kiotomatiki"
 
@@ -1558,6 +1942,7 @@ msgstr ""
 "Mtaalamu anathibitisha, anapinga, au anabainisha matokeo yasiyojulikana na "
 "kutoa hatua zinazofuata za shambani moja kwa moja kwenye dashibodi yako."
 
+#: diagnoses/templates/diagnoses/case_detail.html:169
 msgid ""
 "The model predicted two-spotted spider mites (pest infestation). Output "
 "preserved, but pathological disease guidance is not applicable."
@@ -1565,6 +1950,7 @@ msgstr ""
 "Muundo ulitabiri sarafu wekundu wenye madoa mawili (uvamizi wa wadudu). "
 "Matokeo yamehifadhiwa, lakini mwongozo wa magonjwa ya kibaolojia hautumiki."
 
+#: users/templates/users/settings_location.html:41
 msgid ""
 "This default location populates weather inquiries and crop diagnosis field "
 "context."
@@ -1572,26 +1958,35 @@ msgstr ""
 "Eneo hili chaguomsingi hutumika kwa maswali ya hali ya hewa na muktadha wa "
 "shambani wa uchunguzi wa mazao."
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:209
 msgid ""
 "This referral is no longer active or consent has been revoked by the farmer."
 msgstr "Rufaa hii haifanyi kazi tena au idhini imebatilishwa na mkulima."
 
+#: advisory/templates/advisory/_floating_chat.html:21 crops/models.py:44
+#: diagnoses/models.py:24 diagnoses/templates/diagnoses/select_crop.html:45
+#: diagnoses/templates/diagnoses/select_crop.html:52
 msgid "Tomato"
 msgstr "Nyanya"
 
+#: diagnoses/templates/diagnoses/guidance.html:83
 msgid "Tomato Pathologies"
 msgstr "Magonjwa ya Nyanya"
 
+#: diagnoses/templates/diagnoses/case_detail.html:138
 msgid ""
 "Top visual match identified by the convolutional neural network for this"
 msgstr "Ulinganifu mkuu wa picha uliotambuliwa na mtandao wa neural kwa"
 
+#: expert_reviews/templates/expert_reviews/dashboard.html:59
 msgid "Total Assigned"
 msgstr "Jumla Iliyopangwa"
 
+#: diagnoses/templates/diagnoses/dashboard.html:51
 msgid "Total Diagnoses"
-msgstr "Jumla ya Uchunguzi"
+msgstr "Jumla ya utambuzi"
 
+#: diagnoses/templates/diagnoses/case_detail.html:173
 msgid "Uncertain classification"
 msgstr "Uainishaji usio na uhakika"
 
@@ -1602,12 +1997,19 @@ msgstr ""
 "Sasisha jina lako la kuonyesha na anwani ya barua pepe. Wadhifa wa umma "
 "umewekwa kudumu kama Mkulima."
 
+#: diagnoses/templates/diagnoses/upload.html:38
 msgid "Upload Crop Photo"
 msgstr "Pakia Picha ya Zao"
 
+#: diagnoses/templates/diagnoses/analyzing.html:19
+#: diagnoses/templates/diagnoses/case_detail.html:18
+#: diagnoses/templates/diagnoses/select_crop.html:18
+#: diagnoses/templates/diagnoses/upload.html:18
+#: diagnoses/templates/diagnoses/upload.html:4
 msgid "Upload Photo"
 msgstr "Pakia Picha"
 
+#: diagnoses/templates/diagnoses/dashboard.html:148
 msgid ""
 "Upload a crop leaf photograph to perform real-time AI disease analysis."
 msgstr ""
@@ -1639,18 +2041,24 @@ msgstr ""
 "Tathmini za pili zilizothibitishwa za kesi na maafisa wa kilimo kwa idhini "
 "thabiti ya mkulima."
 
+#: crops/templates/crops/crop_list.html:23
+#: diagnoses/templates/diagnoses/dashboard.html:134
 msgid "View"
 msgstr "Tazama"
 
+#: expert_reviews/templates/expert_reviews/history.html:72
 msgid "View Assessment"
 msgstr "Tazama Tathmini"
 
+#: diagnoses/templates/diagnoses/dashboard.html:234
 msgid "View Extension Services"
 msgstr "Tazama Huduma za Ugani"
 
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:15
 msgid "View Past Reviews"
 msgstr "Tazama Ukaguzi Uliopita"
 
+#: expert_reviews/templates/expert_reviews/dashboard.html:78
 msgid "View all assigned"
 msgstr "Tazama zote zilizopangwa"
 
@@ -1661,6 +2069,7 @@ msgstr ""
 "Muktadha wa hali ya hewa husaidia kutathmini hatari za ukungu na wadudu kwa "
 "mazao yako yaliyosajiliwa."
 
+#: expert_reviews/templates/expert_reviews/dashboard.html:16
 msgid "Welcome"
 msgstr "Karibu"
 
@@ -1693,6 +2102,7 @@ msgstr ""
 "fungua matokeo yoyote ya uchunguzi yaliyokamilika na uweke alama kwenye "
 "kisanduku cha idhini."
 
+#: expert_reviews/templates/expert_reviews/dashboard.html:144
 msgid ""
 "You currently have no cases awaiting review. When cases are assigned, they "
 "will appear here."
@@ -1700,18 +2110,23 @@ msgstr ""
 "Kwa sasa huna kesi zinazosubiri ukaguzi. Kesi zitakapopangwa, zitaonekana "
 "hapa."
 
+#: notifications/templates/notifications/inbox.html:45
 msgid "You have been assigned a new case for review."
 msgstr "Umepangiwa kesi mpya ya kukagua."
 
+#: notifications/templates/notifications/inbox.html:109
 msgid ""
 "You're all caught up! New case updates and expert reviews will appear here."
 msgstr ""
 "Uko sawa kabisa! Taarifa mpya za kesi na ukaguzi wa wataalamu zitaonekana "
 "hapa."
 
+#: diagnoses/templates/diagnoses/experts.html:16
+#: diagnoses/templates/diagnoses/experts.html:53
 msgid "Your Case Referrals"
 msgstr "Rufaa Zako za Kesi"
 
+#: diagnoses/templates/diagnoses/dashboard.html:160
 msgid "Your Registered Crops"
 msgstr "Mazao Yako Yaliyosajiliwa"
 
@@ -1722,6 +2137,7 @@ msgstr ""
 "Kesi yako imeidhinishwa na kuwekwa kwenye foleni ili kupangiwa mtaalamu wa "
 "kilimo aliyethibitishwa."
 
+#: diagnoses/templates/diagnoses/case_detail.html:188
 msgid ""
 "Your case record and image remain saved. You can try uploading a clearer "
 "photograph."
@@ -1729,12 +2145,14 @@ msgstr ""
 "Kumbukumbu ya kesi yako na picha vinabaki vimehifadhiwa. Unaweza kujaribu "
 "kupakia picha iliyo wazi zaidi."
 
+#: notifications/templates/notifications/inbox.html:47
 msgid "Your crop case was assigned to an agricultural expert."
 msgstr "Kesi ya zao lako ilipangiwa mtaalamu wa kilimo."
 
 msgid "Your expert access"
 msgstr "Ufikiaji wako wa kitaalamu"
 
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:99
 msgid ""
 "Your queue is clear. New cases will appear here when assigned by the "
 "administrator."
@@ -1748,9 +2166,11 @@ msgstr ""
 "Eneo lako la shamba lililosajiliwa husaidia kubinafsisha taarifa za hali ya "
 "hewa na muktadha wa magonjwa."
 
+#: expert_reviews/templates/expert_reviews/assigned_cases.html:33
 msgid "case"
 msgstr "kesi"
 
+#: diagnoses/templates/diagnoses/upload.html:115
 msgid ""
 "e.g., Yellowing margins, dark spots, curled edges, or wilting observed over "
 "3 days."
@@ -1758,45 +2178,64 @@ msgstr ""
 "k.m., Kingo za manjano, madoa meusi, kingo zilizojikunja, au kunyauka "
 "kulikoonekana kwa siku 3."
 
+#: diagnoses/templates/diagnoses/case_detail.html:138
 msgid "leaf."
 msgstr "jani."
 
+#: diagnoses/templates/diagnoses/upload.html:94
+#: expert_reviews/templates/expert_reviews/case_detail.html:192
 msgid "optional"
 msgstr "hiari"
 
+#: expert_reviews/templates/expert_reviews/history.html:25
 msgid "review"
 msgstr "ukaguzi"
 
+#: diagnoses/templates/diagnoses/history.html:25
 msgid "total case"
 msgstr "jumla ya kesi"
 
+#: templates/base.html:21
 msgid "Primary navigation"
 msgstr "Urambazaji mkuu"
 
+#: templates/base.html:28
 msgid "Crop Health System"
 msgstr "Mfumo wa Afya ya Mazao"
 
+#: templates/base.html:33
 msgid "FARM WORKSPACE"
 msgstr "SEHEMU YA KAZI YA MKULIMA"
 
+#: templates/base.html:71
 msgid "EXPERT WORKSPACE"
 msgstr "SEHEMU YA KAZI YA MTAALAMU"
 
+#: expert_reviews/templates/expert_reviews/settings_account.html:6
+#: templates/base.html:104 users/templates/users/settings_base.html:9
 msgid "Agricultural Expert"
 msgstr "Mtaalamu wa Kilimo"
 
+#: diagnoses/templates/diagnoses/dashboard.html:12 templates/base.html:104
+#: users/models.py:20 users/templates/users/login.html:12
+#: users/templates/users/settings_account.html:7
+#: users/templates/users/settings_base.html:9
 msgid "Farmer"
 msgstr "Mkulima"
 
+#: templates/base.html:120 templates/base.html:4
 msgid "Open navigation"
 msgstr "Fungua urambazaji"
 
+#: templates/base.html:5
 msgid "Close navigation"
 msgstr "Funga urambazaji"
 
+#: users/templates/users/login.html:29
 msgid "Optional assigned agricultural expert review"
 msgstr "Ukaguzi wa hiari wa mtaalamu wa kilimo aliyepangiwa"
 
+#: users/templates/users/login.html:40
 msgid ""
 "Farmers and administrator-managed agricultural experts access their "
 "workspaces here."
@@ -1804,22 +2243,26 @@ msgstr ""
 "Wakulima na wataalamu wa kilimo wanaosimamiwa na msimamizi huingia katika "
 "sehemu zao za kazi hapa."
 
+#: diagnoses/templates/diagnoses/dashboard.html:231
 msgid "Request an agricultural expert review with strict farmer consent."
 msgstr "Omba ukaguzi wa mtaalamu wa kilimo kwa idhini mahsusi ya mkulima."
 
 msgid "Generate source-backed agricultural guidance for this assessment."
 msgstr "Tengeneza mwongozo wa kilimo unaotegemea vyanzo kwa tathmini hii."
 
+#: diagnoses/templates/diagnoses/case_detail.html:311
 msgid ""
 "Secondary assessment by an assigned agricultural expert with farmer consent"
 msgstr ""
 "Tathmini ya pili na mtaalamu wa kilimo aliyepangiwa kwa idhini ya mkulima"
 
+#: diagnoses/templates/diagnoses/case_detail.html:356
 msgid ""
 "Your case has been consented and queued for assignment to an agricultural "
 "expert."
 msgstr "Kesi yako imepewa idhini na imepangwa kupangiwa mtaalamu wa kilimo."
 
+#: diagnoses/templates/diagnoses/case_detail.html:380
 msgid ""
 "You can share this case with an assigned agricultural expert for a secondary"
 " review. Only this specific case, image, case location, prediction, "
@@ -1831,6 +2274,7 @@ msgstr ""
 "na dalili vinavyoshirikiwa. Maelezo ya akaunti yako binafsi hubaki ya "
 "faragha."
 
+#: diagnoses/templates/diagnoses/case_detail.html:390
 msgid ""
 "I grant explicit, revocable consent to share my crop, leaf photograph, case "
 "location, AI prediction, confidence, and symptoms with an assigned "
@@ -1855,28 +2299,39 @@ msgstr "3. Tathmini ya Mtaalamu"
 msgid "Administrator-managed expert account"
 msgstr "Akaunti ya mtaalamu inayosimamiwa na msimamizi"
 
+#: diagnoses/templates/diagnoses/analyzing.html:38
+#: diagnoses/templates/diagnoses/case_detail.html:123
+#: expert_reviews/templates/expert_reviews/case_detail.html:77
 #, python-format
 msgid "Uploaded %(crop)s leaf"
 msgstr "Jani la %(crop)s lililopakiwa"
 
+#: diagnoses/templates/diagnoses/upload.html:75
 msgid "Selected crop leaf preview"
 msgstr "Onyesho la awali la jani la zao lililochaguliwa"
 
 msgid "Crop leaves"
 msgstr "Majani ya mazao"
 
+#: users/templates/users/welcome.html:43
 msgid "Crop field"
 msgstr "Shamba la mazao"
 
+#: diagnoses/templates/diagnoses/select_crop.html:47
+#: diagnoses/templates/diagnoses/select_crop.html:69
+#: diagnoses/templates/diagnoses/select_crop.html:91
 msgid "classes"
 msgstr "madarasa"
 
+#: diagnoses/forms.py:74 weather/services.py:442 weather/services.py:444
 msgid "Select one of your registered crops."
 msgstr "Chagua mojawapo ya mazao yako yaliyosajiliwa."
 
+#: diagnoses/forms.py:76
 msgid "The registered crop must match the selected species."
 msgstr "Zao lililosajiliwa lazima lilingane na aina iliyochaguliwa."
 
+#: diagnoses/templates/diagnoses/upload.html:127
 msgid ""
 "Uses this entry first, then the selected crop location, then your farm "
 "profile location."
@@ -1884,47 +2339,72 @@ msgstr ""
 "Hutumia eneo hili kwanza, kisha eneo la zao lililochaguliwa, halafu eneo la "
 "wasifu wa shamba lako."
 
+#: diagnoses/templates/diagnoses/upload.html:134
 msgid "Use device location"
 msgstr "Tumia eneo la kifaa"
 
+#: diagnoses/templates/diagnoses/upload.html:137
 msgid ""
 "Location unavailable. Enter the case location or select a crop with a "
 "location."
 msgstr "Eneo halipatikani. Weka eneo la kesi au uchague zao lenye eneo."
 
+#: diagnoses/templates/diagnoses/upload.html:129
 msgid "Location is not supported by this browser."
 msgstr "Kivinjari hiki hakitumii huduma ya eneo."
 
+#: diagnoses/templates/diagnoses/upload.html:130
 msgid "Requesting device location…"
 msgstr "Inaomba eneo la kifaa…"
 
+#: diagnoses/templates/diagnoses/upload.html:131
 msgid "Device location added. You can edit it before submitting."
 msgstr "Eneo la kifaa limeongezwa. Unaweza kulihariri kabla ya kutuma."
 
+#: diagnoses/templates/diagnoses/upload.html:132
 msgid "Device location was not available. Enter the location manually."
 msgstr "Eneo la kifaa halikupatikana. Weka eneo mwenyewe."
 
+#: diagnoses/templates/diagnoses/case_detail.html:42
 msgid "Location unavailable"
 msgstr "Eneo halipatikani"
 
+#: diagnoses/templates/diagnoses/case_detail.html:62
+#: weather/templates/weather/case_summary.html:3
 msgid "Case Weather Snapshot"
 msgstr "Picha ya Hali ya Hewa ya Kesi"
 
+#: diagnoses/templates/diagnoses/case_detail.html:67
+#: weather/templates/weather/case_summary.html:9
 msgid "Temperature"
 msgstr "Halijoto"
 
+#: diagnoses/templates/diagnoses/case_detail.html:68
+#: weather/templates/weather/case_summary.html:9
+#: weather/templates/weather/widget.html:30
 msgid "Humidity"
 msgstr "Unyevunyevu"
 
+#: diagnoses/templates/diagnoses/case_detail.html:69
+#: weather/templates/weather/case_summary.html:9
+#: weather/templates/weather/widget.html:31
 msgid "Precipitation"
 msgstr "Mvua"
 
+#: diagnoses/templates/diagnoses/case_detail.html:70
+#: weather/templates/weather/case_summary.html:9
+#: weather/templates/weather/widget.html:32
 msgid "Wind speed"
 msgstr "Kasi ya upepo"
 
+#: diagnoses/templates/diagnoses/case_detail.html:76
+#: weather/templates/weather/case_summary.html:10
+#: weather/templates/weather/widget.html:35
 msgid "Observed"
 msgstr "Ilipimwa"
 
+#: diagnoses/templates/diagnoses/case_detail.html:99
+#: weather/templates/weather/case_summary.html:12
 msgid "No weather snapshot has been saved for this case."
 msgstr "Hakuna hali ya hewa iliyohifadhiwa kwa kesi hii."
 
@@ -1934,40 +2414,52 @@ msgstr "Weka eneo mahususi"
 msgid "Correct location and refresh weather"
 msgstr "Sahihisha eneo na usasishe hali ya hewa"
 
+#: diagnoses/templates/diagnoses/case_detail.html:111
 msgid "Capture weather"
 msgstr "Hifadhi hali ya hewa"
 
+#: weather/services.py:251
 msgid "Location is unavailable. Enter the case location and try again."
 msgstr "Eneo halipatikani. Weka eneo la kesi na ujaribu tena."
 
+#: weather/services.py:295
 msgid "Location could not be found. Check the case location and try again."
 msgstr "Eneo halikupatikana. Hakiki eneo la kesi na ujaribu tena."
 
+#: weather/services.py:297
 msgid ""
 "Location is ambiguous. Enter a more specific town, region, and country."
 msgstr "Eneo haliko wazi. Weka mji, mkoa na nchi kwa usahihi zaidi."
 
+#: weather/location_forms.py:85 weather/services.py:273
+#: weather/services.py:303 weather/services.py:305 weather/views.py:117
 msgid "The supplied coordinates are invalid."
 msgstr "Kuratibu zilizotolewa si sahihi."
 
+#: weather/views.py:221
 msgid "Weather is currently unavailable for this case location."
 msgstr "Hali ya hewa haipatikani kwa sasa katika eneo la kesi hii."
 
+#: weather/views.py:232
 msgid "Case weather snapshot saved."
 msgstr "Hali ya hewa ya kesi imehifadhiwa."
 
+#: weather/models.py:50
 msgid "Registered crop"
 msgstr "Zao lililosajiliwa"
 
+#: weather/models.py:52
 msgid "Farm profile"
 msgstr "Wasifu wa shamba"
 
 msgid "Device GPS"
 msgstr "GPS ya kifaa"
 
+#: weather/models.py:54
 msgid "Manual correction"
 msgstr "Marekebisho ya mkono"
 
+#: diagnoses/templates/diagnoses/case_detail.html:101
 msgid ""
 "Historical weather was not recorded for this diagnosis. You can look up "
 "current weather, which will be labeled with its actual observation time."
@@ -1975,6 +2467,7 @@ msgstr ""
 "Hali ya hewa ya kihistoria haikurekodiwa kwa utambuzi huu. Unaweza kuangalia"
 " hali ya hewa ya sasa, ambayo itaonyesha wakati halisi wa uchunguzi."
 
+#: diagnoses/templates/diagnoses/case_detail.html:80
 msgid ""
 "This is a later current-weather lookup, not weather recorded at the original"
 " diagnosis time."
@@ -1982,14 +2475,17 @@ msgstr ""
 "Hii ni hali ya hewa ya sasa iliyoangaliwa baadaye, si hali ya hewa "
 "iliyorekodiwa wakati wa utambuzi wa awali."
 
+#: diagnoses/templates/diagnoses/case_detail.html:111
 msgid "Replace saved snapshot with corrected current weather"
 msgstr ""
 "Badilisha taarifa iliyohifadhiwa kwa hali ya hewa ya sasa ya eneo "
 "lililosahihishwa"
 
+#: diagnoses/templates/diagnoses/case_detail.html:111
 msgid "Look up current weather"
 msgstr "Angalia hali ya hewa ya sasa"
 
+#: weather/views.py:205
 msgid ""
 "Automatic weather capture is only available shortly after diagnosis "
 "completion."
@@ -1997,14 +2493,17 @@ msgstr ""
 "Uhifadhi wa hali ya hewa kiotomatiki unapatikana muda mfupi tu baada ya "
 "utambuzi kukamilika."
 
+#: weather/services.py:275
 msgid ""
 "The coordinate pair is malformed. Enter latitude and longitude as numbers."
 msgstr ""
 "Jozi ya kuratibu imeandikwa vibaya. Weka latitudo na longitudo kama nambari."
 
+#: diagnoses/models.py:21 weather/models.py:53
 msgid "Browser coordinates (unverified)"
 msgstr "Kuratibu za kivinjari (hazijathibitishwa)"
 
+#: weather/services.py:288
 msgid ""
 "The country in this location was not recognized. Enter a country name or "
 "two-letter country code."
@@ -2015,90 +2514,134 @@ msgstr ""
 msgid "Approximate town-level weather location"
 msgstr "Eneo la hali ya hewa la kiwango cha mji (makadirio)"
 
+#: diagnoses/templates/diagnoses/experts.html:15
+#: diagnoses/templates/diagnoses/experts.html:27
 msgid "Expert Directory"
 msgstr "Orodha ya Wataalamu"
 
+#: diagnoses/templates/diagnoses/case_detail.html:317
+#: expert_reviews/forms.py:21 expert_reviews/models.py:52
+#: expert_reviews/templates/expert_reviews/case_detail.html:26
 msgid "Any available expert"
 msgstr "Mtaalamu yeyote anayepatikana"
 
+#: diagnoses/templates/diagnoses/case_detail.html:317
+#: diagnoses/templates/diagnoses/experts.html:33 expert_reviews/forms.py:22
+#: expert_reviews/templates/expert_reviews/case_detail.html:26
 msgid "Unnamed expert"
 msgstr "Mtaalamu ambaye hajatajwa jina"
 
+#: diagnoses/templates/diagnoses/experts.html:33
 msgid "Profile incomplete"
 msgstr "Wasifu haujakamilika"
 
+#: diagnoses/templates/diagnoses/experts.html:41
 msgid "Languages"
 msgstr "Lugha"
 
+#: expert_reviews/forms.py:69
 msgid "Availability"
 msgstr "Upatikanaji"
 
+#: diagnoses/templates/diagnoses/experts.html:38
+#: expert_reviews/templates/expert_reviews/settings_account.html:7
 msgid "Verification"
 msgstr "Uthibitishaji"
 
+#: diagnoses/templates/diagnoses/case_detail.html:316
+#: expert_reviews/templates/expert_reviews/case_detail.html:26
 msgid "Selected recipient"
 msgstr "Mpokeaji aliyechaguliwa"
 
+#: diagnoses/templates/diagnoses/case_detail.html:318
+#: diagnoses/templates/diagnoses/experts.html:58
 msgid "Assigned expert"
 msgstr "Mtaalamu aliyekabidhiwa"
 
+#: diagnoses/templates/diagnoses/case_detail.html:318
+#: diagnoses/templates/diagnoses/experts.html:58
 msgid "Awaiting assignment"
 msgstr "Inasubiri kukabidhiwa"
 
+#: diagnoses/templates/diagnoses/case_detail.html:372
+#: expert_reviews/templates/expert_reviews/case_detail.html:25
 msgid "Case Messages"
 msgstr "Ujumbe wa Kesi"
 
+#: diagnoses/templates/diagnoses/case_detail.html:373
+#: expert_reviews/templates/expert_reviews/case_detail.html:27
 msgid "No messages yet."
 msgstr "Hakuna ujumbe bado."
 
+#: diagnoses/templates/diagnoses/case_detail.html:374
+#: expert_reviews/templates/expert_reviews/case_detail.html:28
 msgid "Send Message"
 msgstr "Tuma Ujumbe"
 
 msgid "Choose recipient"
 msgstr "Chagua mpokeaji"
 
+#: diagnoses/templates/diagnoses/case_detail.html:418
 msgid "Messages retained after consent revocation"
 msgstr "Ujumbe uliohifadhiwa baada ya idhini kubatilishwa"
 
+#: expert_reviews/forms.py:35
 msgid "Select an active, available expert."
 msgstr "Chagua mtaalamu aliye hai na anayepatikana."
 
+#: expert_reviews/forms.py:47
 msgid "Enter a message."
 msgstr "Andika ujumbe."
 
+#: notifications/templates/notifications/inbox.html:53
 msgid "You have a new case message."
 msgstr "Una ujumbe mpya wa kesi."
 
+#: notifications/templates/notifications/inbox.html:55
 msgid "A referral is awaiting coordinator assignment."
 msgstr "Rufaa inasubiri kukabidhiwa na mratibu."
 
+#: notifications/templates/notifications/inbox.html:90
 msgid "Open Message"
 msgstr "Fungua Ujumbe"
 
+#: notifications/templates/notifications/inbox.html:92
 msgid "Assign Request"
 msgstr "Kabidhi Ombi"
 
+#: diagnoses/templates/diagnoses/case_detail.html:385
+#: expert_reviews/forms.py:21
 msgid "Choose a recipient"
 msgstr "Chagua mpokeaji"
 
+#: diagnoses/templates/diagnoses/case_detail.html:359
 msgid "Your case is assigned to an agricultural expert."
 msgstr "Kesi yako imekabidhiwa kwa mtaalamu wa kilimo."
 
+#: diagnoses/templates/diagnoses/experts.html:37
 msgid "Unknown availability"
 msgstr "Upatikanaji haujulikani"
 
+#: diagnoses/templates/diagnoses/case_detail.html:320
 msgid "Submitted"
 msgstr "Imewasilishwa"
 
+#: diagnoses/templates/diagnoses/case_detail.html:373
+#: expert_reviews/templates/expert_reviews/case_detail.html:27
 msgid "Read"
 msgstr "Imesomwa"
 
+#: diagnoses/templates/diagnoses/experts.html:38
+#: diagnoses/templates/diagnoses/experts.html:41
+#: diagnoses/templates/diagnoses/experts.html:42
 msgid "Not provided"
 msgstr "Haijatolewa"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:26
 msgid "Referral state"
 msgstr "Hali ya rufaa"
 
+#: diagnoses/templates/diagnoses/experts.html:48
 msgid "No expert profiles are currently listed."
 msgstr "Hakuna wasifu wa wataalamu ulioorodheshwa kwa sasa."
 
@@ -2109,6 +2652,10 @@ msgstr ""
 "Urejeshaji wa mwongozo wenye ushahidi huanza kiotomatiki. Tumia kitufe "
 "kilicho hapa chini kujaribu tena ikiwa urejeshaji hautakamilika."
 
+#: advisory/templates/advisory/_floating_chat.html:61
+#: advisory/templates/advisory/chat.html:10
+#: advisory/templates/advisory/chat.html:4
+#: advisory/templates/advisory/chat.html:42
 msgid "AI Assistant"
 msgstr "Msaidizi wa AI"
 
@@ -2119,21 +2666,29 @@ msgstr ""
 "Uliza maswali ya ziada kuhusu kesi hii. Majibu yanatumia maelezo ya kesi "
 "yako na vyanzo vya kilimo vilivyotajwa."
 
+#: advisory/templates/advisory/chat.html:16
 msgid "Case summary"
 msgstr "Muhtasari wa kesi"
 
+#: advisory/templates/advisory/chat.html:19
 msgid "Predicted condition"
 msgstr "Hali iliyotabiriwa"
 
+#: advisory/templates/advisory/chat.html:21
+#: diagnoses/templates/diagnoses/guidance.html:31
+#: expert_reviews/templates/expert_reviews/case_detail.html:12
 msgid "Case"
 msgstr "Kesi"
 
+#: advisory/templates/advisory/chat.html:22
 msgid "Symptoms"
 msgstr "Dalili"
 
+#: advisory/templates/advisory/chat.html:23
 msgid "Weather snapshot"
 msgstr "Taswira ya hali ya hewa"
 
+#: advisory/templates/advisory/chat.html:27
 msgid ""
 "Model uncertainty: the confidence is below the %(threshold)s%% reliability "
 "threshold, so this result is uncertain."
@@ -2141,9 +2696,11 @@ msgstr ""
 "Kutokuwa na uhakika kwa modeli: kiwango cha uhakika kiko chini ya kizingiti "
 "cha uaminifu cha %(threshold)s%%, kwa hivyo matokeo haya hayana uhakika."
 
+#: advisory/templates/advisory/chat.html:33
 msgid "AI guidance is not a confirmed diagnosis."
 msgstr "Mwongozo wa AI si utambuzi uliothibitishwa."
 
+#: advisory/templates/advisory/chat.html:34
 msgid ""
 "The model output is a tentative estimate and its confidence is not severity."
 " Verify any chemical product on the official local label with your local "
@@ -2153,9 +2710,13 @@ msgstr ""
 "ukali wa ugonjwa. Thibitisha bidhaa yoyote ya kemikali kwenye lebo rasmi ya "
 "eneo lako ukishirikiana na huduma ya ugani ya eneo lako."
 
+#: advisory/templates/advisory/_floating_chat.html:17
+#: advisory/templates/advisory/chat.html:37
 msgid "Conversation"
 msgstr "Mazungumzo"
 
+#: advisory/templates/advisory/_floating_chat.html:61
+#: advisory/templates/advisory/chat.html:42
 msgid "You"
 msgstr "Wewe"
 
@@ -2172,12 +2733,15 @@ msgstr ""
 "Mwongozo wa AI, si utambuzi uliothibitishwa. Thibitisha bidhaa yoyote ya "
 "kemikali kwenye lebo rasmi ya eneo lako na huduma za ugani za eneo lako."
 
+#: advisory/templates/advisory/chat.html:50
 msgid "No messages yet. Ask your first question below."
 msgstr "Bado hakuna ujumbe. Uliza swali lako la kwanza hapa chini."
 
+#: advisory/forms.py:15 advisory/templates/advisory/chat.html:61
 msgid "Your question"
 msgstr "Swali lako"
 
+#: advisory/templates/advisory/chat.html:62
 msgid ""
 "You can write in English, Swahili or Amharic. Up to %(limit)s characters. "
 "Replies use the language selected in the top bar."
@@ -2185,15 +2749,20 @@ msgstr ""
 "Unaweza kuandika kwa Kiingereza, Kiswahili au Kiamhari. Hadi herufi "
 "%(limit)s. Majibu hutumia lugha iliyochaguliwa kwenye upau wa juu."
 
+#: advisory/templates/advisory/_floating_chat.html:34
+#: advisory/templates/advisory/chat.html:67
 msgid "Send"
 msgstr "Tuma"
 
+#: advisory/templates/advisory/chat.html:68
 msgid "Finding sources and writing a reply…"
 msgstr "Inatafuta vyanzo na kuandika jibu…"
 
+#: advisory/templates/advisory/chat.html:73
 msgid "Want a human opinion?"
 msgstr "Unataka maoni ya mtaalamu wa kibinadamu?"
 
+#: advisory/templates/advisory/chat.html:74
 msgid ""
 "Expert review is voluntary. Nothing from this chat is sent to an expert "
 "unless you request a review yourself."
@@ -2201,18 +2770,24 @@ msgstr ""
 "Tathmini ya mtaalamu ni ya hiari. Hakuna kitu kutoka kwenye mazungumzo haya "
 "kinachotumwa kwa mtaalamu isipokuwa uombe tathmini mwenyewe."
 
+#: advisory/templates/advisory/chat.html:76
 msgid "View expert review status"
 msgstr "Tazama hali ya tathmini ya mtaalamu"
 
+#: advisory/templates/advisory/chat.html:76
 msgid "Go to expert review options"
 msgstr "Nenda kwenye chaguo za tathmini ya mtaalamu"
 
+#: diagnoses/templates/diagnoses/case_detail.html:49
 msgid "Ask AI Assistant"
 msgstr "Muulize Msaidizi wa AI"
 
+#: advisory/templates/advisory/library.html:4
+#: advisory/templates/advisory/library.html:9
 msgid "Guidance Library"
 msgstr "Maktaba ya Miongozo"
 
+#: advisory/templates/advisory/library.html:10
 msgid ""
 "Browse the curated disease guidance documents used as sources by the AI "
 "assistant. No diagnosis case is needed."
@@ -2220,24 +2795,34 @@ msgstr ""
 "Vinjari nyaraka teule za mwongozo wa magonjwa zinazotumiwa kama vyanzo na "
 "msaidizi wa AI. Huhitaji kesi ya uchunguzi."
 
+#: advisory/templates/advisory/library.html:21
+#: advisory/templates/advisory/library.html:32
+#: advisory/templates/advisory/library.html:51
 msgid "All crops"
 msgstr "Mimea yote"
 
+#: advisory/templates/advisory/library.html:28
 msgid "Condition"
 msgstr "Hali"
 
+#: advisory/templates/advisory/library.html:30
 msgid "All conditions"
 msgstr "Hali zote"
 
+#: advisory/templates/advisory/library.html:37
+#: crops/templates/crops/crop_list.html:12
 msgid "Filter"
 msgstr "Chuja"
 
+#: advisory/templates/advisory/library.html:38
 msgid "Reset"
 msgstr "Weka upya"
 
+#: advisory/templates/advisory/library.html:42
 msgid "Showing %(shown)s of %(total)s documents."
 msgstr "Inaonyesha nyaraka %(shown)s kati ya %(total)s."
 
+#: advisory/templates/advisory/library.html:45
 msgid ""
 "Guidance exists only for the disease classes listed here. Healthy-crop "
 "results and the tomato spider-mite output have no guidance document: a "
@@ -2251,25 +2836,32 @@ msgstr ""
 "magonjwa unaoungwa mkono. Thibitisha bidhaa yoyote ya kemikali kwenye lebo "
 "rasmi ya eneo lako na huduma za ugani za eneo lako."
 
+#: advisory/templates/advisory/library.html:60
 msgid "Read the curated excerpt"
 msgstr "Soma dondoo teule"
 
+#: advisory/templates/advisory/library.html:65
 msgid "Source text is shown in its original language (English)."
 msgstr "Maandishi ya chanzo yanaonyeshwa kwa lugha yake asili (Kiingereza)."
 
+#: advisory/templates/advisory/library.html:69
 msgid "No guidance documents match these filters."
 msgstr "Hakuna nyaraka za mwongozo zinazolingana na vichujio hivi."
 
+#: advisory/views.py:271
 msgid "The AI assistant is available once the analysis has completed."
 msgstr "Msaidizi wa AI atapatikana baada ya uchambuzi kukamilika."
 
+#: advisory/views.py:122 advisory/views.py:232
 msgid "This conversation has reached its question limit."
 msgstr "Mazungumzo haya yamefikia kikomo cha maswali."
 
+#: advisory/views.py:129 advisory/views.py:238
 msgid "Too many questions in the last hour. Please try again later."
 msgstr ""
 "Maswali mengi sana katika saa iliyopita. Tafadhali jaribu tena baadaye."
 
+#: advisory/chat.py:196
 msgid ""
 "The model's output for this case (two-spotted spider mites) is a pest result"
 " outside the disease scope of this assistant, so no disease guidance is "
@@ -2281,6 +2873,7 @@ msgstr ""
 "magonjwa unaotolewa. Unaweza kushauriana na huduma ya ugani ya eneo lako au "
 "kuomba tathmini ya hiari ya mtaalamu."
 
+#: advisory/chat.py:203
 msgid ""
 "The model's confidence for this case is below the reliability threshold, so "
 "the result is uncertain and this assistant does not give disease-specific "
@@ -2294,6 +2887,7 @@ msgstr ""
 "jani lililoathirika, kushauriana na huduma ya ugani ya eneo lako, au kuomba "
 "tathmini ya hiari ya mtaalamu."
 
+#: advisory/chat.py:209
 msgid ""
 "The model's tentative result for this case is a healthy plant. That is not a"
 " guarantee, and this assistant answers only from disease guidance sources, "
@@ -2307,6 +2901,7 @@ msgstr ""
 "zikizidi kuwa mbaya, piga picha iliyo wazi, shauriana na huduma ya ugani ya "
 "eneo lako, au omba tathmini ya hiari ya mtaalamu."
 
+#: advisory/chat.py:219
 msgid ""
 "The retrieved sources do not answer this question, so no guidance is given. "
 "Please consult your local extension service or request a voluntary expert "
@@ -2316,6 +2911,7 @@ msgstr ""
 "unaotolewa. Tafadhali shauriana na huduma ya ugani ya eneo lako au omba "
 "tathmini ya hiari ya mtaalamu."
 
+#: advisory/chat.py:265
 msgid ""
 "The AI writer is unavailable or its answer could not be verified. These "
 "excerpts from the cited sources are shown in their original language "
@@ -2325,11 +2921,13 @@ msgstr ""
 "hizi kutoka vyanzo vilivyotajwa zinaonyeshwa kwa lugha yake asili "
 "(Kiingereza):"
 
+#: advisory/chat.py:746
 msgid ""
 "The guidance sources are temporarily unavailable. Please try again later."
 msgstr ""
 "Vyanzo vya mwongozo havipatikani kwa muda. Tafadhali jaribu tena baadaye."
 
+#: advisory/chat.py:748
 msgid ""
 "No verified sources were found for this condition, so no answer can be "
 "given."
@@ -2337,15 +2935,18 @@ msgstr ""
 "Hakuna vyanzo vilivyothibitishwa vilivyopatikana kwa hali hii, kwa hivyo "
 "hakuna jibu linaloweza kutolewa."
 
+#: diagnoses/templates/diagnoses/case_detail.html:270
 msgid "model confidence"
 msgstr "kujiamini kwa mfumo"
 
+#: diagnoses/templates/diagnoses/analyzing.html:139
 msgid "Open the case to retry"
 msgstr "Fungua kesi ili ujaribu tena"
 
 msgid "Actions taken"
 msgstr "Hatua zilizochukuliwa"
 
+#: diagnoses/templates/diagnoses/case_detail.html:251
 msgid ""
 "Updated guidance is being prepared. The previous advisory remains available "
 "below."
@@ -2356,6 +2957,7 @@ msgstr ""
 msgid "Recommended Action Tracking"
 msgstr "Ufuatiliaji wa Hatua Zinazopendekezwa"
 
+#: diagnoses/templates/diagnoses/case_detail.html:228
 msgid ""
 "Grounded guidance generation starts automatically. This page will update "
 "when it is ready."
@@ -2363,6 +2965,7 @@ msgstr ""
 "Uandaaji wa mwongozo unaotegemea vyanzo unaanza kiotomatiki. Ukurasa huu "
 "utasasishwa utakapokuwa tayari."
 
+#: diagnoses/templates/diagnoses/case_detail.html:244
 msgid ""
 "This is a photo reassessment of an earlier case. The original diagnosis and "
 "its history are preserved."
@@ -2370,21 +2973,27 @@ msgstr ""
 "Hii ni tathmini upya ya picha ya kesi ya awali. Utambuzi wa asili na "
 "historia yake vimehifadhiwa."
 
+#: diagnoses/templates/diagnoses/analyzing.html:127
 msgid "Retrieving evidence and preparing guidance..."
 msgstr "Inapata ushahidi na kuandaa mwongozo..."
 
 msgid "Update"
 msgstr "Sasisha"
 
+#: diagnoses/templates/diagnoses/case_detail.html:268
 msgid "Original assessment"
 msgstr "Tathmini ya awali"
 
+#: diagnoses/templates/diagnoses/case_detail.html:297
+#: expert_reviews/templates/expert_reviews/case_detail.html:37
 msgid "No follow-up observations yet."
-msgstr "Bado hakuna uchunguzi wa ufuatiliaji."
+msgstr "Bado hakuna maelezo ya ufuatiliaji wa zao."
 
+#: diagnoses/templates/diagnoses/_follow_up_form.html:16
 msgid "Save Follow-up"
 msgstr "Hifadhi Ufuatiliaji"
 
+#: diagnoses/templates/diagnoses/case_detail.html:284
 msgid "Symptoms-based guidance update, no new image classification"
 msgstr "Usasishaji wa mwongozo kwa dalili, hakuna uainishaji mpya wa picha"
 
@@ -2394,54 +3003,69 @@ msgstr "Uchunguzi wa Ufuatiliaji na Tathmini Upya"
 msgid "Add a follow-up"
 msgstr "Ongeza ufuatiliaji"
 
+#: diagnoses/templates/diagnoses/analyzing.html:126
 msgid "Building agricultural advisory"
 msgstr "Inaandaa ushauri wa kilimo"
 
 msgid "This advisory has no trackable actions."
 msgstr "Ushauri huu hauna hatua zinazoweza kufuatiliwa."
 
+#: diagnoses/templates/diagnoses/analyzing.html:138
 msgid "Unable to finish automatically"
 msgstr "Haikuweza kukamilika kiotomatiki"
 
 msgid "Advisory version"
 msgstr "Toleo la ushauri"
 
+#: diagnoses/templates/diagnoses/case_detail.html:444
 msgid "Preparing advisory."
 msgstr "Inaandaa ushauri."
 
+#: diagnoses/templates/diagnoses/_follow_up_observation.html:5
 msgid "Progress notes"
 msgstr "Maelezo ya maendeleo"
 
+#: diagnoses/templates/diagnoses/case_detail.html:284
 msgid "View reassessment"
 msgstr "Tazama tathmini upya"
 
+#: diagnoses/templates/diagnoses/analyzing.html:132
 msgid "Opening completed case"
 msgstr "Inafungua kesi iliyokamilika"
 
+#: diagnoses/templates/diagnoses/case_detail.html:291
 msgid "The new photograph will be classified."
 msgstr "Picha mpya itaainishwa."
 
+#: diagnoses/templates/diagnoses/case_detail.html:446
 msgid "Generating recommendations."
 msgstr "Inatengeneza mapendekezo."
 
+#: diagnoses/templates/diagnoses/analyzing.html:134
 msgid "Your advisory is ready"
 msgstr "Ushauri wako uko tayari"
 
+#: diagnoses/templates/diagnoses/case_detail.html:245
 msgid "View original case"
 msgstr "Tazama kesi ya awali"
 
+#: diagnoses/templates/diagnoses/case_detail.html:447
 msgid "Advisory unavailable. Retry available."
 msgstr "Ushauri haupatikani. Unaweza kujaribu tena."
 
+#: diagnoses/templates/diagnoses/case_detail.html:283
 msgid "Reassessment requested"
 msgstr "Tathmini upya imeombwa"
 
+#: diagnoses/templates/diagnoses/case_detail.html:268
 msgid "Photo reassessment"
 msgstr "Tathmini upya ya picha"
 
+#: diagnoses/templates/diagnoses/analyzing.html:119
 msgid "Classifying leaf health..."
 msgstr "Inaainisha afya ya jani..."
 
+#: diagnoses/templates/diagnoses/case_detail.html:291
 msgid ""
 "No photograph: guidance is updated from your observations; no new image "
 "classification."
@@ -2458,18 +3082,24 @@ msgstr "Hali ilibadilishwa"
 msgid "Notes (optional)"
 msgstr "Maelezo (si lazima)"
 
+#: diagnoses/templates/diagnoses/case_detail.html:445
 msgid "Retrieving agricultural evidence."
 msgstr "Inapata ushahidi wa kilimo."
 
+#: diagnoses/templates/diagnoses/analyzing.html:135
 msgid "Diagnosis complete; advisory needs attention"
 msgstr "Utambuzi umekamilika; ushauri unahitaji uangalizi"
 
+#: diagnoses/templates/diagnoses/_follow_up_observation.html:8
 msgid "Follow-up photograph"
 msgstr "Picha ya ufuatiliaji"
 
+#: diagnoses/templates/diagnoses/case_detail.html:287
+#: diagnoses/templates/diagnoses/case_detail.html:290
 msgid "Request Reassessment"
 msgstr "Omba Tathmini Upya"
 
+#: diagnoses/templates/diagnoses/case_detail.html:264
 msgid "Assessments"
 msgstr "Tathmini"
 
@@ -2480,15 +3110,19 @@ msgstr ""
 "Fuatilia unachofanya kwa toleo la ushauri %(version)s. Ni wewe pekee "
 "unayeweza kubadilisha hali hizi."
 
+#: advisory/views.py:66
 msgid "Action updated."
 msgstr "Hatua imesasishwa."
 
+#: advisory/views.py:68
 msgid "The action could not be updated."
 msgstr "Hatua haikuweza kusasishwa."
 
+#: diagnoses/views.py:313
 msgid "Follow-up observation saved."
-msgstr "Uchunguzi wa ufuatiliaji umehifadhiwa."
+msgstr "Taarifa ya ufuatiliaji imehifadhiwa."
 
+#: diagnoses/views.py:328
 msgid ""
 "Reassessment requested. Updated guidance will appear on this page when "
 "ready."
@@ -2496,15 +3130,18 @@ msgstr ""
 "Tathmini upya imeombwa. Mwongozo uliosasishwa utaonekana kwenye ukurasa huu "
 "ukiwa tayari."
 
+#: diagnoses/forms.py:144
 msgid "The observation time cannot be in the future."
 msgstr "Muda wa uchunguzi hauwezi kuwa wa baadaye."
 
+#: diagnoses/forms.py:150
 msgid "Add symptoms, a photograph, notes, or actions taken."
 msgstr "Ongeza dalili, picha, maelezo, au hatua zilizochukuliwa."
 
 msgid "Device location"
 msgstr "Mahali pa kifaa"
 
+#: diagnoses/templates/diagnoses/dashboard.html:202
 msgid "Refresh"
 msgstr "Onyesha upya"
 
@@ -2520,20 +3157,25 @@ msgstr "Chanzo cha mahali"
 msgid "No forecast is available."
 msgstr "Hakuna utabiri unaopatikana."
 
+#: diagnoses/templates/diagnoses/dashboard.html:206
+#: diagnoses/templates/diagnoses/dashboard.html:246
 msgid "Loading weather..."
 msgstr "Inapakia hali ya hewa..."
 
 msgid "No earlier observation is available to show."
 msgstr "Hakuna uchunguzi wa awali wa kuonyesha."
 
+#: diagnoses/templates/diagnoses/dashboard.html:247
 msgid "Weather could not be loaded. Check your connection and try again."
 msgstr ""
 "Hali ya hewa haikuweza kupakiwa. Angalia muunganisho wako kisha ujaribu "
 "tena."
 
+#: weather/templates/weather/search.html:16
 msgid "Your browser will ask for permission only after you press this button."
 msgstr "Kivinjari chako kitaomba ruhusa tu baada ya kubonyeza kitufe hiki."
 
+#: diagnoses/templates/diagnoses/case_detail.html:88
 msgid "Weather observation history"
 msgstr "Historia ya uchunguzi wa hali ya hewa"
 
@@ -2543,12 +3185,14 @@ msgstr "Wasifu wa shamba (mahali pa takriban ngazi ya mji)"
 msgid "Change location"
 msgstr "Badilisha mahali"
 
+#: weather/templates/weather/search.html:15
 msgid "Use my current location"
 msgstr "Tumia mahali nilipo sasa"
 
 msgid "Try again"
 msgstr "Jaribu tena"
 
+#: weather/templates/weather/widget.html:36
 msgid "Last successful update"
 msgstr "Sasisho la mwisho lililofanikiwa"
 
@@ -2559,6 +3203,7 @@ msgid ""
 "This browser does not support device location. Search for a town instead."
 msgstr "Kivinjari hiki hakitumii mahali pa kifaa. Tafuta mji badala yake."
 
+#: weather/templates/weather/search.html:7
 msgid ""
 "No farm location is saved on your profile. Search for a town or use your "
 "device location to see local weather."
@@ -2573,6 +3218,7 @@ msgstr ""
 "Inaonyesha uchunguzi wa mwisho uliofanikiwa. Hali ya hewa ya sasa haikuweza "
 "kusasishwa, kwa hivyo thamani hizi zinaweza kuwa zimepitwa na wakati."
 
+#: diagnoses/templates/diagnoses/case_detail.html:84
 msgid ""
 "Latest saved observation was taken %(age)s ago. Weather is shown only from "
 "observations recorded for this case; it is not refreshed automatically and "
@@ -2589,116 +3235,165 @@ msgstr "Ushahidi wa mfano wa kielimu, haujahakikiwa kitaalamu"
 msgid "educational prototype"
 msgstr "mfano wa kielimu"
 
+#: advisory/templates/advisory/library.html:52
 msgid "Educational prototype, not professionally verified"
 msgstr "Mfano wa kielimu, haujahakikiwa kitaalamu"
+
+#: advisory/views.py:38
 msgid "Advisory generation is only available for completed cases."
 msgstr "Uundaji wa ushauri unapatikana tu kwa kesi zilizokamilika."
 
+#: advisory/views.py:51
 msgid "Agricultural advisory generation has been queued."
 msgstr "Uundaji wa ushauri wa kilimo umewekwa kwenye foleni."
 
-msgid "The advisory could not be generated in the selected language. Please retry."
-msgstr "Ushauri haukuweza kuundwa katika lugha iliyochaguliwa. Tafadhali jaribu tena."
+#: advisory/workflow.py:245
+msgid ""
+"The advisory could not be generated in the selected language. Please retry."
+msgstr ""
+"Ushauri haukuweza kuundwa katika lugha iliyochaguliwa. Tafadhali jaribu "
+"tena."
 
-msgid "Approved agricultural evidence is currently unavailable. Please retry later."
-msgstr "Ushahidi wa kilimo ulioidhinishwa haupatikani kwa sasa. Tafadhali jaribu baadaye."
+#: advisory/workflow.py:249
+msgid ""
+"Approved agricultural evidence is currently unavailable. Please retry later."
+msgstr ""
+"Ushahidi wa kilimo ulioidhinishwa haupatikani kwa sasa. Tafadhali jaribu "
+"baadaye."
 
+#: expert_reviews/services.py:31
 msgid "Sign in to FarmSra AI"
 msgstr "Ingia kwenye FarmSra AI"
 
-msgid "Understand Your <br><span style=\"color: var(--brand); font-style: italic;\">Crop's Health</span>"
-msgstr "Elewa <br><span style=\"color: var(--brand); font-style: italic;\">Afya ya Zao Lako</span>"
+#: users/templates/users/welcome.html:13
+msgid ""
+"Understand Your <br><span style=\"color: var(--brand); font-style: "
+"italic;\">Crop's Health</span>"
+msgstr ""
+"Elewa <br><span style=\"color: var(--brand); font-style: italic;\">Afya ya "
+"Zao Lako</span>"
 
+#: users/templates/users/welcome.html:46
 msgid "Tomato · Potato · Maize"
 msgstr "Nyanya · Viazi · Mahindi"
 
+#: diagnoses/templates/diagnoses/dashboard.html:77
 msgid "East Africa"
 msgstr "Afrika Mashariki"
 
+#: weather/services.py:168
 msgid "Clear sky"
 msgstr "Anga safi"
 
+#: weather/services.py:168
 msgid "Mainly clear"
 msgstr "Anga safi kwa kiasi kikubwa"
 
+#: weather/services.py:168
 msgid "Partly cloudy"
 msgstr "Mawingu kiasi"
 
+#: weather/services.py:168
 msgid "Overcast"
 msgstr "Mawingu mazito"
 
+#: weather/services.py:169
 msgid "Fog"
 msgstr "Ukungu"
 
+#: weather/services.py:169
 msgid "Depositing rime fog"
 msgstr "Ukungu unaogandisha"
 
+#: weather/services.py:170
 msgid "Light drizzle"
 msgstr "Manyunyu mepesi"
 
+#: weather/services.py:170
 msgid "Moderate drizzle"
 msgstr "Manyunyu ya wastani"
 
+#: weather/services.py:170
 msgid "Dense drizzle"
 msgstr "Manyunyu mazito"
 
+#: weather/services.py:171
 msgid "Light freezing drizzle"
 msgstr "Manyunyu mepesi yanayoganda"
 
+#: weather/services.py:171
 msgid "Dense freezing drizzle"
 msgstr "Manyunyu mazito yanayoganda"
 
+#: weather/services.py:172
 msgid "Slight rain"
 msgstr "Mvua ndogo"
 
+#: weather/services.py:172
 msgid "Moderate rain"
 msgstr "Mvua ya wastani"
 
+#: weather/services.py:172
 msgid "Heavy rain"
 msgstr "Mvua kubwa"
 
+#: weather/services.py:173
 msgid "Light freezing rain"
 msgstr "Mvua nyepesi inayoganda"
 
+#: weather/services.py:173
 msgid "Heavy freezing rain"
 msgstr "Mvua kubwa inayoganda"
 
+#: weather/services.py:174
 msgid "Slight snow"
 msgstr "Theluji kidogo"
 
+#: weather/services.py:174
 msgid "Moderate snow"
 msgstr "Theluji ya wastani"
 
+#: weather/services.py:174
 msgid "Heavy snow"
 msgstr "Theluji nyingi"
 
+#: weather/services.py:175
 msgid "Snow grains"
 msgstr "Chembe za theluji"
 
+#: weather/services.py:176
 msgid "Slight rain showers"
 msgstr "Manyunyu madogo ya mvua"
 
+#: weather/services.py:176
 msgid "Moderate rain showers"
 msgstr "Manyunyu ya mvua ya wastani"
 
+#: weather/services.py:176
 msgid "Violent rain showers"
 msgstr "Manyunyu makali ya mvua"
 
+#: weather/services.py:177
 msgid "Slight snow showers"
 msgstr "Manyunyu madogo ya theluji"
 
+#: weather/services.py:177
 msgid "Heavy snow showers"
 msgstr "Manyunyu makubwa ya theluji"
 
+#: weather/services.py:178
 msgid "Thunderstorm"
 msgstr "Mvua ya radi"
 
+#: weather/services.py:179
 msgid "Thunderstorm with slight hail"
 msgstr "Mvua ya radi yenye mvua ndogo ya mawe"
 
+#: weather/services.py:179
 msgid "Thunderstorm with heavy hail"
 msgstr "Mvua ya radi yenye mvua kubwa ya mawe"
 
+#: weather/services.py:201 weather/services.py:209
 msgid "Unknown"
 msgstr "Haijulikani"
 
@@ -2717,8 +3412,10 @@ msgstr "Ombi lako la ukaguzi wa mtaalamu limekabidhiwa."
 msgid "FarmSra AI referral awaiting assignment"
 msgstr "Rufaa ya FarmSra AI inasubiri kukabidhiwa"
 
-msgid "A farmer requested any available expert. Sign in to assign the request."
-msgstr "Mkulima ameomba mtaalamu yeyote anayepatikana. Ingia ili kukabidhi ombi."
+msgid ""
+"A farmer requested any available expert. Sign in to assign the request."
+msgstr ""
+"Mkulima ameomba mtaalamu yeyote anayepatikana. Ingia ili kukabidhi ombi."
 
 msgid "New FarmSra AI message"
 msgstr "Ujumbe mpya wa FarmSra AI"
@@ -2731,9 +3428,11 @@ msgstr "Ukaguzi wa mtaalamu wa FarmSra AI umewasilishwa"
 
 msgid "An expert has submitted a review for your crop-health case."
 msgstr "Mtaalamu amewasilisha ukaguzi wa kesi yako ya afya ya zao."
+
 msgid "Keep the information farmers use when choosing an expert up to date."
 msgstr "Sasisha taarifa ambazo wakulima hutumia wanapochagua mtaalamu."
 
+#: expert_reviews/forms.py:67
 msgid "Professional description"
 msgstr "Maelezo ya kitaaluma"
 
@@ -2743,34 +3442,2263 @@ msgstr "Orodhesha kaunti, mikoa, kanda au wilaya unazohudumia."
 msgid "Only an authorized administrator can change verification."
 msgstr "Msimamizi aliyeidhinishwa pekee anaweza kubadilisha uthibitishaji."
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:33
 msgid "Case History Shared by Consent"
 msgstr "Historia ya Kesi Iliyoshirikiwa kwa Idhini"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:39
 msgid "Assessments and reassessments"
 msgstr "Tathmini na tathmini mpya"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:44
 msgid "Advisory history"
 msgstr "Historia ya ushauri"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:47
 msgid "No advisory history is available."
 msgstr "Hakuna historia ya ushauri inayopatikana."
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:49
 msgid "Recommendation action progress"
 msgstr "Maendeleo ya utekelezaji wa mapendekezo"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:52
 msgid "No recommendation actions are being tracked."
 msgstr "Hakuna hatua za mapendekezo zinazofuatiliwa."
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:57
 msgid "No weather observations are available."
 msgstr "Hakuna uchunguzi wa hali ya hewa unaopatikana."
-msgid "Follow-up observations"
-msgstr "Uchunguzi wa ufuatiliaji"
 
+#: expert_reviews/templates/expert_reviews/case_detail.html:34
+msgid "Follow-up observations"
+msgstr "Maelezo ya ufuatiliaji wa zao"
+
+#: expert_reviews/templates/expert_reviews/case_detail.html:54
 msgid "Weather observations"
 msgstr "Uchunguzi wa hali ya hewa"
 
+#: diagnoses/templates/diagnoses/experts.html:42 expert_reviews/forms.py:69
 msgid "Service areas"
 msgstr "Maeneo ya huduma"
 
+#: expert_reviews/forms.py:67
 msgid "Specialization"
 msgstr "Utaalamu"
+
+#. Registered-location weather interface
+#: weather/templates/weather/widget.html:19
+#: weather/templates/weather/widget.html:3
+msgid "Weather location"
+msgstr "Mahali pa hali ya hewa"
+
+#. Registered-location weather interface
+msgid "Registered farm fallback"
+msgstr "Eneo mbadala la shamba lililosajiliwa"
+
+#. Registered-location weather interface
+#: crops/forms.py:10 crops/forms.py:22 crops/templates/crops/crop_list.html:20
+#: crops/templates/crops/crop_list.html:9
+#: crops/templates/crops/farm_list.html:7 weather/models.py:51
+#: weather/templates/weather/location_picker.html:10
+#: weather/templates/weather/widget.html:6
+msgid "Registered farm"
+msgstr "Shamba lililosajiliwa"
+
+#. Registered-location weather interface
+#: diagnoses/templates/diagnoses/case_detail.html:74
+#: weather/templates/weather/case_summary.html:8
+#: weather/templates/weather/widget.html:18
+msgid "Registered farm fallback (approximate town-level weather)."
+msgstr ""
+"Eneo mbadala la shamba lililosajiliwa (hali ya hewa ya makadirio ya mji)."
+
+#. Registered-location weather interface
+#: weather/templates/weather/widget.html:25
+msgid "Current conditions"
+msgstr "Hali ya sasa"
+
+#. Registered-location weather interface
+#: weather/templates/weather/widget.html:52
+msgid ""
+"Weather is currently unavailable for this registered location. Try again "
+"later."
+msgstr ""
+"Hali ya hewa haipatikani kwa eneo hili lililosajiliwa kwa sasa. Jaribu tena "
+"baadaye."
+
+#. Registered-location weather interface
+#: weather/templates/weather/case_summary.html:13
+#: weather/templates/weather/widget.html:54
+msgid "Weather can influence disease risk but cannot confirm a disease."
+msgstr ""
+"Hali ya hewa inaweza kuathiri hatari ya ugonjwa lakini haiwezi kuthibitisha "
+"ugonjwa."
+
+#. Registered-location weather interface
+#: weather/templates/weather/case_summary.html:11
+msgid "Saved observation; this is not a live weather update."
+msgstr ""
+"Taarifa iliyohifadhiwa; hii si hali ya hewa inayosasishwa moja kwa moja."
+
+#. Registered-location weather interface
+#: weather/services.py:472
+msgid "Register a crop growing location or a farm town to view weather."
+msgstr "Sajili eneo la kukuza zao au mji wa shamba ili kuona hali ya hewa."
+
+#. Registered-location weather interface
+#: diagnoses/templates/diagnoses/case_detail.html:105
+msgid ""
+"Weather uses the registered crop location, or the registered farm town when "
+"the crop location is missing."
+msgstr ""
+"Hali ya hewa hutumia eneo la zao lililosajiliwa, au mji wa shamba "
+"uliosajiliwa ikiwa eneo la zao halipo."
+
+#. Weather access validation
+#: weather/views.py:70
+msgid "Invalid registered crop."
+msgstr "Zao lililosajiliwa si halali."
+
+#. Weather access validation
+#: weather/views.py:127 weather/views.py:32
+msgid "Only farmers can access weather."
+msgstr "Wakulima pekee wanaweza kuona hali ya hewa."
+
+#. Weather access validation
+#: weather/views.py:198
+msgid "Only the case owner can capture weather."
+msgstr "Mmiliki wa kisa pekee anaweza kuhifadhi hali ya hewa."
+
+#. Registered farm coordinates
+#: weather/geocoding.py:140 weather/services.py:294
+msgid ""
+"Geocoding service is temporarily unavailable. Your registered location has "
+"been kept. Select your farm on the map or try again later."
+msgstr ""
+"Huduma ya kutafuta eneo haipatikani kwa sasa. Eneo lako limehifadhiwa. "
+"Chagua shamba kwenye ramani au jaribu tena baadaye."
+
+#. Registered farm coordinates
+#: weather/geocoding.py:141 weather/geocoding.py:149 weather/geocoding.py:152
+#: weather/geocoding.py:154
+msgid ""
+"The address could not be resolved precisely. Select your farm on the map."
+msgstr "Anwani haikupatikana kwa usahihi. Chagua shamba lako kwenye ramani."
+
+#. Registered farm coordinates
+#: crops/templates/crops/crop_detail.html:6
+#: users/templates/users/settings_location.html:39
+#: weather/templates/weather/location_picker.html:9
+#: weather/templates/weather/widget.html:16
+msgid "Select farm coordinates on map"
+msgstr "Chagua viwianishi vya shamba kwenye ramani"
+
+#. Registered farm coordinates
+#: diagnoses/templates/diagnoses/case_detail.html:65
+msgid ""
+"Approximate locality weather; the exact farm has not been confirmed. Select "
+"your farm on the map."
+msgstr ""
+"Hali ya hewa ya makadirio ya eneo; mahali halisi pa shamba bado "
+"hapajathibitishwa. Chagua shamba kwenye ramani."
+
+#. Registered farm coordinates
+#: weather/templates/weather/widget.html:21
+msgid "Using farmer-confirmed farm coordinates."
+msgstr "Tunatumia viwianishi vya shamba vilivyothibitishwa na mkulima."
+
+#. Registered farm coordinates
+#: weather/location_forms.py:21 weather/views.py:111
+msgid "I confirm this pin marks my registered farm or crop growing location."
+msgstr ""
+"Ninathibitisha kuwa alama hii inaonyesha shamba langu au eneo la kukuza zao."
+
+#. Registered farm coordinates
+#: weather/views.py:160
+msgid "Farm coordinates saved. Weather will use this confirmed location."
+msgstr ""
+"Viwianishi vimehifadhiwa. Hali ya hewa itatumia eneo hili lililothibitishwa."
+
+#. Registered farm coordinates
+#: weather/templates/weather/location_picker.html:12
+msgid ""
+"Move and zoom the map, then click your actual farm. The map center is only a"
+" starting area, not a saved farm location. You can also enter coordinates "
+"manually."
+msgstr ""
+"Sogeza na kukuza ramani, kisha bonyeza mahali halisi pa shamba. Kitovu ni "
+"eneo la kuanzia tu, si shamba lililohifadhiwa. Unaweza pia kuandika "
+"viwianishi."
+
+#. Registered farm coordinates
+msgid "If the map cannot load, enter your farm coordinates below."
+msgstr "Ramani isipofunguka, ingiza viwianishi vya shamba hapa chini."
+
+#. Registered farm coordinates
+#: weather/templates/weather/location_picker.html:25
+msgid "Save farm coordinates"
+msgstr "Hifadhi viwianishi vya shamba"
+
+#. Registered farm coordinates
+#: weather/templates/weather/location_picker.html:28
+msgid ""
+"Address search uses Open-Meteo and Photon / OpenStreetMap. Nearby landmarks "
+"are not treated as your farm."
+msgstr ""
+"Utafutaji hutumia Open-Meteo na Photon / OpenStreetMap. Alama za karibu "
+"hazichukuliwi kuwa shamba lako."
+
+#. Registered farm coordinates
+#: weather/location_forms.py:19 weather/views.py:109
+msgid "Latitude"
+msgstr "Latitudo"
+
+#. Registered farm coordinates
+#: weather/location_forms.py:20 weather/views.py:110
+msgid "Longitude"
+msgstr "Longitudo"
+
+#. Registered farm coordinates
+#: weather/services.py:512
+msgid "The address changed while resolving it. Please try again."
+msgstr "Anwani imebadilika. Tafadhali jaribu tena."
+
+#. Registered farm coordinates
+#: weather/templates/weather/widget.html:22
+msgid "Weather coordinates"
+msgstr "Viwianishi vya hali ya hewa"
+
+#. Structured farm registration
+msgid ""
+"Administrative data: GeoNames / geoBoundaries and their credited sources. "
+"Dataset years are shown with the options; missing areas may be selected on "
+"the map."
+msgstr ""
+"Data za maeneo: GeoNames / geoBoundaries na vyanzo vyao. Miaka ya data "
+"inaonyeshwa; maeneo yasiyopatikana yanaweza kuchaguliwa kwenye ramani."
+
+#. Structured farm registration
+msgid "Administrative level"
+msgstr "Ngazi ya utawala"
+
+#. Structured farm registration
+#: crops/templates/crops/archive_confirm.html:10
+#: crops/templates/crops/crop_form.html:11
+#: crops/templates/crops/crop_restore_confirm.html:4
+#: crops/templates/crops/farm_delete_confirm.html:6
+#: crops/templates/crops/farm_form.html:10
+msgid "Cancel"
+msgstr "Ghairi"
+
+#. Structured farm registration
+#: weather/location_forms.py:81
+msgid ""
+"Confirm the actual farm pin before saving. Missing detailed areas may be "
+"skipped."
+msgstr ""
+"Thibitisha alama ya shamba kabla ya kuhifadhi. Ngazi za eneo zisizopatikana "
+"zinaweza kurukwa."
+
+#. Structured farm registration
+msgid "Confirm the selected farm pin before assigning crops to it."
+msgstr "Thibitisha alama ya shamba kabla ya kuhusisha mazao nalo."
+
+#. Structured farm registration
+#: weather/views.py:215 weather/views.py:83
+msgid ""
+"Confirm this farm's actual map pin before requesting farm-specific weather."
+msgstr ""
+"Thibitisha mahali halisi pa shamba kwenye ramani kabla ya kuomba hali yake "
+"ya hewa."
+
+#. Structured farm registration
+#: weather/geography_views.py:23
+#: weather/templates/weather/admin_location_fields.html:4
+#: weather/templates/weather/location_fields.html:3
+msgid "County"
+msgstr "Kaunti"
+
+#. Structured farm registration
+#: weather/geography_views.py:23
+#: weather/templates/weather/admin_location_fields.html:4
+#: weather/templates/weather/location_fields.html:3
+msgid "Region"
+msgstr "Mkoa"
+
+#. Structured farm registration
+#: weather/geography_views.py:23
+#: weather/templates/weather/admin_location_fields.html:4
+#: weather/templates/weather/location_fields.html:3
+msgid "Zone"
+msgstr "Kanda"
+
+#. Structured farm registration
+#: weather/geography_views.py:25
+#: weather/templates/weather/admin_location_fields.html:4
+#: weather/templates/weather/location_fields.html:3
+msgid "Subcounty"
+msgstr "Kaunti ndogo"
+
+#. Structured farm registration
+#: weather/geography_views.py:24
+#: weather/templates/weather/admin_location_fields.html:5
+#: weather/templates/weather/location_fields.html:4
+msgid "Ward"
+msgstr "Kata"
+
+#. Structured farm registration
+#: weather/geography_views.py:24
+#: weather/templates/weather/admin_location_fields.html:5
+#: weather/templates/weather/location_fields.html:4
+msgid "Woreda"
+msgstr "Wilaya"
+
+#. Structured farm registration
+#: weather/templates/weather/location_fields.html:11
+msgid "Detailed geography is unavailable here. Confirm the farm on the map."
+msgstr ""
+"Data za kina za eneo hazipatikani hapa. Thibitisha shamba kwenye ramani."
+
+#. Structured farm registration
+#: crops/templates/crops/crop_list.html:24
+msgid "Edit"
+msgstr "Hariri"
+
+#. Structured farm registration
+#: crops/templates/crops/farm_form.html:6
+#: weather/templates/weather/location_fields.html:16
+msgid "Farm name"
+msgstr "Jina la shamba"
+
+#. Structured farm registration
+#: crops/forms.py:64
+msgid "Farm name is required."
+msgstr "Jina la shamba linahitajika."
+
+#. Structured farm registration
+#: weather/geography_views.py:154
+msgid ""
+"Geocoding service is temporarily unavailable. Use the map or enter "
+"coordinates."
+msgstr ""
+"Huduma ya kutafuta eneo haipatikani kwa sasa. Tumia ramani au ingiza "
+"viwianishi."
+
+#. Structured farm registration
+#: weather/geography_views.py:69
+msgid "Invalid administrative parent."
+msgstr "Eneo kuu la utawala si halali."
+
+#. Structured farm registration
+#: weather/views.py:57
+msgid "Invalid location selection."
+msgstr "Chaguo la eneo si halali."
+
+#. Structured farm registration
+msgid ""
+"Legacy registration: review its location and confirm the actual farm pin."
+msgstr "Usajili wa zamani: kagua eneo na uthibitishe mahali halisi pa shamba."
+
+#. Structured farm registration
+#: weather/templates/weather/location_fields.html:12
+msgid ""
+"Location options could not be loaded. Use the map or enter coordinates."
+msgstr "Chaguo za eneo hazikupatikana. Tumia ramani au ingiza viwianishi."
+
+#. Structured farm registration
+#: crops/templates/crops/farm_list.html:13
+msgid "No registered farms yet."
+msgstr "Hakuna mashamba yaliyosajiliwa bado."
+
+#. Structured farm registration
+msgid "Register another farm"
+msgstr "Sajili shamba lingine"
+
+#. Structured farm registration
+#: weather/templates/weather/location_fields.html:22
+msgid "Search a named locality or road"
+msgstr "Tafuta eneo au barabara kwa jina"
+
+#. Structured farm registration
+msgid "Search country"
+msgstr "Tafuta nchi"
+
+#. Structured farm registration
+#: weather/geography_views.py:155
+#: weather/templates/weather/location_fields.html:26
+msgid "Search results only center the map. Confirm your actual farm pin."
+msgstr ""
+"Matokeo ya utafutaji yanaelekeza ramani tu. Thibitisha alama halisi ya "
+"shamba lako."
+
+#. Structured farm registration
+#: weather/templates/weather/admin_location_fields.html:6
+#: weather/templates/weather/location_fields.html:6
+msgid "Select an area"
+msgstr "Chagua eneo"
+
+#. Structured farm registration
+#: weather/admin_forms.py:16 weather/location_forms.py:16
+#: weather/location_forms.py:72
+msgid "Select country"
+msgstr "Chagua nchi"
+
+#. Structured farm registration
+#: weather/geography_views.py:115
+msgid "Select country and enter at least three search characters."
+msgstr "Chagua nchi na uandike angalau herufi tatu za kutafuta."
+
+#. Structured farm registration
+#: weather/location_forms.py:68 weather/services.py:448
+#: weather/services.py:451 weather/services.py:453 weather/services.py:463
+#: weather/views.py:46 weather/views.py:65
+msgid "Select one of your registered farms."
+msgstr "Chagua shamba lako lililosajiliwa."
+
+#. Structured farm registration
+#: diagnoses/forms.py:65
+msgid "Select the crop growing location"
+msgstr "Chagua eneo la kukuza zao"
+
+#. Structured farm registration
+#: weather/admin_forms.py:36 weather/location_forms.py:76
+#: weather/location_forms.py:78
+msgid "The administrative area does not belong to the selected country."
+msgstr "Eneo la utawala si la nchi iliyochaguliwa."
+
+#. Structured farm registration
+#: weather/location_forms.py:88 weather/views.py:151
+msgid ""
+"The pin is outside the selected administrative area. Correct the selection "
+"or select a less detailed area."
+msgstr ""
+"Alama iko nje ya eneo lililochaguliwa. Sahihisha chaguo au chagua eneo kubwa"
+" zaidi."
+
+#. Structured farm registration
+#: diagnoses/forms.py:66
+msgid ""
+"With multiple farms, a diagnosis must identify its registered crop location."
+msgstr ""
+"Ukiwa na mashamba mengi, uchunguzi lazima ubainishe eneo la zao "
+"lililosajiliwa."
+
+#. Structured farm registration
+msgid "Your farms"
+msgstr "Mashamba yako"
+
+#. Structured farm registration
+#: weather/templates/weather/location_fields.html:13
+msgid ""
+"Your previous location is preserved. Review the administrative selectors and"
+" confirm a farm pin to correct this legacy registration."
+msgstr ""
+"Eneo lako la awali limehifadhiwa. Kagua chaguo za utawala na uthibitishe "
+"alama ya shamba kusahihisha usajili wa zamani."
+
+#. Structured farm registration
+#: weather/templates/weather/widget.html:17
+msgid "Manage farms"
+msgstr "Simamia mashamba"
+
+#. Structured farm registration
+#: weather/templates/weather/widget.html:13
+msgid "Registered farm profile"
+msgstr "Wasifu wa shamba lililosajiliwa"
+
+#. Structured farm registration
+#: crops/models.py:35
+msgid "Own growing location"
+msgstr "Eneo lake la kukuza zao"
+
+#. Structured farm registration
+#: crops/models.py:35
+msgid "Farm location"
+msgstr "Eneo la shamba"
+
+#. Structured farm registration
+msgid "Crop growing location"
+msgstr "Eneo la kukuza zao"
+
+#. Structured farm registration
+#: weather/admin_forms.py:34 weather/location_forms.py:74
+msgid ""
+"Country data is unavailable. Please ask the administrator to import the "
+"geography dataset."
+msgstr "Data za nchi hazipatikani. Omba msimamizi kuingiza data za maeneo."
+
+#. Structured farm registration
+#: weather/geography_views.py:155
+msgid "No verified matches in the selected area. Select your farm on the map."
+msgstr ""
+"Hakuna eneo lililothibitishwa ndani ya eneo lililochaguliwa. Chagua shamba "
+"kwenye ramani."
+
+#. Structured farm registration
+#: weather/templates/weather/location_fields.html:15
+msgid "Previous recorded location"
+msgstr "Eneo lililorekodiwa awali"
+
+#. Structured farm registration
+#: weather/templates/weather/admin_location_fields.html:5
+#: weather/templates/weather/location_fields.html:5
+msgid "District"
+msgstr "Wilaya"
+
+#. Structured farm registration
+#: diagnoses/templates/diagnoses/guidance.html:25
+msgid "Uploaded crop leaf"
+msgstr "Jani la zao lililopakiwa"
+
+#. Structured farm registration
+#: diagnoses/templates/diagnoses/case_detail.html:64
+#: weather/templates/weather/case_summary.html:5
+msgid ""
+"Saved weather belongs to an earlier farm coordinate. Capture current weather"
+" for the confirmed crop location."
+msgstr ""
+"Hali ya hewa iliyohifadhiwa ni ya viwianishi vya awali. Tafuta hali ya sasa "
+"kwa eneo la zao lililothibitishwa."
+
+#: crops/templates/crops/farm_list.html:3 templates/base.html:39
+#: users/templates/users/settings_base.html:16
+msgid "My Farms"
+msgstr "Mashamba Yangu"
+
+#: weather/geography_views.py:24
+#: weather/templates/weather/admin_location_fields.html:5
+#: weather/templates/weather/location_fields.html:4
+msgid "Kebele"
+msgstr "Kebele"
+
+#: weather/templates/weather/admin_location_fields.html:5
+#: weather/templates/weather/location_fields.html:4
+msgid "Locality / Village"
+msgstr "Eneo / Kijiji"
+
+#: weather/templates/weather/admin_location_fields.html:5
+#: weather/templates/weather/location_fields.html:4
+msgid "Area"
+msgstr "Eneo"
+
+#: users/forms.py:162 users/forms.py:53
+msgid "Preferred language"
+msgstr "Lugha unayopendelea"
+
+#: crops/forms.py:10
+msgid "Crop name"
+msgstr "Jina la zao"
+
+#: crops/forms.py:10 crops/templates/crops/crop_detail.html:16
+#: crops/templates/crops/crop_list.html:10
+msgid "Species"
+msgstr "Aina ya zao"
+
+#: crops/forms.py:10 crops/templates/crops/crop_list.html:19
+msgid "Planting date"
+msgstr "Tarehe ya kupanda"
+
+#: crops/templates/crops/crop_form.html:5
+msgid "Edit crop"
+msgstr "Hariri zao"
+
+#: crops/templates/crops/crop_form.html:9
+msgid "Add a new farm"
+msgstr "Ongeza shamba jipya"
+
+msgid "Archive farm"
+msgstr "Ondoa shamba kwenye orodha hai"
+
+#: crops/templates/crops/crop_detail.html:10
+msgid "Archive crop"
+msgstr "Ondoa zao kwenye orodha hai"
+
+#: crops/templates/crops/archive_confirm.html:4
+msgid "Remove from active registrations?"
+msgstr "Ondoa kwenye usajili unaotumika?"
+
+#: crops/templates/crops/archive_confirm.html:9
+#: crops/templates/crops/farm_delete_confirm.html:6
+msgid "Confirm archive"
+msgstr "Thibitisha kuondoa kwenye orodha hai"
+
+#: crops/templates/crops/archive_confirm.html:6
+msgid ""
+"This archives the registration. Diagnosis history and recorded locations are"
+" preserved."
+msgstr ""
+"Usajili utahifadhiwa kwenye kumbukumbu. Historia ya uchunguzi na maeneo "
+"yaliyorekodiwa yatabaki."
+
+#: crops/templates/crops/archive_confirm.html:7
+msgid ""
+"Crops still assigned to this farm will also be archived. Reassign them first"
+" if they should remain active."
+msgstr ""
+"Mazao ya shamba hili pia yataondolewa kwenye orodha hai. Yahamishie shamba "
+"lingine kwanza ikiwa yanapaswa kubaki hai."
+
+#: users/templates/users/register.html:5
+msgid ""
+"Create your account, then add your farms and register crops under their "
+"growing sites."
+msgstr ""
+"Fungua akaunti, kisha ongeza mashamba yako na usajili mazao katika maeneo "
+"yanapokuzwa."
+
+#: crops/templates/crops/crop_form.html:10
+msgid ""
+"Your previous growing location is preserved. Select the registered farm for "
+"this crop before saving."
+msgstr ""
+"Eneo la awali la zao limehifadhiwa. Chagua shamba la zao hili kabla ya "
+"kuhifadhi."
+
+#: weather/templates/weather/admin_location_fields.html:14
+#: weather/templates/weather/location_fields.html:21
+msgid "Geographic data sources and currency"
+msgstr "Vyanzo na umri wa data za maeneo"
+
+msgid ""
+"GeoNames and geoBoundaries reference data may be historical or incomplete. "
+"Source years appear below each control. Missing areas can be located on the "
+"map."
+msgstr ""
+"Data za GeoNames na geoBoundaries zinaweza kuwa za zamani au pungufu. Miaka "
+"ya vyanzo inaonyeshwa chini ya chaguo. Maeneo yasiyopatikana yanaweza "
+"kutambuliwa kwenye ramani."
+
+#: weather/templates/weather/location_fields.html:28
+#: weather/templates/weather/location_picker.html:14
+msgid "Click the map to mark the farm, then confirm the pin."
+msgstr "Bofya ramani kuonyesha shamba, kisha thibitisha alama."
+
+#: weather/templates/weather/location_fields.html:28
+#: weather/templates/weather/location_picker.html:14
+msgid ""
+"Map tiles are unavailable. Try again later, or use your position while at "
+"the farm and confirm it."
+msgstr ""
+"Ramani haipatikani. Jaribu baadaye, au tumia mahali ulipo ukiwa shambani "
+"kisha uthibitishe."
+
+#: weather/templates/weather/location_fields.html:28
+#: weather/templates/weather/location_picker.html:14
+msgid "Check this position and confirm it only if you are at your farm."
+msgstr "Kagua mahali hapa na uthibitishe tu ikiwa uko shambani kwako."
+
+#: weather/templates/weather/location_fields.html:28
+#: weather/templates/weather/location_picker.html:14
+msgid ""
+"Position could not be obtained. Search a nearby locality or try the map "
+"again."
+msgstr ""
+"Mahali ulipo hapakupatikana. Tafuta eneo la karibu au ujaribu ramani tena."
+
+#: weather/templates/weather/location_fields.html:29
+#: weather/templates/weather/location_picker.html:15
+msgid "Use my position while at the farm"
+msgstr "Tumia mahali nilipo nikiwa shambani"
+
+#: weather/templates/weather/location_fields.html:30
+msgid "Advanced: enter coordinates"
+msgstr "Chaguo la juu: ingiza viwianishi"
+
+#: crops/templates/crops/crop_form.html:11
+msgid "Save"
+msgstr "Hifadhi"
+
+#: weather/templates/weather/location_fields.html:21
+msgid ""
+"Reference data may be historical or incomplete. Source years appear below "
+"each control. Missing areas can be located on the map."
+msgstr ""
+"Data za marejeo zinaweza kuwa za zamani au pungufu. Miaka ya vyanzo "
+"inaonyeshwa chini ya chaguo. Maeneo yasiyopatikana yanaweza kutambuliwa "
+"kwenye ramani."
+
+#: weather/templates/weather/admin_location_fields.html:6
+#: weather/templates/weather/location_fields.html:7
+msgid "Select a region"
+msgstr "Chagua mkoa"
+
+#: weather/templates/weather/admin_location_fields.html:6
+#: weather/templates/weather/location_fields.html:7
+msgid "Select a zone"
+msgstr "Chagua kanda"
+
+#: weather/templates/weather/admin_location_fields.html:7
+#: weather/templates/weather/location_fields.html:8
+msgid "Select a woreda"
+msgstr "Chagua wilaya"
+
+#: weather/templates/weather/admin_location_fields.html:7
+#: weather/templates/weather/location_fields.html:8
+msgid "Select a kebele"
+msgstr "Chagua kebele"
+
+#: weather/templates/weather/admin_location_fields.html:8
+#: weather/templates/weather/location_fields.html:9
+msgid "Select a county"
+msgstr "Chagua kaunti"
+
+#: weather/templates/weather/admin_location_fields.html:8
+#: weather/templates/weather/location_fields.html:9
+msgid "Select a subcounty"
+msgstr "Chagua kaunti ndogo"
+
+#: weather/templates/weather/admin_location_fields.html:8
+#: weather/templates/weather/location_fields.html:10
+msgid "Select a ward"
+msgstr "Chagua kata"
+
+#: weather/templates/weather/admin_location_fields.html:8
+#: weather/templates/weather/location_fields.html:10
+msgid "Select a locality"
+msgstr "Chagua eneo"
+
+#: crops/templates/crops/farm_form.html:9
+msgid "Save Farm"
+msgstr "Hifadhi Shamba"
+
+#: crops/templates/crops/farm_delete_confirm.html:3
+#: crops/templates/crops/farm_form.html:11
+#: crops/templates/crops/farm_list.html:12
+msgid "Delete Farm"
+msgstr "Futa Shamba"
+
+#: crops/templates/crops/farm_form.html:4
+msgid "Edit farm"
+msgstr "Hariri shamba"
+
+#: crops/templates/crops/farm_form.html:4
+#: crops/templates/crops/farm_list.html:3
+msgid "Add farm"
+msgstr "Ongeza shamba"
+
+#: crops/views.py:100
+msgid "Farm saved."
+msgstr "Shamba limehifadhiwa."
+
+#: crops/views.py:100
+msgid "Farm changes saved."
+msgstr "Mabadiliko ya shamba yamehifadhiwa."
+
+#: crops/views.py:157
+msgid "Farm deleted."
+msgstr "Shamba limefutwa."
+
+#: crops/views.py:154
+msgid "Farm archived to preserve its crops and diagnosis history."
+msgstr ""
+"Shamba limewekwa kwenye kumbukumbu ili kuhifadhi mazao na historia ya "
+"uchunguzi."
+
+#: crops/templates/crops/farm_delete_confirm.html:4
+msgid ""
+"This farm has crop records. It will be archived with its crops to preserve "
+"diagnosis history. Reassign crops first if they should remain active."
+msgstr ""
+"Shamba hili lina rekodi za mazao. Litawekwa kwenye kumbukumbu pamoja na "
+"mazao yake ili kuhifadhi historia ya uchunguzi. Hamisha mazao kwanza ikiwa "
+"yanapaswa kubaki hai."
+
+#: crops/templates/crops/farm_delete_confirm.html:5
+msgid "Delete this farm permanently? This action cannot be undone."
+msgstr "Ufute shamba hili kabisa? Hatua hii haiwezi kutenguliwa."
+
+#: crops/templates/crops/farm_delete_confirm.html:6
+msgid "Confirm deletion"
+msgstr "Thibitisha kufuta"
+
+#: weather/admin_forms.py:38
+msgid "Select a region or county. More detailed levels are optional."
+msgstr "Chagua mkoa au kaunti. Ngazi za kina zaidi si lazima."
+
+#: weather/geography_views.py:104
+#: weather/templates/weather/admin_location_fields.html:9
+msgid ""
+"No more detailed locations are available. You can save the current "
+"selection."
+msgstr "Hakuna maeneo ya kina zaidi. Unaweza kuhifadhi chaguo la sasa."
+
+#: weather/templates/weather/admin_location_fields.html:9
+msgid ""
+"Location options could not be loaded. Retry or save the current valid "
+"selection."
+msgstr ""
+"Chaguo za eneo hazikupatikana. Jaribu tena au hifadhi chaguo halali la sasa."
+
+#: weather/services.py:457
+msgid ""
+"Weather coordinates are unavailable for this administrative selection. "
+"Choose a valid location in My Farms."
+msgstr ""
+"Viwianishi vya hali ya hewa havipatikani kwa eneo hili. Chagua eneo halali "
+"katika Mashamba Yangu."
+
+#: weather/templates/weather/case_summary.html:7
+#: weather/templates/weather/widget.html:20
+msgid ""
+"Approximate weather for the selected administrative area; this is not an "
+"exact farm observation."
+msgstr ""
+"Hali ya hewa ya makadirio kwa eneo la utawala lililochaguliwa; si kipimo "
+"halisi cha shamba."
+
+#: crops/templates/crops/crop_list.html:6
+msgid "Manage crops under their registered farms."
+msgstr "Simamia mazao katika mashamba yaliyosajiliwa."
+
+#: crops/templates/crops/crop_list.html:30
+#: crops/templates/crops/crop_list.html:7
+#: crops/templates/crops/farm_list.html:11
+msgid "Add Crop"
+msgstr "Ongeza Zao"
+
+#: crops/templates/crops/crop_list.html:20
+#: crops/templates/crops/crop_list.html:9
+msgid "Farm"
+msgstr "Shamba"
+
+#: crops/templates/crops/crop_list.html:9
+msgid "All farms"
+msgstr "Mashamba yote"
+
+#: crops/templates/crops/crop_list.html:10
+msgid "All species"
+msgstr "Aina zote za mazao"
+
+#: crops/templates/crops/crop_list.html:11
+msgid "Registration status"
+msgstr "Hali ya usajili"
+
+#: crops/templates/crops/crop_list.html:11
+msgid "Active registrations"
+msgstr "Usajili unaotumika"
+
+#: crops/templates/crops/crop_list.html:11
+msgid "All registrations"
+msgstr "Usajili wote"
+
+#: crops/templates/crops/crop_list.html:11
+#: crops/templates/crops/crop_list.html:18
+#: crops/templates/crops/crop_list.html:20
+#: crops/templates/crops/crop_list.html:9
+#: crops/templates/crops/farm_list.html:8
+msgid "Archived"
+msgstr "Kwenye kumbukumbu"
+
+#: crops/templates/crops/crop_list.html:12
+#: crops/templates/crops/crop_list.html:30
+msgid "Clear filters"
+msgstr "Ondoa vichujio"
+
+#: crops/templates/crops/crop_list.html:14
+msgid "View archived crops"
+msgstr "Angalia mazao kwenye kumbukumbu"
+
+#: crops/templates/crops/crop_list.html:26
+#: crops/templates/crops/crop_restore_confirm.html:3
+#: crops/templates/crops/crop_restore_confirm.html:4
+msgid "Restore crop"
+msgstr "Rudisha zao"
+
+#: crops/templates/crops/crop_list.html:21
+msgid ""
+"Farm assignment needs correction. Edit this crop to select one of your "
+"farms."
+msgstr ""
+"Shamba la zao hili linahitaji kusahihishwa. Hariri zao ili kuchagua shamba "
+"lako."
+
+#: crops/templates/crops/crop_list.html:26
+msgid "Delete crop"
+msgstr "Ondoa zao"
+
+#: crops/templates/crops/crop_list.html:28
+msgid "No crops match these filters."
+msgstr "Hakuna mazao yanayolingana na vichujio hivi."
+
+#: crops/templates/crops/crop_list.html:29
+#: crops/templates/crops/farm_list.html:4
+msgid ""
+"A farm registration does not register crops automatically. Add each crop "
+"under its growing farm."
+msgstr ""
+"Kusajili shamba hakusajili mazao yenyewe. Ongeza kila zao katika shamba "
+"linapokuzwa."
+
+#: crops/templates/crops/farm_list.html:9
+msgid "Registered crops"
+msgstr "Mazao yaliyosajiliwa"
+
+#: crops/templates/crops/farm_list.html:10
+msgid "View Crops"
+msgstr "Angalia Mazao"
+
+#: crops/templates/crops/farm_list.html:12
+msgid "Edit Farm"
+msgstr "Hariri Shamba"
+
+#: crops/views.py:67
+msgid "Crop registered successfully."
+msgstr "Zao limesajiliwa."
+
+#: crops/views.py:83
+msgid "Crop changes saved."
+msgstr "Mabadiliko ya zao yamehifadhiwa."
+
+#: crops/views.py:125
+msgid "Crop archived. Diagnosis history is preserved."
+msgstr "Zao limewekwa kwenye kumbukumbu. Historia ya uchunguzi imehifadhiwa."
+
+#: crops/views.py:135
+msgid "Reassign this crop to an active farm before restoring it."
+msgstr "Hamishia zao hili kwenye shamba linalotumika kabla ya kulirudisha."
+
+#: crops/views.py:139
+msgid "Crop restored."
+msgstr "Zao limerudishwa."
+
+#: crops/views.py:44
+msgid "Select a valid crop species."
+msgstr "Chagua aina halali ya zao."
+
+#: crops/views.py:46
+msgid "Select a valid registration status."
+msgstr "Chagua hali halali ya usajili."
+
+#: crops/templates/crops/crop_list.html:14
+msgid "%(count)s archived crop is preserved."
+msgid_plural "%(count)s archived crops are preserved."
+msgstr[0] "Zao %(count)s kwenye kumbukumbu limehifadhiwa."
+msgstr[1] "Mazao %(count)s kwenye kumbukumbu yamehifadhiwa."
+
+#: users/templates/users/settings_base.html:6
+msgid "Expert Settings"
+msgstr "Mipangilio ya Mtaalamu"
+
+#: users/templates/users/settings_base.html:6
+msgid "Manage your account, language and notifications."
+msgstr "Simamia akaunti, lugha na arifa zako."
+
+#: users/templates/users/settings_base.html:10
+msgid "Settings navigation"
+msgstr "Sehemu za mipangilio"
+
+#: users/templates/users/settings_base.html:16
+msgid "Growing locations are managed in My Farms."
+msgstr "Maeneo ya kukuzia mazao yanasimamiwa katika Mashamba Yangu."
+
+#: expert_reviews/templates/expert_reviews/settings_account.html:4
+#: users/templates/users/settings_account.html:3
+msgid ""
+"Update your name and email address. Your role and access permissions are "
+"managed by an administrator."
+msgstr ""
+"Sasisha jina na barua pepe yako. Jukumu na ruhusa za ufikiaji husimamiwa na "
+"msimamizi."
+
+#: expert_reviews/templates/expert_reviews/settings_account.html:3
+#: users/templates/users/settings_account.html:4
+#: users/templates/users/settings_preferences.html:4
+msgid "Saving changes…"
+msgstr "Inahifadhi mabadiliko…"
+
+#: users/views.py:101
+msgid "Account changes saved."
+msgstr "Mabadiliko ya akaunti yamehifadhiwa."
+
+#: users/views.py:130
+msgid "Preferences saved."
+msgstr "Mapendeleo yamehifadhiwa."
+
+#: expert_reviews/views.py:366
+msgid "Account and professional profile saved."
+msgstr "Akaunti na wasifu wa kitaalamu vimehifadhiwa."
+
+#: users/templates/users/settings_preferences.html:3
+msgid "Choose the language used throughout your workspace."
+msgstr "Chagua lugha inayotumiwa katika eneo lako la kazi."
+
+#: users/templates/users/settings_preferences.html:6
+msgid "Save Preferences"
+msgstr "Hifadhi Mapendeleo"
+
+#: users/templates/users/settings_notifications.html:3
+msgid ""
+"Read your workspace updates and manage unread notifications in your inbox."
+msgstr ""
+"Soma taarifa za kazi na usimamie arifa ambazo hujasoma kwenye kikasha chako."
+
+#: users/templates/users/settings_notifications.html:5
+msgid "Your inbox contains assigned-case updates and consultation messages."
+msgstr ""
+"Kikasha chako kina taarifa za kesi ulizopangiwa na ujumbe wa mashauriano."
+
+#: users/templates/users/settings_notifications.html:5
+msgid "Your inbox contains expert review updates and consultation messages."
+msgstr ""
+"Kikasha chako kina taarifa za tathmini za wataalamu na ujumbe wa "
+"mashauriano."
+
+#: users/templates/users/settings_notifications.html:6
+msgid "Individual delivery preferences are not currently available."
+msgstr "Mapendeleo binafsi ya upokeaji hayapatikani kwa sasa."
+
+#: expert_reviews/templates/expert_reviews/settings_account.html:9
+msgid ""
+"Keep your specialization, service areas and consultation availability up to "
+"date."
+msgstr ""
+"Sasisha utaalamu, maeneo ya huduma na upatikanaji wako kwa mashauriano."
+
+#: expert_reviews/templates/expert_reviews/settings_account.html:14
+msgid "Consultation languages"
+msgstr "Lugha za mashauriano"
+
+#: users/forms.py:126
+msgid "Each part of the name must be %(limit)s characters or fewer."
+msgstr "Kila sehemu ya jina lazima iwe na herufi %(limit)s au chache."
+
+#: expert_reviews/forms.py:70
+msgid "Use %(limit_value)s characters or fewer."
+msgstr "Tumia herufi %(limit_value)s au chache."
+
+#: expert_reviews/models.py:16
+msgid "Verified"
+msgstr "Imethibitishwa"
+
+#: expert_reviews/models.py:15
+msgid "Unverified"
+msgstr "Haijathibitishwa"
+
+#: expert_reviews/models.py:11
+msgid "Available"
+msgstr "Inapatikana"
+
+#: expert_reviews/models.py:12
+msgid "Unavailable"
+msgstr "Haipatikani"
+
+# Nationwide geographic hierarchy labels
+#: weather/geography_views.py:25
+msgid "Subcity"
+msgstr "Sehemu ya jiji"
+
+#: weather/geography_views.py:26
+msgid "Constituency"
+msgstr "Jimbo la uchaguzi"
+
+#: weather/geography_views.py:26
+msgid "Division"
+msgstr "Tarafa"
+
+#: weather/geography_views.py:27
+msgid "Sublocation"
+msgstr "Kata ndogo"
+
+#: weather/geography_views.py:27
+msgid "Census area"
+msgstr "Eneo la sensa"
+
+#: weather/geography_views.py:28
+msgid "City administration"
+msgstr "Utawala wa jiji"
+
+#: weather/geography_views.py:28
+msgid "Contested area"
+msgstr "Eneo lenye mgogoro"
+
+#: weather/geography_views.py:29
+msgid "Special zone"
+msgstr "Kanda maalumu"
+
+#: weather/geography_views.py:29
+msgid "Special woreda"
+msgstr "Wilaya maalumu"
+
+#: weather/geography_views.py:25
+msgid "Locality"
+msgstr "Eneo"
+
+#: weather/geography_views.py:30
+msgid "Special administrative area"
+msgstr "Eneo maalumu la utawala"
+
+# Compact crop follow-up form
+#: diagnoses/forms.py:114
+#: diagnoses/templates/diagnoses/_follow_up_observation.html:3
+msgid "Crop condition"
+msgstr "Hali ya zao"
+
+#: diagnoses/models.py:134
+msgid "Improving"
+msgstr "Inaimarika"
+
+#: diagnoses/models.py:135
+msgid "No change"
+msgstr "Hakuna mabadiliko"
+
+#: diagnoses/models.py:136
+msgid "Getting worse"
+msgstr "Inazidi kuwa mbaya"
+
+#: diagnoses/forms.py:114
+#: diagnoses/templates/diagnoses/_follow_up_observation.html:4
+msgid "Changes in symptoms"
+msgstr "Mabadiliko ya dalili"
+
+#: diagnoses/forms.py:115
+msgid "New crop photograph (optional)"
+msgstr "Picha mpya ya zao (si lazima)"
+
+#: diagnoses/forms.py:115
+msgid "Observation date and time"
+msgstr "Tarehe na saa ya uchunguzi"
+
+#: diagnoses/forms.py:116
+#: diagnoses/templates/diagnoses/_follow_up_observation.html:6
+msgid "Actions or treatments attempted (optional)"
+msgstr "Hatua au matibabu yaliyojaribiwa (si lazima)"
+
+#: diagnoses/forms.py:129 diagnoses/forms.py:130
+msgid "Select the crop condition"
+msgstr "Chagua hali ya zao"
+
+#: diagnoses/forms.py:130
+msgid "Select a valid crop condition."
+msgstr "Chagua hali halali ya zao."
+
+#: diagnoses/templates/diagnoses/_follow_up_form.html:5
+msgid "Please correct the follow-up fields below."
+msgstr "Tafadhali sahihisha sehemu za ufuatiliaji hapa chini."
+
+#: diagnoses/templates/diagnoses/_follow_up_form.html:15
+msgid "Saving an observation does not change the original diagnosis."
+msgstr "Kuhifadhi taarifa ya ufuatiliaji hakubadilishi utambuzi wa awali."
+
+#: diagnoses/forms.py:118
+msgid "Select an observation date and time."
+msgstr "Chagua tarehe na saa ya uchunguzi."
+
+#: diagnoses/forms.py:118
+msgid "Enter a valid observation date and time."
+msgstr "Weka tarehe na saa halali ya uchunguzi."
+
+#: diagnoses/forms.py:109 diagnoses/forms.py:117 diagnoses/views.py:306
+#: diagnoses/views.py:310
+msgid "Reload the follow-up form and try again."
+msgstr "Fungua tena fomu ya ufuatiliaji kisha ujaribu tena."
+
+# Agricultural consultation and follow-up presentation
+#: diagnoses/templates/diagnoses/experts.html:8
+msgid "Crop advice and consultation"
+msgstr "Ushauri na mashauriano kuhusu mazao"
+
+#: diagnoses/templates/diagnoses/experts.html:10
+msgid ""
+"Find agricultural support for your crop. Choose a completed diagnosis to "
+"request a review."
+msgstr ""
+"Pata msaada wa kilimo kwa zao lako. Chagua utambuzi uliokamilika kuomba "
+"tathmini."
+
+#: diagnoses/templates/diagnoses/experts.html:12
+msgid "Choose a diagnosis for review"
+msgstr "Chagua utambuzi wa kutathminiwa"
+
+#: diagnoses/templates/diagnoses/experts.html:14
+msgid "Consultation sections"
+msgstr "Sehemu za mashauriano"
+
+#: diagnoses/templates/diagnoses/experts.html:19
+msgid "How crop consultation works"
+msgstr "Jinsi mashauriano kuhusu mazao yanavyofanyika"
+
+#: diagnoses/templates/diagnoses/experts.html:21
+msgid ""
+"Open your completed diagnosis, choose a recipient and give explicit consent."
+msgstr "Fungua utambuzi uliokamilika, chagua mpokeaji na utoe idhini wazi."
+
+#: diagnoses/templates/diagnoses/experts.html:22
+msgid ""
+"The authorized agricultural expert reviews your crop case and observations."
+msgstr ""
+"Mtaalamu wa kilimo aliyeidhinishwa hutathmini kesi ya zao lako na uchunguzi "
+"uliorekodi."
+
+#: diagnoses/templates/diagnoses/experts.html:23
+msgid "Read the response on your diagnosis page. You can revoke access there."
+msgstr ""
+"Soma jibu kwenye ukurasa wa utambuzi wako. Unaweza kuondoa idhini ya kufikia"
+" kesi hapo."
+
+#: diagnoses/templates/diagnoses/experts.html:44
+msgid "Profile details"
+msgstr "Maelezo ya wasifu"
+
+#: diagnoses/templates/diagnoses/experts.html:48
+msgid ""
+"Your saved diagnoses and existing consultations are still available below."
+msgstr ""
+"Utambuzi uliohifadhi na mashauriano yaliyopo bado yanapatikana hapa chini."
+
+#: diagnoses/templates/diagnoses/experts.html:61
+msgid "Open consultation"
+msgstr "Fungua mashauriano"
+
+#: diagnoses/templates/diagnoses/experts.html:65
+msgid "No consultations yet"
+msgstr "Bado hakuna mashauriano"
+
+#: diagnoses/templates/diagnoses/experts.html:65
+msgid ""
+"Choose a completed crop diagnosis and give consent to request an "
+"agricultural review."
+msgstr ""
+"Chagua utambuzi wa zao uliokamilika na utoe idhini ya kuomba tathmini ya "
+"kilimo."
+
+#: diagnoses/templates/diagnoses/_follow_up_form.html:13
+msgid "Selected crop photo preview"
+msgstr "Hakikisho la picha ya zao iliyochaguliwa"
+
+#: diagnoses/templates/diagnoses/_follow_up_form.html:13
+msgid "Preview only. Save the follow-up to upload this photo."
+msgstr "Hili ni hakikisho tu. Hifadhi ufuatiliaji ili kupakia picha hii."
+
+#: diagnoses/templates/diagnoses/_follow_up_form.html:16
+msgid "Saving follow-up..."
+msgstr "Ufuatiliaji unahifadhiwa..."
+
+#: diagnoses/templates/diagnoses/case_detail.html:257
+msgid "Crop Follow-up"
+msgstr "Ufuatiliaji wa Zao"
+
+#: diagnoses/templates/diagnoses/case_detail.html:276
+msgid "Previous follow-ups"
+msgstr "Ufuatiliaji uliotangulia"
+
+#: advisory/templates/advisory/_floating_chat.html:5
+msgid "AI"
+msgstr "AI"
+
+#: users/models.py:22
+msgid "Administrator"
+msgstr "Msimamizi"
+
+#: advisory/templates/advisory/_floating_chat.html:8
+msgid "Agricultural assistant"
+msgstr "Msaidizi wa kilimo"
+
+#: expert_reviews/models.py:121
+msgid "Alternative Assessment"
+msgstr "Tathmini mbadala"
+
+#: advisory/templates/advisory/_floating_chat.html:32
+msgid "Ask about tomato, potato or maize…"
+msgstr "Uliza kuhusu nyanya, viazi mviringo au mahindi…"
+
+#: advisory/templates/advisory/_floating_chat.html:12
+msgid "Ask about your crops"
+msgstr "Uliza kuhusu mazao yako"
+
+#: advisory/templates/advisory/chat.html:11
+msgid "Ask follow-up questions about your crop or diagnosis."
+msgstr "Uliza maswali ya ziada kuhusu zao lako au matokeo ya utambuzi."
+
+#: advisory/templates/advisory/_floating_chat.html:74
+msgid "Ask your first agricultural question."
+msgstr "Uliza swali lako la kwanza kuhusu kilimo."
+
+#: expert_reviews/models.py:55
+msgid "Awaiting Assignment"
+msgstr "Inasubiri kupangiwa mtaalamu"
+
+#: diagnoses/templates/diagnoses/guidance.html:89
+msgid ""
+"Begomovirus transmitted by Bemisia tabaci whiteflies. Upward curling and "
+"stunting."
+msgstr ""
+"Begomovirus huenezwa na inzi weupe Bemisia tabaci. Majani hujikunja kuelekea"
+" juu na ukuaji hudumaa."
+
+#: advisory/views.py:207
+msgid "Check the question and selected crop or case."
+msgstr "Kagua swali na zao au kesi uliyochagua."
+
+#: diagnoses/templates/diagnoses/guidance.html:101
+msgid "Cigar-shaped elliptical gray-green lesions."
+msgstr "Madoa ya kijivu-kijani yenye umbo refu la sigara."
+
+#: advisory/templates/advisory/_floating_chat.html:14
+msgid "Close agricultural assistant"
+msgstr "Funga msaidizi wa kilimo"
+
+#: diagnoses/templates/diagnoses/guidance.html:100
+msgid "Common Rust"
+msgstr "Kutu ya kawaida"
+
+#: advisory/models.py:107 diagnoses/models.py:31
+msgid "Completed"
+msgstr "Imekamilika"
+
+#: diagnoses/templates/diagnoses/guidance.html:86
+msgid "Concentric rings, lower leaf yellowing. Prevent with drip irrigation."
+msgstr ""
+"Madoa yenye miduara ndani ya miduara na manjano kwenye majani ya chini. Zuia"
+" kwa umwagiliaji wa matone."
+
+#: notifications/models.py:12
+msgid "Coordinator Request"
+msgstr "Ombi kwa mratibu"
+
+#: crops/templates/crops/crop_detail.html:15
+msgid "Crop Details"
+msgstr "Maelezo ya zao"
+
+#: templates/base.html:11
+msgid "Crop Health Intelligence"
+msgstr "Maarifa kuhusu afya ya mazao"
+
+#: crops/templates/crops/crop_detail.html:23
+msgid "Diagnoses"
+msgstr "Matokeo ya utambuzi"
+
+#: users/templates/users/workspace_unavailable.html:9
+msgid "EXPERT ACCOUNT"
+msgstr "AKAUNTI YA MTAALAMU"
+
+#: diagnoses/templates/diagnoses/guidance.html:111
+#: diagnoses/templates/diagnoses/guidance.html:86
+msgid "Early Blight"
+msgstr "Bakajani tangulizi"
+
+#: crops/templates/crops/crop_detail.html:8
+msgid "Edit Crop"
+msgstr "Hariri zao"
+
+#: users/models.py:21
+msgid "Expert"
+msgstr "Mtaalamu"
+
+#: users/templates/users/workspace_unavailable.html:10
+msgid "Expert workspace is not available yet"
+msgstr "Sehemu ya kazi ya mtaalamu bado haipatikani"
+
+#: diagnoses/models.py:32
+msgid "Failed"
+msgstr "Imeshindikana"
+
+#: advisory/templates/advisory/_floating_chat.html:11
+msgid "FarmSra Assistant"
+msgstr "Msaidizi wa FarmSra"
+
+#: advisory/templates/advisory/_floating_chat.html:35
+msgid "Finding agricultural evidence…"
+msgstr "Inatafuta ushahidi wa kilimo…"
+
+#: advisory/templates/advisory/_floating_chat.html:18
+msgid "General crop question"
+msgstr "Swali la jumla kuhusu mazao"
+
+#: diagnoses/templates/diagnoses/guidance.html:100
+msgid "Golden-brown to cinnamon powdery pustules on both leaf surfaces."
+msgstr ""
+"Vijivimbe vyenye unga wa rangi ya kahawia-dhahabu hadi mdalasini pande zote "
+"za jani."
+
+#: diagnoses/templates/diagnoses/guidance.html:99
+msgid "Gray Leaf Spot"
+msgstr "Madoa ya kijivu ya majani"
+
+#: crops/models.py:50
+msgid "Harvested"
+msgstr "Limevunwa"
+
+#: expert_reviews/models.py:122
+msgid "Inconclusive"
+msgstr "Haijabainika"
+
+#: weather/geography_views.py:73
+msgid "Invalid page."
+msgstr "Ukurasa si sahihi."
+
+#: diagnoses/templates/diagnoses/upload.html:69
+msgid "JPEG, PNG, or WebP · Maximum 10 MB"
+msgstr "JPEG, PNG au WebP · Ukubwa wa juu 10 MB"
+
+#: diagnoses/templates/diagnoses/guidance.html:112
+#: diagnoses/templates/diagnoses/guidance.html:87
+msgid "Late Blight"
+msgstr "Bakajani chelewa"
+
+#: diagnoses/templates/diagnoses/guidance.html:88
+msgid "Leaf Mold"
+msgstr "Ukungu wa majani"
+
+#: users/templates/users/workspace_unavailable.html:16
+msgid "Log out"
+msgstr "Ondoka"
+
+#: notifications/models.py:13
+msgid "New Message"
+msgstr "Ujumbe mpya"
+
+#: crops/templates/crops/crop_detail.html:36
+msgid "No diagnoses associated with this crop."
+msgstr "Hakuna matokeo ya utambuzi yaliyohusishwa na zao hili."
+
+#: diagnoses/templates/diagnoses/guidance.html:101
+msgid "Northern Leaf Blight"
+msgstr "Baka la majani la kaskazini"
+
+#: crops/templates/crops/crop_detail.html:20
+msgid "Notes"
+msgstr "Maelezo"
+
+#: diagnoses/templates/diagnoses/guidance.html:88
+msgid "Olive-green fungal velvety growth on lower leaf surfaces."
+msgstr ""
+"Ukungu wa kijani cha mzeituni wenye mwonekano wa velvet kwenye upande wa "
+"chini wa majani."
+
+#: diagnoses/templates/diagnoses/guidance.html:112
+msgid "Oomycete causing rapid rot of foliar canopy and tuber blight."
+msgstr ""
+"Oomycete husababisha kuoza kwa haraka kwa majani na ugonjwa wa baka kwenye "
+"viazi."
+
+#: advisory/templates/advisory/_floating_chat.html:5
+msgid "Open agricultural assistant"
+msgstr "Fungua msaidizi wa kilimo"
+
+#: diagnoses/models.py:29
+msgid "Pending"
+msgstr "Inasubiri"
+
+#: crops/templates/crops/crop_detail.html:17
+msgid "Planting Date"
+msgstr "Tarehe ya kupanda"
+
+#: diagnoses/models.py:30
+msgid "Processing"
+msgstr "Inachakatwa"
+
+#: diagnoses/templates/diagnoses/guidance.html:99
+msgid "Rectangular parallel lesions delimited by leaf veins."
+msgstr "Madoa ya mstatili yanayolingana na kuishia kwenye mishipa ya jani."
+
+#: crops/templates/crops/crop_detail.html:11
+msgid "Registered"
+msgstr "Limesajiliwa"
+
+#: advisory/templates/advisory/_floating_chat.html:150
+msgid "Retry"
+msgstr "Jaribu tena"
+
+#: expert_reviews/models.py:57
+msgid "Review Completed"
+msgstr "Tathmini imekamilika"
+
+#: advisory/views.py:218
+msgid "Select tomato, potato or maize for a general question."
+msgstr "Chagua nyanya, viazi mviringo au mahindi kwa swali la jumla."
+
+#: expert_reviews/models.py:53
+msgid "Specific expert"
+msgstr "Mtaalamu maalumu"
+
+#: diagnoses/templates/diagnoses/guidance.html:111
+msgid ""
+"Target-spot brown lesions with chlorotic halos, favored by alternating "
+"wet/dry cycles."
+msgstr ""
+"Madoa ya kahawia yenye miduara kama shabaha na kingo za manjano; hustawi "
+"unyevunyevu na ukavu vinapopishana."
+
+#: advisory/templates/advisory/_floating_chat.html:97
+msgid "The assistant could not load. Close and try again."
+msgstr "Msaidizi hakuweza kufunguka. Funga kisha ujaribu tena."
+
+#: advisory/templates/advisory/_floating_chat.html:142
+msgid "The assistant is unavailable. Retry your question."
+msgstr "Msaidizi hapatikani. Jaribu kutuma swali lako tena."
+
+#: diagnoses/templates/diagnoses/guidance.html:107
+msgid "Tuberous"
+msgstr "Yenye viazi"
+
+#: expert_reviews/templates/expert_reviews/case_detail.html:46
+msgid "Version %(version)s"
+msgstr "Toleo %(version)s"
+
+#: diagnoses/templates/diagnoses/guidance.html:87
+msgid ""
+"Water-soaked dark lesions, rapid foliar collapse in cool, humid weather."
+msgstr ""
+"Madoa meusi yanayoonekana kama yamelowa maji; majani huharibika haraka "
+"katika hali ya baridi na unyevunyevu."
+
+#: users/templates/users/workspace_unavailable.html:4
+msgid "Workspace unavailable"
+msgstr "Sehemu ya kazi haipatikani"
+
+#: diagnoses/templates/diagnoses/guidance.html:89
+msgid "Yellow Leaf Curl"
+msgstr "Kujikunja na kuwa manjano kwa majani"
+
+#: users/templates/users/workspace_unavailable.html:12
+msgid ""
+"Your account is active, but the agricultural-expert workspace belongs to a "
+"later implementation milestone. You have not been granted Django "
+"administration access."
+msgstr ""
+"Akaunti yako inatumika, lakini sehemu ya kazi ya mtaalamu wa kilimo "
+"itapatikana katika hatua inayofuata ya utekelezaji. Hujapewa ruhusa ya "
+"usimamizi wa Django."
+
+#: advisory/templates/advisory/_floating_chat.html:31
+msgid "Your agricultural question"
+msgstr "Swali lako la kilimo"
+
+msgid "This field is required."
+msgstr "Sehemu hii inahitajika."
+
+msgid "Enter a valid email address."
+msgstr "Weka anwani halali ya barua pepe."
+
+msgid "Enter a valid date."
+msgstr "Weka tarehe halali."
+
+msgid "Enter a valid date/time."
+msgstr "Weka tarehe na saa halali."
+
+msgid "Enter a valid UUID."
+msgstr "Kitambulisho si sahihi. Fungua fomu tena."
+
+msgid "Enter a valid value."
+msgstr "Weka thamani halali."
+
+msgid "Enter a whole number."
+msgstr "Weka namba kamili."
+
+msgid "Enter a number."
+msgstr "Weka namba."
+
+msgid "Select a valid choice. %(value)s is not one of the available choices."
+msgstr "Chagua chaguo halali. %(value)s si mojawapo ya chaguo zilizopo."
+
+msgid ""
+"Select a valid choice. That choice is not one of the available choices."
+msgstr "Chagua chaguo halali. Chaguo hilo halipo kwenye orodha."
+
+msgid "Ensure this value is less than or equal to %(limit_value)s."
+msgstr "Thamani hii lazima iwe %(limit_value)s au chini ya hapo."
+
+msgid "Ensure this value is greater than or equal to %(limit_value)s."
+msgstr "Thamani hii lazima iwe %(limit_value)s au zaidi."
+
+msgid "No file was submitted. Check the encoding type on the form."
+msgstr "Hakuna faili lililotumwa. Chagua faili kisha ujaribu tena."
+
+msgid "No file was submitted."
+msgstr "Hakuna faili lililotumwa."
+
+msgid "The submitted file is empty."
+msgstr "Faili lililotumwa halina maudhui."
+
+msgid ""
+"Upload a valid image. The file you uploaded was either not an image or a "
+"corrupted image."
+msgstr "Pakia picha halali. Faili ulilopakia si picha au limeharibika."
+
+msgid "This password is too common."
+msgstr "Nenosiri hili linatumika sana. Chagua jingine."
+
+msgid "This password is entirely numeric."
+msgstr "Nenosiri hili lina namba pekee."
+
+msgid "The password is too similar to the %(verbose_name)s."
+msgstr "Nenosiri linafanana sana na %(verbose_name)s."
+
+msgid "The two password fields didn’t match."
+msgstr "Manenosiri mawili hayalingani."
+
+msgid "Your password can’t be too similar to your other personal information."
+msgstr "Nenosiri lisifanane sana na taarifa zako binafsi."
+
+msgid "Your password can’t be a commonly used password."
+msgstr "Usitumie nenosiri linalotumiwa sana."
+
+msgid "Your password can’t be entirely numeric."
+msgstr "Nenosiri lisiwe na namba pekee."
+
+msgid ""
+"Ensure this value has at most %(limit_value)d character (it has "
+"%(show_value)d)."
+msgid_plural ""
+"Ensure this value has at most %(limit_value)d characters (it has "
+"%(show_value)d)."
+msgstr[0] "Tumia herufi zisizozidi %(limit_value)d (umeweka %(show_value)d)."
+msgstr[1] "Tumia herufi zisizozidi %(limit_value)d (umeweka %(show_value)d)."
+
+msgid ""
+"Ensure this value has at least %(limit_value)d character (it has "
+"%(show_value)d)."
+msgid_plural ""
+"Ensure this value has at least %(limit_value)d characters (it has "
+"%(show_value)d)."
+msgstr[0] "Tumia angalau herufi %(limit_value)d (umeweka %(show_value)d)."
+msgstr[1] "Tumia angalau herufi %(limit_value)d (umeweka %(show_value)d)."
+
+msgid ""
+"This password is too short. It must contain at least %(min_length)d "
+"character."
+msgid_plural ""
+"This password is too short. It must contain at least %(min_length)d "
+"characters."
+msgstr[0] ""
+"Nenosiri ni fupi sana. Lazima liwe na angalau herufi %(min_length)d."
+msgstr[1] ""
+"Nenosiri ni fupi sana. Lazima liwe na angalau herufi %(min_length)d."
+
+msgid "Your password must contain at least %(min_length)d character."
+msgid_plural "Your password must contain at least %(min_length)d characters."
+msgstr[0] "Nenosiri lazima liwe na angalau herufi %(min_length)d."
+msgstr[1] "Nenosiri lazima liwe na angalau herufi %(min_length)d."
+
+#: expert_reviews/views.py:48
+msgid "Case is not completed."
+msgstr "Uchunguzi wa kesi hii haujakamilika."
+
+#: expert_reviews/views.py:175 expert_reviews/views.py:318
+msgid "Farmer has revoked consent for this case."
+msgstr "Mkulima ameondoa idhini ya kufikia kesi hii."
+
+#: expert_reviews/views.py:283
+msgid "Referral is not assigned or is already reviewed/revoked."
+msgstr ""
+"Ombi halijapangiwa mtaalamu, au tayari limetathminiwa au idhini imeondolewa."
+
+msgid "email address"
+msgstr "anwani ya barua pepe"
+
+msgid "first name"
+msgstr "jina la kwanza"
+
+msgid "last name"
+msgstr "jina la mwisho"
+
+#: crops/templates/crops/crop_detail.html:20
+msgid "None"
+msgstr "Hakuna"
+
+#: crops/templates/crops/crop_detail.html:17
+msgid "Not specified"
+msgstr "Haijabainishwa"
+
+#: expert_reviews/templates/expert_reviews/case_detail.html:18
+msgid "Registered Farm"
+msgstr "Shamba lililosajiliwa"
+
+#: advisory/models.py:105
+msgid "Not Started"
+msgstr "Haijaanza"
+
+#: advisory/models.py:106
+msgid "In Progress"
+msgstr "Inaendelea"
+
+#: advisory/models.py:108
+msgid "Skipped"
+msgstr "Imerukwa"
+
+msgid "January"
+msgstr "Januari"
+
+msgid "February"
+msgstr "Februari"
+
+msgid "March"
+msgstr "Machi"
+
+msgid "April"
+msgstr "Aprili"
+
+msgid "May"
+msgstr "Mei"
+
+msgid "June"
+msgstr "Juni"
+
+msgid "July"
+msgstr "Julai"
+
+msgid "August"
+msgstr "Agosti"
+
+msgid "September"
+msgstr "Septemba"
+
+msgid "October"
+msgstr "Oktoba"
+
+msgid "November"
+msgstr "Novemba"
+
+msgid "December"
+msgstr "Desemba"
+
+msgid "jan"
+msgstr "jan"
+
+msgid "feb"
+msgstr "feb"
+
+msgid "mar"
+msgstr "mac"
+
+msgid "apr"
+msgstr "apr"
+
+msgid "may"
+msgstr "mei"
+
+msgid "jun"
+msgstr "jun"
+
+msgid "jul"
+msgstr "jul"
+
+msgid "aug"
+msgstr "ago"
+
+msgid "sep"
+msgstr "sep"
+
+msgid "oct"
+msgstr "okt"
+
+msgid "nov"
+msgstr "nov"
+
+msgid "dec"
+msgstr "des"
+
+msgid "Monday"
+msgstr "Jumatatu"
+
+msgid "Tuesday"
+msgstr "Jumanne"
+
+msgid "Wednesday"
+msgstr "Jumatano"
+
+msgid "Thursday"
+msgstr "Alhamisi"
+
+msgid "Friday"
+msgstr "Ijumaa"
+
+msgid "Saturday"
+msgstr "Jumamosi"
+
+msgid "Sunday"
+msgstr "Jumapili"
+
+msgid "Mon"
+msgstr "Jumatatu"
+
+msgid "Tue"
+msgstr "Jumanne"
+
+msgid "Wed"
+msgstr "Jumatano"
+
+msgid "Thu"
+msgstr "Alhamisi"
+
+msgid "Fri"
+msgstr "Ijumaa"
+
+msgid "Sat"
+msgstr "Jumamosi"
+
+msgid "Sun"
+msgstr "Jumapili"
+
+msgid "%(num)d year"
+msgid_plural "%(num)d years"
+msgstr[0] "mwaka %(num)d"
+msgstr[1] "miaka %(num)d"
+
+msgid "%(num)d month"
+msgid_plural "%(num)d months"
+msgstr[0] "mwezi %(num)d"
+msgstr[1] "miezi %(num)d"
+
+msgid "%(num)d week"
+msgid_plural "%(num)d weeks"
+msgstr[0] "wiki %(num)d"
+msgstr[1] "wiki %(num)d"
+
+msgid "%(num)d day"
+msgid_plural "%(num)d days"
+msgstr[0] "siku %(num)d"
+msgstr[1] "siku %(num)d"
+
+msgid "%(num)d hour"
+msgid_plural "%(num)d hours"
+msgstr[0] "saa %(num)d"
+msgstr[1] "saa %(num)d"
+
+msgid "%(num)d minute"
+msgid_plural "%(num)d minutes"
+msgstr[0] "dakika %(num)d"
+msgstr[1] "dakika %(num)d"
+
+#: expert_reviews/templates/expert_reviews/case_detail.html:146
+msgid "Crop Findings"
+msgstr "Matokeo ya uchunguzi wa zao"
+
+#: diagnoses/templates/diagnoses/case_detail.html:343
+msgid "Crop Findings & Observations"
+msgstr "Matokeo na maelezo ya uchunguzi wa zao"
+
+#: expert_reviews/templates/expert_reviews/history.html:89
+msgid ""
+"Once you assess assigned cases, they will be archived here in your permanent"
+" crop review history."
+msgstr ""
+"Baada ya kutathmini kesi ulizopangiwa, zitahifadhiwa hapa katika historia "
+"yako ya kudumu ya tathmini za mazao."
+
+#: expert_reviews/templates/expert_reviews/dashboard.html:19
+msgid ""
+"Review consented farmer leaf specimens, evaluate model inferences, and "
+"provide crop-health findings."
+msgstr ""
+"Kagua sampuli za majani za wakulima zilizoidhinishwa, tathmini makadirio ya "
+"muundo, na utoe matokeo ya kitaalamu ya kilimo."
+
+msgid "The tomato model is unavailable."
+msgstr "Mfumo wa uchanganuzi wa Nyanya haupatikani."
+
+msgid "The potato model is unavailable."
+msgstr "Mfumo wa uchanganuzi wa Viazi mviringo haupatikani."
+
+msgid "The maize model is unavailable."
+msgstr "Mfumo wa uchanganuzi wa Mahindi haupatikani."
+
+msgid "The tomato model artifacts could not be read."
+msgstr "Faili za mfumo wa uchanganuzi wa Nyanya hazikuweza kusomwa."
+
+msgid "The potato model artifacts could not be read."
+msgstr "Faili za mfumo wa uchanganuzi wa Viazi mviringo hazikuweza kusomwa."
+
+msgid "The maize model artifacts could not be read."
+msgstr "Faili za mfumo wa uchanganuzi wa Mahindi hazikuweza kusomwa."
+
+msgid "The tomato class labels are invalid."
+msgstr "Lebo za makundi ya Nyanya si sahihi."
+
+msgid "The potato class labels are invalid."
+msgstr "Lebo za makundi ya Viazi mviringo si sahihi."
+
+msgid "The maize class labels are invalid."
+msgstr "Lebo za makundi ya Mahindi si sahihi."
+
+msgid "The tomato model metadata does not match its artifacts."
+msgstr "Maelezo ya mfumo wa uchanganuzi wa Nyanya hayalingani na faili zake."
+
+msgid "The potato model metadata does not match its artifacts."
+msgstr ""
+"Maelezo ya mfumo wa uchanganuzi wa Viazi mviringo hayalingani na faili zake."
+
+msgid "The maize model metadata does not match its artifacts."
+msgstr "Maelezo ya mfumo wa uchanganuzi wa Mahindi hayalingani na faili zake."
+
+msgid "The tomato model could not be loaded."
+msgstr "Mfumo wa uchanganuzi wa Nyanya haukuweza kupakiwa."
+
+msgid "The potato model could not be loaded."
+msgstr "Mfumo wa uchanganuzi wa Viazi mviringo haukuweza kupakiwa."
+
+msgid "The maize model could not be loaded."
+msgstr "Mfumo wa uchanganuzi wa Mahindi haukuweza kupakiwa."
+
+msgid "The tomato model input dimensions are incompatible."
+msgstr "Vipimo vya picha vinavyoingizwa havilingani na mfumo wa Nyanya."
+
+msgid "The potato model input dimensions are incompatible."
+msgstr ""
+"Vipimo vya picha vinavyoingizwa havilingani na mfumo wa Viazi mviringo."
+
+msgid "The maize model input dimensions are incompatible."
+msgstr "Vipimo vya picha vinavyoingizwa havilingani na mfumo wa Mahindi."
+
+msgid "The tomato model output dimensions are incompatible."
+msgstr "Vipimo vya matokeo havilingani na mfumo wa Nyanya."
+
+msgid "The potato model output dimensions are incompatible."
+msgstr "Vipimo vya matokeo havilingani na mfumo wa Viazi mviringo."
+
+msgid "The maize model output dimensions are incompatible."
+msgstr "Vipimo vya matokeo havilingani na mfumo wa Mahindi."
+
+msgid "The saved image could not be decoded."
+msgstr "Picha iliyohifadhiwa haikuweza kusomwa."
+
+msgid "The saved image could not be read."
+msgstr "Picha iliyohifadhiwa haikuweza kusomwa."
+
+msgid "The model could not analyze this image."
+msgstr "Mfumo haukuweza kuchanganua picha hii."
+
+msgid "The model returned probabilities with an invalid shape."
+msgstr "Muundo wa matokeo ya uwezekano uliotolewa na mfumo si sahihi."
+
+msgid "The model returned non-finite probabilities."
+msgstr "Mfumo umetoa thamani za uwezekano zisizo halali."
+
+msgid "The model returned probabilities outside the 0 to 1 range."
+msgstr "Mfumo umetoa thamani za uwezekano nje ya kiwango cha 0 hadi 1."
+
+msgid "The model returned probabilities that do not sum to 1."
+msgstr "Jumla ya thamani za uwezekano zilizotolewa na mfumo si 1."
+
+msgid "Registered crop (optional)"
+msgstr "Zao lililosajiliwa (si lazima)"
+
+msgid "No registered crop — Quick diagnosis"
+msgstr "Bila zao lililosajiliwa — Uchunguzi wa haraka"
+
+msgid "Additional Symptoms (optional)"
+msgstr "Dalili za ziada (si lazima)"
+
+msgid "Registered growing location"
+msgstr "Eneo la kilimo lililosajiliwa"
+
+msgid "Growing location not recorded. Weather will be unavailable."
+msgstr "Eneo la kilimo halijarekodiwa. Hali ya hewa haitapatikana."
+
+msgid "Add growing location for weather (optional)"
+msgstr "Ongeza eneo la kilimo kwa hali ya hewa (si lazima)"
+
+msgid ""
+"Choose the most specific available location. Weather will be approximate for"
+" that area. You can continue without a location."
+msgstr ""
+"Chagua eneo mahususi zaidi linalopatikana. Hali ya hewa itakuwa ya kukadiria"
+" kwa eneo hilo. Unaweza kuendelea bila eneo."
+
+msgid ""
+"Without a growing location, diagnosis continues and weather is unavailable."
+msgstr ""
+"Bila eneo la kilimo, uchunguzi unaendelea na hali ya hewa haipatikani."
+
+msgid ""
+"Weather is unavailable because this diagnosis has no usable growing "
+"location."
+msgstr ""
+"Hali ya hewa haipatikani kwa sababu uchunguzi huu hauna eneo la kilimo "
+"linaloweza kutumika."
+
+msgid "Please confirm that you understand the limits of AI results."
+msgstr "Tafadhali thibitisha kuwa unaelewa mipaka ya matokeo ya AI."
+
+msgid "Creating your account…"
+msgstr "Akaunti yako inaundwa…"
+
+msgid "Please correct the highlighted fields."
+msgstr "Tafadhali sahihisha sehemu zilizoangaziwa."
+
+msgid "Show password"
+msgstr "Onyesha nenosiri"
+
+msgid "Hide password"
+msgstr "Ficha nenosiri"
+
+msgid "Password requirements"
+msgstr "Masharti ya nenosiri"
+
+msgid "This password is too short. It must contain at least %d character."
+msgid_plural ""
+"This password is too short. It must contain at least %d characters."
+msgstr[0] "Nenosiri ni fupi sana. Lazima liwe na angalau herufi %d."
+msgstr[1] "Nenosiri ni fupi sana. Lazima liwe na angalau herufi %d."
+
+msgid ""
+"You can write in English, Swahili or Amharic. Up to %(limit)s characters. "
+"Replies follow your question's language; ambiguous messages use conversation"
+" or interface language."
+msgstr ""
+"Unaweza kuandika kwa Kiingereza, Kiswahili au Kiamhari. Hadi herufi "
+"%(limit)s. Majibu hufuata lugha ya swali; ujumbe usio wazi hutumia lugha ya "
+"mazungumzo au kiolesura."
+
+msgid ""
+"This historical advisory contains limited guidance for an uncertain result. "
+"Its saved content is unchanged. Request a new evidence-grounded version to "
+"obtain fuller guidance."
+msgstr ""
+"Mwongozo huu wa awali una maelezo machache kuhusu matokeo yasiyo na uhakika."
+" Maandishi yake yaliyohifadhiwa hayajabadilishwa. Omba toleo jipya "
+"linalotegemea ushahidi ili kupata mwongozo kamili zaidi."
+
+msgid "Request a new advisory version"
+msgstr "Omba toleo jipya la mwongozo"
+
+msgid ""
+"Uncertain image result: this guidance supports inspection and safe next "
+"steps; it does not confirm a disease."
+msgstr ""
+"Matokeo ya picha hayana uhakika: mwongozo huu unasaidia ukaguzi na hatua "
+"salama zinazofuata; hauthibitishi ugonjwa."
+
+msgid ""
+"The worker returned obsolete guidance. Restart the advisory worker and "
+"request a new version."
+msgstr ""
+"Kichakataji kimerudisha mwongozo wa zamani. Anzisha upya kichakataji cha "
+"ushauri na uombe toleo jipya."
+
+msgid "Generated guidance failed evidence validation. Please retry."
+msgstr ""
+"Mwongozo uliotolewa haukupita uthibitishaji wa ushahidi. Tafadhali jaribu "
+"tena."
+
+msgid ""
+"The earlier advisory was incomplete. It remains saved in history; new "
+"guidance is generated as a separate version."
+msgstr ""
+"Mwongozo wa awali haukukamilika. Umehifadhiwa kwenye historia; mwongozo mpya"
+" unatolewa kama toleo tofauti."
+
+msgid ""
+"New evidence-grounded guidance is being prepared. Earlier versions remain "
+"saved."
+msgstr ""
+"Mwongozo mpya unaotegemea ushahidi unatayarishwa. Matoleo ya awali "
+"yamehifadhiwa."
+
+msgid "Evidence-grounded agricultural guidance"
+msgstr "Mwongozo wa kilimo unaotegemea ushahidi"
+
+msgid "Retrieved evidence"
+msgstr "Ushahidi uliopatikana"
+
+msgid "Saved guidance"
+msgstr "Mwongozo uliohifadhiwa"
+
+msgid ""
+"Approximate administrative-area weather, not an exact farm observation."
+msgstr ""
+"Hali ya hewa ya kukadiria kwa eneo la kiutawala, si kipimo cha shamba "
+"lenyewe."
+
+msgid "Earlier advisory versions remain unchanged."
+msgstr "Matoleo ya awali ya ushauri yanabaki bila kubadilishwa."
+
+msgid "Generate a new advisory with this weather"
+msgstr "Tengeneza ushauri mpya kwa kutumia hali hii ya hewa"
+
+msgid "Growing location"
+msgstr "Eneo la kilimo"
+
+msgid "Relative humidity"
+msgstr "Unyevunyevu wa hewa"
+
+msgid "Retry Weather"
+msgstr "Jaribu tena kupata hali ya hewa"
+
+msgid ""
+"Saved weather belongs to a different growing location and is shown only in "
+"history."
+msgstr ""
+"Hali ya hewa iliyohifadhiwa ni ya eneo jingine la kilimo na inaonyeshwa "
+"kwenye historia pekee."
+
+msgid ""
+"The growing location is saved, but verified weather coordinates are "
+"unavailable."
+msgstr ""
+"Eneo la kilimo limehifadhiwa, lakini viwianishi vilivyothibitishwa vya hali "
+"ya hewa havipatikani."
+
+msgid "The weather provider did not respond. Please retry."
+msgstr "Mtoa huduma ya hali ya hewa hakujibu. Tafadhali jaribu tena."
+
+msgid "Weather has not yet been retrieved for this saved growing location."
+msgstr ""
+"Hali ya hewa bado haijapatikana kwa eneo hili la kilimo lililohifadhiwa."
+
+msgid "Weather reference area"
+msgstr "Eneo linalotumika kukadiria hali ya hewa"
+
+msgid "Weather retrieval is in progress."
+msgstr "Hali ya hewa inatafutwa."
+
+msgid "Weather was retrieved but could not be saved. Please retry."
+msgstr ""
+"Hali ya hewa imepatikana lakini haikuweza kuhifadhiwa. Tafadhali jaribu "
+"tena."
+
+msgid ""
+"Case-specific guidance uses retrieved agricultural publications. Consult the"
+" source titles and publishers to understand their origin and scope."
+msgstr ""
+"Mwongozo wa kesi hutumia machapisho ya kilimo yaliyopatikana. Angalia majina"
+" ya vyanzo na wachapishaji ili kuelewa asili na upeo wake."
+
+msgid ""
+"Evidence-supported crop inspection, management, and prevention guidance."
+msgstr ""
+"Mwongozo wa ukaguzi, usimamizi na kinga ya mazao unaoungwa mkono na "
+"ushahidi."
+
+msgid "Generate New Advisory"
+msgstr "Tengeneza Ushauri Mpya"
+
+msgid "Guidance grounded in retrieved agricultural sources"
+msgstr "Mwongozo unaotegemea vyanzo vya kilimo vilivyopatikana"
+
+msgid "Recorded after the original diagnosis."
+msgstr "Ilirekodiwa baada ya utambuzi wa awali."
+
+msgid "Recorded near the diagnosis time."
+msgstr "Ilirekodiwa karibu na wakati wa utambuzi."
+
+msgid ""
+"Saved observation, not live weather; weather alone cannot confirm a disease."
+msgstr ""
+"Kipimo kilichohifadhiwa, si hali ya hewa ya moja kwa moja; hali ya hewa "
+"pekee haiwezi kuthibitisha ugonjwa."
+
+msgid "Approximate administrative area"
+msgstr "Eneo la kiutawala la kukadiria"
+
+msgid "Cached observation"
+msgstr "Kipimo kutoka hifadhi ya muda"
+
+msgid "Current Weather"
+msgstr "Hali ya Hewa ya Sasa"
+
+msgid ""
+"Current weather is unavailable. Previous observations remain in Weather "
+"History."
+msgstr ""
+"Hali ya hewa ya sasa haipatikani. Vipimo vya awali vimehifadhiwa katika "
+"Historia ya Hali ya Hewa."
+
+msgid "Last observed"
+msgstr "Kipimo cha mwisho"
+
+msgid "Latest provider observation"
+msgstr "Kipimo cha karibuni kutoka kwa mtoa huduma"
+
+msgid "Precision not recorded"
+msgstr "Usahihi wa eneo haukurekodiwa"
+
+msgid "Recently checked weather is shown to respect the refresh interval."
+msgstr ""
+"Hali ya hewa iliyokaguliwa hivi karibuni inaonyeshwa ili kuheshimu muda kati"
+" ya maombi."
+
+msgid "Refresh Weather"
+msgstr "Sasisha Hali ya Hewa"
+
+msgid "Refreshing weather…"
+msgstr "Hali ya hewa inasasishwa…"
+
+msgid "Registered farm coordinates"
+msgstr "Viwianishi vya shamba lililosajiliwa"
+
+msgid ""
+"The provider has no newer observation. The recorded observation time is "
+"unchanged."
+msgstr ""
+"Mtoa huduma hana kipimo kipya zaidi. Muda wa kipimo kilichorekodiwa "
+"haujabadilika."
+
+msgid "Updated weather observation saved."
+msgstr "Kipimo kipya cha hali ya hewa kimehifadhiwa."
+
+msgid "Weather History"
+msgstr "Historia ya Hali ya Hewa"
+
+msgid "Choose a leaf photograph"
+msgstr "Chagua picha ya jani"
+
+msgid ""
+"Required. Browse or drag and drop a JPEG, PNG, or WebP image, up to 10 MB."
+msgstr ""
+"Inahitajika. Chagua picha ya JPEG, PNG au WebP, au iburute na kuiachia hapa."
+" Ukubwa usizidi MB 10."
+
+msgid "Replace photo"
+msgstr "Badilisha picha"
+
+msgid "Remove photo"
+msgstr "Ondoa picha"
+
+msgid ""
+"This image result is uncertain: confidence is below the provisional "
+"%(threshold)s%% threshold. Agricultural guidance remains available."
+msgstr ""
+"Matokeo haya ya picha hayana uhakika: kiwango cha uhakika kiko chini ya "
+"kizingiti cha muda cha %(threshold)s%%. Mwongozo wa kilimo bado unapatikana."
+
+msgid ""
+"Model uncertainty: the confidence is below the provisional %(threshold)s%% "
+"threshold, so this result is uncertain."
+msgstr ""
+"Kutokuwa na uhakika kwa modeli: kiwango cha uhakika kiko chini ya kizingiti "
+"cha muda cha %(threshold)s%%, hivyo matokeo haya hayana uhakika."
+
+msgid "Profile location"
+msgstr "Mahali pa makazi kwenye wasifu"
+
+msgid "Verified (simulated for local demonstration)"
+msgstr "Imethibitishwa (hali ya kuigiza kwa maonyesho ya ndani)"
+
+msgid ""
+"Local demonstration only; not independent professional credential "
+"verification."
+msgstr ""
+"Kwa maonyesho ya ndani pekee; sifa za kitaaluma hazijathibitishwa kwa "
+"tathmini huru."
+
+msgid "Administrator-managed verification"
+msgstr "Uthibitishaji unaosimamiwa na msimamizi"
+
+msgid "Translated from the original English message"
+msgstr "Imetafsiriwa kutoka ujumbe asili wa Kiingereza"
+
+msgid "Bacterial Spot"
+msgstr "Madoa yanayosababishwa na bakteria"
+
+msgid "Healthy"
+msgstr "Lenye afya"
+
+msgid "Septoria Leaf Spot"
+msgstr "Madoa ya majani ya Septoria"
+
+msgid "Target Spot"
+msgstr "Madoa yenye umbo la shabaha"
+
+msgid "Tomato Mosaic Virus"
+msgstr "Virusi vya mosaiki ya nyanya"
+
+msgid "Tomato Yellow Leaf Curl Virus"
+msgstr "Virusi vya kukunjamana na kuwa njano kwa majani ya nyanya"
+
+msgid "Two-spotted Spider Mite"
+msgstr "Utitiri wenye madoa mawili"
+
+msgid "Translated from the original English text"
+msgstr "Imetafsiriwa kutoka maandishi asili ya Kiingereza"

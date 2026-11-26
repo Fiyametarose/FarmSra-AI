@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}<section class="card registration-card">
+<h1>{% trans "Delete Farm" %}</h1><p><strong>{{ farm.name }}</strong></p>
+{% if has_crops %}<p>{% trans "This farm has crop records. It will be archived with its crops to preserve diagnosis history. Reassign crops first if they should remain active." %}</p>
+{% else %}<p>{% trans "Delete this farm permanently? This action cannot be undone." %}</p>{% endif %}
+<form method="post">{% csrf_token %}<div class="form-actions farm-form-actions"><button class="btn-secondary farm-delete-action" type="submit">{% if has_crops %}{% trans "Confirm archive" %}{% else %}{% trans "Confirm deletion" %}{% endif %}</button><a class="btn-secondary" href="{% url 'farm-list' %}">{% trans "Cancel" %}</a></div></form>
+</section>{% endblock %}

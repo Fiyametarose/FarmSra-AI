@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n advisory_display static consultation_content %}
 {% block nav_diagnose %}active{% endblock %}
 {% block breadcrumb %}{% trans "Diagnose Crop" %} / {{ case.get_crop_display }} / {% trans "Diagnosis Result" %}{% endblock %}
 
@@ -58,63 +58,10 @@
       </div>
     </div>
 
-    <section class="card" style="padding: 1.5rem; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 2rem;">
-      <h2 style="font-size: 1.1rem; margin: 0 0 0.75rem;">{% trans "Case Weather Snapshot" %}</h2>
-      {% if case.weather_context %}
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.75rem; margin-bottom: 1rem;">
-          <div><strong>{{ case.weather_context.temperature|default_if_none:"—" }}°C</strong><br><small>{% trans "Temperature" %}</small></div>
-          <div><strong>{{ case.weather_context.humidity|default_if_none:"—" }}%</strong><br><small>{% trans "Humidity" %}</small></div>
-          <div><strong>{{ case.weather_context.precipitation|default_if_none:"—" }} mm</strong><br><small>{% trans "Precipitation" %}</small></div>
-          <div><strong>{{ case.weather_context.wind_speed|default_if_none:"—" }} km/h</strong><br><small>{% trans "Wind speed" %}</small></div>
-        </div>
-        <p style="font-size: 0.82rem; color: var(--muted); margin: 0 0 1rem;">
-          {{ case.weather_context.condition }} · {{ case.weather_context.location_name }}
-          {% if case.weather_context.location_source == 'farm_profile' %}({% trans "Approximate town-level weather location" %}){% endif %}
-          ({{ case.weather_context.get_location_source_display }}) ·
-          {% trans "Observed" %} {{ case.weather_context.observed_at|date:"d M Y, H:i" }} · {{ case.weather_context.provider }}
-        </p>
-        {% if weather_is_late_lookup %}
-          <p class="callout callout-warning" style="font-size: 0.82rem; margin: 0 0 1rem;">
-            {% trans "This is a later current-weather lookup, not weather recorded at the original diagnosis time." %}
-          </p>
-        {% endif %}
-        <p style="font-size: 0.78rem; color: var(--muted); margin: 0 0 1rem;">
-          {% blocktrans with age=case.weather_context.observed_at|timesince %}Latest saved observation was taken {{ age }} ago. Weather is shown only from observations recorded for this case; it is not refreshed automatically and is supporting context, not proof of disease.{% endblocktrans %}
-        </p>
-        {% if weather_snapshots|length > 1 %}
-          <details style="margin: 0 0 1rem;">
-            <summary style="cursor: pointer; font-weight: 700; font-size: 0.88rem;">{% trans "Weather observation history" %}</summary>
-            <ul style="margin: 0.5rem 0 0; padding-left: 1.2rem; font-size: 0.82rem;">
-              {% for item in weather_snapshots %}
-                <li>{{ item.observed_at|date:"d M Y, H:i" }} · {{ item.location_name }} · {{ item.temperature|default_if_none:"—" }}°C · {{ item.humidity|default_if_none:"—" }}% · {{ item.precipitation|default_if_none:"—" }} mm · {{ item.condition }}</li>
-              {% endfor %}
-            </ul>
-          </details>
-        {% endif %}
-      {% else %}
-        <p style="font-size: 0.88rem; color: var(--muted);">
-          {% if weather_auto_capture_eligible %}
-            {% trans "No weather snapshot has been saved for this case." %}
-          {% else %}
-            {% trans "Historical weather was not recorded for this diagnosis. You can look up current weather, which will be labeled with its actual observation time." %}
-          {% endif %}
-        </p>
-      {% endif %}
-      <form action="{% url 'weather:capture-case-weather' case.id %}" method="post" id="case-weather-form" style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
-        {% csrf_token %}
-        <input type="text" name="location" value="{{ case.location }}" placeholder="{% trans 'Enter a specific location' %}" style="flex: 1; min-width: 240px;">
-        <input type="hidden" name="capture_mode" id="weather-capture-mode" value="">
-        {% if case.weather_context %}<input type="hidden" name="replace" value="1">{% endif %}
-        <button class="button button-outline" type="submit">
-          {% if case.weather_context %}{% trans "Replace saved snapshot with corrected current weather" %}{% elif weather_auto_capture_eligible %}{% trans "Capture weather" %}{% else %}{% trans "Look up current weather" %}{% endif %}
-        </button>
-      </form>
-    </section>
-
     {% if case.status == 'completed' %}
 
       <!-- Primary Result Split Card -->
-      <section class="card diagnosis-result-card" style="padding: 2.5rem; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 2rem; align-items: center;">
+      <section id="diagnosis-prediction" class="card diagnosis-result-card" style="padding: 2.5rem; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 2rem; align-items: center;">
 
         <!-- Left: Uploaded Leaf Image -->
         <div style="border-radius: 12px; overflow: hidden; background: #000; border: 1px solid var(--border); height: 320px; display: flex; align-items: center; justify-content: center; position: relative;">
@@ -130,8 +77,11 @@
             {% trans "Tentative AI Assessment" %}
           </div>
           <h2 style="font-size: 2.1rem; font-weight: 800; color: var(--text); margin: 0 0 0.5rem 0; letter-spacing: -0.02em;">
-            {{ case.display_prediction }}
+            {{ case.localized_prediction }}
           </h2>
+          {% if case.is_uncertain %}
+          <p class="help-text" role="status">{% blocktrans with threshold=confidence_threshold_percent %}This image result is uncertain: confidence is below the provisional {{ threshold }}% threshold. Agricultural guidance remains available.{% endblocktrans %}</p>
+          {% endif %}
           <p style="font-size: 0.95rem; color: var(--muted); margin: 0 0 1.5rem 0; line-height: 1.5;">
             {% trans "Top visual match identified by the convolutional neural network for this" %} {{ case.get_crop_display|lower }} {% trans "leaf." %}
           </p>
@@ -166,10 +116,6 @@
             <div class="callout callout-warning" style="margin-bottom: 1rem; font-size: 0.85rem;">
               <strong>{% trans "Outside disease scope" %}:</strong> {% trans "The model predicted two-spotted spider mites (pest infestation). Output preserved, but pathological disease guidance is not applicable." %}
             </div>
-          {% elif case.is_uncertain %}
-            <div class="callout callout-warning" style="margin-bottom: 1rem; font-size: 0.85rem;">
-              <strong>{% trans "Uncertain classification" %}:</strong> {% blocktrans %}Confidence is below the provisional {{ confidence_threshold_percent }}% threshold. Re-examine symptoms or seek verification from an agricultural expert.{% endblocktrans %}
-            </div>
           {% endif %}
 
           <div style="font-size: 0.82rem; color: var(--muted); line-height: 1.45;">
@@ -182,7 +128,7 @@
     {% elif case.status == 'failed' %}
       <section class="card callout-danger" style="padding: 2rem; border-radius: 16px; margin-bottom: 2rem;">
         <h2 style="font-size: 1.3rem; font-weight: 800; margin: 0 0 0.5rem 0;">{% trans "Analysis could not be completed" %}</h2>
-        <p style="font-size: 0.95rem; margin: 0 0 1rem 0;">{{ case.failure_message }}</p>
+        <p style="font-size: 0.95rem; margin: 0 0 1rem 0;">{% trans case.failure_message %}</p>
         <p style="font-size: 0.88rem; color: var(--muted);">{% trans "Your case record and image remain saved. You can try uploading a clearer photograph." %}</p>
       </section>
     {% else %}
@@ -193,6 +139,7 @@
     {% endif %}
 
     <!-- Agricultural Guidance Section -->
+    {% include "weather/case_summary.html" %}
     {% if case.status == 'completed' and case.predicted_class %}
       <section class="card" style="border-radius: 16px; border: 1px solid var(--border); background: var(--surface); padding: 2rem; margin-bottom: 2rem; box-shadow: 0 4px 16px rgba(0,0,0,0.03);">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
@@ -202,7 +149,7 @@
             </div>
             <div>
               <h2 style="font-size: 1.3rem; font-weight: 800; margin: 0; color: var(--text);">{% trans "Agricultural Advisory Guidance" %}</h2>
-              <span style="font-size: 0.82rem; color: var(--muted);">{% trans "Grounded evidence retrieved from regional research literature" %}</span>
+              <span style="font-size: 0.82rem; color: var(--muted);">{% trans "Guidance grounded in retrieved agricultural sources" %}</span>
             </div>
           </div>
           {% if advisory_version %}
@@ -212,30 +159,12 @@
           {% endif %}
         </div>
 
+        {% include "advisory/_generation_progress.html" %}
         {% if advisory_version %}
-          <div style="background: var(--surface-alt); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border); font-size: 0.95rem; line-height: 1.65; color: var(--text); white-space: pre-wrap; margin-bottom: 1.5rem;">{{ advisory_version.content }}</div>
+          {% include "advisory/_uncertain_advisory_notice.html" with version=advisory_version %}
+          {% include "advisory/_advisory_sections.html" with version=advisory_version only %}
 
-          {% if advisory_version.source_references %}
-            <div style="padding-top: 1rem; border-top: 1px solid var(--border);">
-              <h3 style="font-size: 1rem; font-weight: 700; margin: 0 0 0.75rem 0; color: var(--text);">
-                {% trans "Retrieved Research Citations & Sources" %}
-              </h3>
-              <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                {% for source in advisory_version.source_references %}
-                  <div style="font-size: 0.85rem; background: var(--surface); padding: 0.85rem; border-radius: 8px; border: 1px solid var(--border);">
-                    <div style="font-weight: 600; color: var(--text); margin-bottom: 0.25rem;">
-                      {{ source.title }}
-                      {% if source.url %}<a href="{{ source.url }}" target="_blank" rel="noopener noreferrer" style="color: var(--brand); margin-left: 0.5rem;">[Source Link ↗]</a>{% endif %}
-                    </div>
-                    <div style="font-size: 0.78rem; color: var(--muted);">
-                      {{ source.publisher }}{% if source.date %} · {{ source.date }}{% endif %}
-                    </div>
-                    {% if source.evidence_tier == 'educational_prototype' %}<div style="font-size: 0.75rem; color: #8a5a00;">{% trans "Educational prototype evidence, not professionally verified" %}</div>{% endif %}
-                  </div>
-                {% endfor %}
-              </div>
-            </div>
-          {% endif %}
+
 
         {% else %}
           <div style="text-align: center; padding: 2rem 1rem; background: var(--surface-alt); border-radius: 12px; border: 1px dashed var(--border);">
@@ -270,44 +199,13 @@
       </section>
     {% endif %}
 
-    {% if case.status == 'completed' and case.predicted_class and advisory_version %}
-      <section id="action-tracking" class="card" style="border-radius: 16px; border: 1px solid var(--border); background: var(--surface); padding: 2rem; margin-bottom: 2rem;">
-        <h2 style="font-size: 1.3rem; font-weight: 800; margin: 0 0 0.35rem 0;">{% trans "Recommended Action Tracking" %}</h2>
-        <p style="font-size: 0.88rem; color: var(--muted); margin: 0 0 1.25rem 0;">{% blocktrans with version=advisory_version.version %}Track what you do for advisory version {{ version }}. Only you can change these statuses.{% endblocktrans %}</p>
-        {% for action in tracked_actions %}
-          <form method="post" action="{% url 'update-action' action.id %}" style="padding: 1rem; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 0.75rem;">
-            {% csrf_token %}
-            <strong style="font-size: 0.9rem;">{{ action.section_label }}</strong>
-            <p style="white-space: pre-wrap; font-size: 0.9rem; margin: 0.35rem 0 0.75rem;">{{ action.recommendation }}</p>
-            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: flex-end;">
-              <label style="font-size: 0.82rem;">{% trans "Status" %}<br>{{ action.form.status }}</label>
-              <label style="font-size: 0.82rem; flex: 1; min-width: 200px;">{% trans "Notes (optional)" %}<br>{{ action.form.farmer_notes }}</label>
-              <button type="submit" class="button button-outline" style="padding: 0.45rem 1rem; font-size: 0.85rem;">{% trans "Update" %}</button>
-            </div>
-            <span style="font-size: 0.78rem; color: var(--muted);">{% trans "Status changed" %}: {{ action.status_changed_at|date:"d M Y, H:i" }}</span>
-          </form>
-        {% empty %}
-          <p style="color: var(--muted);">{% trans "This advisory has no trackable actions." %}</p>
-        {% endfor %}
-        {% if action_history %}
-          <details style="margin-top: 1rem;">
-            <summary style="cursor: pointer; font-weight: 700;">{% trans "Action history from other advisory versions" %}</summary>
-            <ul style="margin: 0.75rem 0 0; padding-left: 1.2rem; font-size: 0.88rem;">
-              {% for action in action_history %}
-                <li style="margin-bottom: 0.5rem;">
-                  <strong>{{ action.get_status_display }}</strong> · {% trans "Advisory version" %} {{ action.advisory_version.version }} · {{ action.advisory_version.diagnosis.reference }} · {{ action.status_changed_at|date:"d M Y, H:i" }}<br>
-                  {{ action.recommendation|truncatechars:160 }}{% if action.farmer_notes %}<br><em>{{ action.farmer_notes }}</em>{% endif %}
-                </li>
-              {% endfor %}
-            </ul>
-          </details>
-        {% endif %}
-      </section>
-    {% endif %}
-
     {% if case.status == 'completed' and case.predicted_class %}
       <section id="follow-ups" class="card" style="border-radius: 16px; border: 1px solid var(--border); background: var(--surface); padding: 2rem; margin-bottom: 2rem;">
-        <h2 style="font-size: 1.3rem; font-weight: 800; margin: 0 0 1rem 0;">{% trans "Follow-up Observations and Reassessment" %}</h2>
+        <h2 class="crop-follow-up-heading">{% trans "Crop Follow-up" %}</h2>
+
+        {% if follow_up_form %}
+          {% include "diagnoses/_follow_up_form.html" %}
+        {% endif %}
 
         {% if assessments|length > 1 %}
           <h3 style="font-size: 1rem; margin: 0 0 0.5rem;">{% trans "Assessments" %}</h3>
@@ -322,13 +220,10 @@
           </ul>
         {% endif %}
 
+        <h3 class="follow-up-history-heading">{% trans "Previous follow-ups" %}</h3>
         {% for item in follow_ups %}
-          <article style="border: 1px solid var(--border); border-radius: 12px; padding: 1rem; margin-bottom: 0.75rem;">
-            <strong>{{ item.observed_at|date:"d M Y, H:i" }}</strong>
-            {% if item.symptoms %}<p style="margin: 0.4rem 0 0;"><strong>{% trans "Symptoms" %}:</strong> {{ item.symptoms|linebreaksbr }}</p>{% endif %}
-            {% if item.notes %}<p style="margin: 0.4rem 0 0;"><strong>{% trans "Progress notes" %}:</strong> {{ item.notes|linebreaksbr }}</p>{% endif %}
-            {% if item.actions_taken %}<p style="margin: 0.4rem 0 0;"><strong>{% trans "Actions taken" %}:</strong> {{ item.actions_taken|linebreaksbr }}</p>{% endif %}
-            {% if item.image %}<img src="{% url 'follow-up-image' root_case.id item.id %}" alt="{% trans 'Follow-up photograph' %}" style="display: block; max-width: 220px; border-radius: 10px; margin-top: 0.6rem;">{% endif %}
+          <article class="follow-up-entry">
+            {% include "diagnoses/_follow_up_observation.html" %}
             <div style="margin-top: 0.75rem;">
               {% if item.reassessment_requested_at %}
                 <span style="font-size: 0.85rem; color: var(--muted);">
@@ -336,11 +231,12 @@
                   {% if item.reassessment %}· <a href="{% url 'case-detail' item.reassessment_id %}" style="color: var(--brand);">{% trans "View reassessment" %}</a>{% else %}· {% trans "Symptoms-based guidance update, no new image classification" %}{% endif %}
                 </span>
               {% elif not case.parent_case_id %}
+                <details class="follow-up-reassessment"><summary>{% trans "Request Reassessment" %}</summary>
                 <form method="post" action="{% url 'case-reassess' root_case.id item.id %}">
                   {% csrf_token %}
                   <button type="submit" class="button button-primary" style="padding: 0.45rem 1rem; font-size: 0.85rem;">{% trans "Request Reassessment" %}</button>
                   <span style="font-size: 0.78rem; color: var(--muted);">{% if item.image %}{% trans "The new photograph will be classified." %}{% else %}{% trans "No photograph: guidance is updated from your observations; no new image classification." %}{% endif %}</span>
-                </form>
+                </form></details>
               {% endif %}
             </div>
           </article>
@@ -348,18 +244,6 @@
           <p style="color: var(--muted);">{% trans "No follow-up observations yet." %}</p>
         {% endfor %}
 
-        {% if follow_up_form %}
-          <form method="post" enctype="multipart/form-data" action="{% url 'case-follow-up' case.id %}" style="margin-top: 1.25rem; display: grid; gap: 0.75rem;">
-            {% csrf_token %}
-            <h3 style="font-size: 1rem; margin: 0;">{% trans "Add a follow-up" %}</h3>
-            {{ follow_up_form.non_field_errors }}
-            {{ follow_up_form.request_token }}
-            {% for field in follow_up_form.visible_fields %}
-              <label style="font-size: 0.85rem;">{{ field.label }}<br>{{ field }}{{ field.errors }}</label>
-            {% endfor %}
-            <div><button type="submit" class="button button-outline" style="padding: 0.5rem 1.1rem; font-size: 0.88rem;">{% trans "Save Follow-up" %}</button></div>
-          </form>
-        {% endif %}
       </section>
     {% endif %}
 
@@ -389,7 +273,7 @@
               <strong style="margin-left: 0.35rem; color: var(--text);">{{ active_referral.get_state_display }}</strong>
             </div>
             <span class="badge badge-{% if active_referral.state == 'reviewed' %}success{% else %}warning{% endif %}" style="padding: 0.3rem 0.75rem; border-radius: 9999px; font-size: 0.8rem;">
-              {{ active_referral.state|upper }}
+              {{ active_referral.get_state_display|upper }}
             </span>
           </div>
 
@@ -403,14 +287,14 @@
               </div>
 
               <div style="margin-bottom: 1rem;">
-                <strong style="font-size: 0.85rem; color: var(--muted); display: block; margin-bottom: 0.25rem;">{% trans "Clinical Findings & Observations" %}:</strong>
-                <p style="font-size: 0.92rem; color: var(--text); line-height: 1.5; margin: 0; white-space: pre-wrap;">{{ active_referral.review.findings }}</p>
+                <strong style="font-size: 0.85rem; color: var(--muted); display: block; margin-bottom: 0.25rem;">{% trans "Crop Findings & Observations" %}:</strong>
+                <p style="font-size: 0.92rem; color: var(--text); line-height: 1.5; margin: 0; white-space: pre-wrap;">{% consultation_text active_referral.review 'findings' as displayed_narrative %}{{ displayed_narrative.text }}{% if displayed_narrative.translated %}<small class="muted">{% trans "Translated from the original English text" %}</small>{% endif %}</p>
               </div>
 
               {% if active_referral.review.next_steps %}
                 <div style="padding-top: 0.75rem; border-top: 1px solid var(--border);">
                   <strong style="font-size: 0.85rem; color: var(--muted); display: block; margin-bottom: 0.25rem;">{% trans "Recommended Next Steps" %}:</strong>
-                  <p style="font-size: 0.92rem; color: var(--text); line-height: 1.5; margin: 0; white-space: pre-wrap;">{{ active_referral.review.next_steps }}</p>
+                  <p style="font-size: 0.92rem; color: var(--text); line-height: 1.5; margin: 0; white-space: pre-wrap;">{% consultation_text active_referral.review 'next_steps' as displayed_narrative %}{{ displayed_narrative.text }}{% if displayed_narrative.translated %}<small class="muted">{% trans "Translated from the original English text" %}</small>{% endif %}</p>
                 </div>
               {% endif %}
             </div>
@@ -433,8 +317,8 @@
         {% if active_referral.state == 'assigned' or active_referral.state == 'reviewed' %}
           <div style="margin-top: 1.5rem;">
             <h3>{% trans "Case Messages" %}</h3>
-            {% for item in expert_messages %}<p><strong>{{ item.sender.get_full_name|default:item.sender.get_role_display }}</strong> · {{ item.created_at|date:"d M Y, H:i" }}{% if item.read_at %} · {% trans "Read" %}{% endif %}<br>{{ item.body|linebreaksbr }}</p>{% empty %}<p>{% trans "No messages yet." %}</p>{% endfor %}
-            <form action="{% url 'expert-send-message' active_referral.id %}" method="post">{% csrf_token %}{{ message_form.body }}<button class="button button-primary" type="submit">{% trans "Send Message" %}</button></form>
+            {% for item in expert_messages %}<p><strong>{{ item.sender.get_full_name|default:item.sender.get_role_display }}</strong> · {{ item.created_at|date:"d M Y, H:i" }}{% if item.read_at %} · {% trans "Read" %}{% endif %}<br>{% consultation_message item as displayed_message %}{{ displayed_message.text|linebreaksbr }}{% if displayed_message.translated %}<br><small class="muted">{% trans "Translated from the original English message" %}</small>{% endif %}</p>{% empty %}<p>{% trans "No messages yet." %}</p>{% endfor %}
+            <form action="{% url 'expert-send-message' active_referral.id %}" method="post">{% csrf_token %}{{ message_form.non_field_errors }}{{ message_form.body }}{{ message_form.body.errors }}<button class="button button-primary" type="submit">{% trans "Send Message" %}</button></form>
           </div>
         {% endif %}
 
@@ -471,7 +355,7 @@
                 <strong>{% trans "Review by Expert" %}</strong>
                 <span class="badge" style="background: #9e9e9e; color: white; font-size: 0.7rem; border-radius: 9999px; padding: 0.15rem 0.5rem;">{% trans "Consent Revoked" %}</span>
               </div>
-              <p style="font-size: 0.85rem; margin: 0; color: var(--text);">{{ ref.review.findings }}</p>
+              <p style="font-size: 0.85rem; margin: 0; color: var(--text);">{% consultation_text ref.review 'findings' as displayed_narrative %}{{ displayed_narrative.text }}{% if displayed_narrative.translated %}<small class="muted">{% trans "Translated from the original English text" %}</small>{% endif %}</p>
             </div>
           {% endfor %}
         </div>
@@ -479,7 +363,7 @@
 
       {% if revoked_messages %}
         <div style="margin-top: 1.5rem;"><h3>{% trans "Messages retained after consent revocation" %}</h3>
-          {% for item in revoked_messages %}<p><strong>{{ item.sender.get_full_name|default:item.sender.get_role_display }}</strong> · {{ item.created_at|date:"d M Y, H:i" }}<br>{{ item.body|linebreaksbr }}</p>{% endfor %}
+          {% for item in revoked_messages %}<p><strong>{{ item.sender.get_full_name|default:item.sender.get_role_display }}</strong> · {{ item.created_at|date:"d M Y, H:i" }}<br>{% consultation_message item as displayed_message %}{{ displayed_message.text|linebreaksbr }}{% if displayed_message.translated %}<br><small class="muted">{% trans "Translated from the original English message" %}</small>{% endif %}</p>{% endfor %}
         </div>
       {% endif %}
 
@@ -490,36 +374,4 @@
 
 {% block scripts %}
   {% if advisory_updating %}<script>window.setTimeout(() => window.location.reload(), 5000);</script>{% endif %}
-  {% if weather_auto_capture_eligible and not case.weather_context and case.location or case.status == 'completed' and case.predicted_class and not advisory_version %}
-    <script>
-      window.addEventListener("load", async () => {
-        const weatherKey = "weather-capture-{{ case.id }}";
-        {% if weather_auto_capture_eligible and not case.weather_context and case.location %}
-        if (!sessionStorage.getItem(weatherKey)) {
-          sessionStorage.setItem(weatherKey, "attempted");
-          document.getElementById("weather-capture-mode").value = "automatic";
-          document.getElementById("case-weather-form").requestSubmit();
-          return;
-        }
-        {% endif %}
-        {% if case.status == 'completed' and case.predicted_class and not advisory_version %}
-        const labels = {
-          preparing: "{% trans 'Preparing advisory.' %}",
-          retrieving: "{% trans 'Retrieving agricultural evidence.' %}",
-          generating: "{% trans 'Generating recommendations.' %}",
-          unavailable: "{% trans 'Advisory unavailable. Retry available.' %}"
-        };
-        const poll = async () => {
-          const response = await fetch("{% url 'advisory-status' case.id %}", {headers: {"X-Requested-With": "XMLHttpRequest"}});
-          if (!response.ok) return;
-          const result = await response.json();
-          document.getElementById("advisory-progress").textContent = result.error || labels[result.stage] || labels.preparing;
-          if (result.status === "succeeded") window.location.reload();
-          else if (result.status !== "failed") window.setTimeout(poll, 2000);
-        };
-        poll();
-        {% endif %}
-      });
-    </script>
-  {% endif %}
 {% endblock %}

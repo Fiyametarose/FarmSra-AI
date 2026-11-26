@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<section class="card registration-card farm-registration-card">
+<h1>{% if is_edit %}{% trans "Edit farm" %}{% else %}{% trans "Add farm" %}{% endif %}</h1>
+<form method="post" class="compact-form">{% csrf_token %}{{ form.non_field_errors }}
+<p><label for="id_name">{% trans "Farm name" %}</label>{{ form.name }}{{ form.name.errors }}</p>
+{% include "weather/admin_location_fields.html" %}
+<div class="form-actions farm-form-actions">
+<button class="btn-primary" type="submit">{% if is_edit %}{% trans "Save Changes" %}{% else %}{% trans "Save Farm" %}{% endif %}</button>
+<a class="btn-secondary" href="{% if return_to_crop %}{% url 'crop-add' %}{% else %}{% url 'farm-list' %}{% endif %}">{% trans "Cancel" %}</a>
+{% if is_edit %}<a class="btn-secondary farm-delete-action" href="{% url 'farm-delete' farm.pk %}">{% trans "Delete Farm" %}</a>{% endif %}
+</div>
+</form></section>
+{% endblock %}

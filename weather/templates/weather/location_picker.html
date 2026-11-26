@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block breadcrumb %}{% trans "Farm Location" %}{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+{% endblock %}
+{% block content %}
+<section class="card" style="max-width:900px;margin:auto;padding:1.5rem;">
+  <h1>{% trans "Select farm coordinates on map" %}</h1>
+  <p><strong>{% if crop %}{{ crop.name }}{% else %}{% trans "Registered farm" %}{% endif %}</strong></p>
+  <p>{{ recorded_location }}</p>
+  <p>{% trans "Move and zoom the map, then click your actual farm. The map center is only a starting area, not a saved farm location. You can also enter coordinates manually." %}</p>
+  <div id="farm-map" style="height:420px;border:1px solid var(--line);border-radius:8px;" aria-label="{% trans 'Farm Location' %}"></div>
+  <p id="map-status" role="status" data-failed="{% trans 'Map tiles are unavailable. Try again later, or use your position while at the farm and confirm it.' %}" data-located="{% trans 'Check this position and confirm it only if you are at your farm.' %}" data-denied="{% trans 'Position could not be obtained. Search a nearby locality or try the map again.' %}">{% trans "Click the map to mark the farm, then confirm the pin." %}</p>
+  <button type="button" id="locate-farm" class="weather-refresh">{% trans "Use my position while at the farm" %}</button>
+  <form method="post" id="farm-coordinate-form" class="coordinate-form">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="coordinate-inputs">
+      <div><label for="id_latitude">{{ form.latitude.label }}</label>{{ form.latitude }}{{ form.latitude.errors }}</div>
+      <div><label for="id_longitude">{{ form.longitude.label }}</label>{{ form.longitude }}{{ form.longitude.errors }}</div>
+    </div>
+    <label class="coordinate-confirm" for="id_confirm">{{ form.confirm }} <span>{{ form.confirm.label }}</span></label>
+    {{ form.confirm.errors }}
+    <button class="coordinate-save" type="submit">{% trans "Save farm coordinates" %}</button>
+    <a href="{% url 'dashboard' %}" class="button button-secondary">{% trans "Dashboard" %}</a>
+  </form>
+  <p class="weather-note">{% trans "Address search uses Open-Meteo and Photon / OpenStreetMap. Nearby landmarks are not treated as your farm." %}</p>
+</section>
+{{ map_config|json_script:"farm-map-config" }}
+{% endblock %}
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="{% static 'js/farm-location-picker.js' %}" defer></script>
+{% endblock %}

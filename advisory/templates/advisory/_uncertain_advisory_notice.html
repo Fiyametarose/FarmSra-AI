@@ -1,0 +1,11 @@
+{% load i18n advisory_display %}
+{% legacy_uncertain_advisory version as historical_limited %}
+{% if historical_limited %}
+<div class="callout callout-warning" role="status">
+  <p>{% trans "This historical advisory contains limited guidance for an uncertain result. Its saved content is unchanged. Request a new evidence-grounded version to obtain fuller guidance." %}</p>
+  <form method="post" action="{% url 'generate-advisory' version.diagnosis_id %}">
+    {% csrf_token %}
+    <button type="submit" class="button button-primary">{% trans "Request a new advisory version" %}</button>
+  </form>
+</div>
+{% endif %}

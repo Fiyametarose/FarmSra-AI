@@ -1,0 +1,31 @@
+{% load i18n %}
+{% if historical_advisory %}
+<p role="note">{% trans "The earlier advisory was incomplete. It remains saved in history; new guidance is generated as a separate version." %}</p>
+{% endif %}
+{% if advisory_error %}
+<p class="callout callout-warning" role="alert">{{ advisory_error }}</p>
+<form method="post" action="{% url 'generate-advisory' case.id %}">{% csrf_token %}
+  <button type="submit" class="button button-primary">{% trans "Request a new advisory version" %}</button>
+</form>
+{% endif %}
+{% if advisory_pending %}
+<p class="callout" role="status" id="guidance-generation-progress">{% trans "New evidence-grounded guidance is being prepared. Earlier versions remain saved." %}</p>
+<script>
+(() => {
+  const node = document.getElementById("guidance-generation-progress");
+  const poll = async () => {
+    try {
+      const response = await fetch("{% url 'advisory-status' case.id %}", {headers: {"X-Requested-With": "XMLHttpRequest"}});
+      if (!response.ok) return;
+      const result = await response.json();
+      if (result.status === "succeeded" && result.version_id) { window.location.reload(); return; }
+      if (result.error) node.textContent = result.error;
+      if (result.status !== "failed") window.setTimeout(poll, 2000);
+    } catch (_) {
+      node.textContent = "{% trans 'Advisory unavailable. Retry available.' as progress_error %}{{ progress_error|escapejs }}";
+    }
+  };
+  poll();
+})();
+</script>
+{% endif %}

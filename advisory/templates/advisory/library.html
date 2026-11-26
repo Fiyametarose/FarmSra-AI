@@ -29,7 +29,7 @@
         <select id="library-condition" name="condition" class="form-control">
           <option value="">{% trans "All conditions" %}</option>
           {% for document in all_documents %}
-            <option value="{{ document.condition }}" {% if document.condition == selected_condition %}selected{% endif %}>{{ document.crop|title }} · {{ document.label }}</option>
+            <option value="{{ document.condition }}" {% if document.condition == selected_condition %}selected{% endif %}>{% if document.crop == "all" %}{% trans "All crops" %}{% else %}{% trans document.crop|title %}{% endif %} · {{ document.label }}</option>
           {% endfor %}
         </select>
       </div>
@@ -48,7 +48,7 @@
     <div class="library-grid">
       {% for document in documents %}
         <article class="library-doc" id="doc-{{ document.source_id }}">
-          <span class="badge badge-green">{{ document.crop|title }}</span>
+          <span class="badge badge-green">{% if document.crop == "all" %}{% trans "All crops" %}{% else %}{% trans document.crop|title %}{% endif %}</span>
           {% if document.evidence_tier == 'educational_prototype' %}<span class="badge">{% trans "Educational prototype, not professionally verified" %}</span>{% endif %}
           <h2>{{ document.label }}</h2>
           <p style="margin: 0 0 0.5rem; font-size: 0.88rem; color: var(--ink);">{{ document.summary }}</p>

@@ -5,6 +5,7 @@ from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 
 from .models import User
+from weather.location_forms import StructuredLocationMixin
 
 
 class UserCreationForm(BaseUserCreationForm):
@@ -20,9 +21,10 @@ class UserChangeForm(BaseUserChangeForm):
 
 
 class FarmerRegistrationForm(BaseUserCreationForm):
-    full_name = forms.CharField(max_length=300)
+    full_name = forms.CharField(max_length=300, label=_("Full Name"))
     terms_accepted = forms.BooleanField(
-        label=_("I understand that AI results are estimates, not confirmed diagnoses.")
+        label=_("I understand that AI results are estimates, not confirmed diagnoses."),
+        error_messages={'required':_('Please confirm that you understand the limits of AI results.')},
     )
 
     class Meta:
@@ -32,12 +34,7 @@ class FarmerRegistrationForm(BaseUserCreationForm):
             "email",
             "password1",
             "password2",
-            "country",
-            "region",
-            "subcounty",
-            "ward",
-            "town",
-            "locality",
+            "preferred_language",
         )
 
     def __init__(self, *args, **kwargs):
@@ -47,20 +44,32 @@ class FarmerRegistrationForm(BaseUserCreationForm):
             "email",
             "password1",
             "password2",
-            "country",
-            "region",
-            "subcounty",
-            "ward",
-            "town",
-            "locality",
+            "preferred_language",
         )
         for field_name in styled_fields:
             field = self.fields[field_name]
             field.widget.attrs["class"] = " ".join(
                 filter(None, (field.widget.attrs.get("class"), "form-control"))
             )
-        for field_name in ("country", "region", "subcounty", "ward", "town"):
-            self.fields[field_name].required = True
+        self.fields['preferred_language'].label = _('Preferred language')
+        self.fields['preferred_language'].required = False
+        self.fields['email'].label = _('Email Address')
+        self.fields['password1'].label = _('Password')
+        self.fields['password2'].label = _('Confirm Password')
+        self.fields['full_name'].widget.attrs['autocomplete'] = 'name'
+        self.fields['email'].widget.attrs['autocomplete'] = 'email'
+        for name in ('password1', 'password2'):
+            self.fields[name].widget.attrs.update(autocomplete='new-password',
+                **{'aria-describedby': 'registration-' + name + '-errors' + (' password-requirements' if name == 'password1' else '')})
+        if not self.is_bound:
+            from .models import normalize_language
+            from django.utils.translation import get_language
+            self.initial['preferred_language'] = normalize_language(get_language())
+
+    def clean_preferred_language(self):
+        from .models import normalize_language
+        from django.utils.translation import get_language
+        return self.cleaned_data.get('preferred_language') or normalize_language(get_language())
 
     def clean_email(self):
         email = self.cleaned_data["email"].strip().lower()
@@ -111,11 +120,21 @@ class EmailAuthenticationForm(forms.Form):
         return self.user_cache
 
 class FarmerAccountForm(forms.ModelForm):
-    full_name = forms.CharField(max_length=300)
+    full_name = forms.CharField(max_length=300,label=_("Full Name"),widget=forms.TextInput(attrs={'autocomplete':'name'}))
 
     class Meta:
         model = User
         fields = ("full_name", "email")
+        labels = {'email':_('Email Address')}
+        widgets = {'email':forms.EmailInput(attrs={'autocomplete':'email'})}
+
+    def clean_full_name(self):
+        value=self.cleaned_data['full_name'].strip()
+        parts=value.split(maxsplit=1)
+        limit=User._meta.get_field('first_name').max_length
+        if any(len(part)>limit for part in parts):
+            raise ValidationError(_('Each part of the name must be %(limit)s characters or fewer.'),params={'limit':limit})
+        return value
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -134,16 +153,20 @@ class FarmerAccountForm(forms.ModelForm):
         user.first_name = names[0]
         user.last_name = names[1] if len(names) > 1 else ""
         if commit:
-            user.save()
+            user.save(update_fields=['first_name','last_name','email']) if user.pk else user.save()
         return user
 
 
-class FarmerLocationForm(forms.ModelForm):
+class FarmerLocationForm(StructuredLocationMixin, forms.ModelForm):
     class Meta:
         model = User
-        fields = ("country", "region", "subcounty", "ward", "town", "locality")
+        fields = ("farm_name", "country", "region", "subcounty", "ward", "town", "locality")
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        for field_name in ("country", "region", "subcounty", "ward", "town"):
+        for field_name in ("country",):
             self.fields[field_name].required = True
+
+
+class SettingsPreferencesForm(forms.Form):
+    language=forms.ChoiceField(label=_('Preferred language'),choices=[('en',_('English')),('sw',_('Swahili')),('am',_('Amharic'))],widget=forms.RadioSelect)

@@ -4,6 +4,7 @@
 .env.*
 !.env.example
 .django-secret
+.vscode/
 
 # Python
 __pycache__/
@@ -11,6 +12,15 @@ __pycache__/
 .pytest_cache/
 .coverage
 htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Local execution output and database backups (source assets remain visible)
+*.log
+*.tmp
+*.bak
+*.backup
+*.dump
 
 # Runtime data
 media/
@@ -23,7 +33,6 @@ model_artifacts/**/*.keras
 
 # Local agent instructions and task notes
 AGENTS.md
-docs/implementation/
 README_FIRST.md
 ASSET_MANIFEST.json
 
@@ -31,3 +40,35 @@ ASSET_MANIFEST.json
 docs/reference/designs/
 docs/reference/*.pdf
 docs/reference/*.docx
+
+# Generated local QA evidence, browser profiles, downloads and reports
+/.artifacts/
+
+# Private case-level verification reports: retain locally, do not publish.
+/docs/reports/ADVISORY_WEATHER_CONSISTENCY.md
+/docs/reports/CURRENT_WEATHER_RETRIEVAL.md
+/docs/reports/DIAGNOSIS_WEATHER_AND_WARNING_CORRECTION.md
+/docs/reports/PERSISTENT_ADVISORY_OUTPUT.md
+
+# Stray PowerShell analysis cache (never application source)
+/Microsoft/Windows/PowerShell/ModuleAnalysisCache
+
+# Existing browser profiles retained to avoid changing active browser state.
+/docs/implementation/crop-workflow-browser/1794517295/
+/docs/implementation/farm-cleanup-browser/1794509755/
+/docs/implementation/farm-cleanup-browser/1794510328/
+/docs/implementation/farm-cleanup-browser/1794510708/
+/docs/implementation/farm-cleanup-browser/1794511414/
+/docs/implementation/placeholder-browser/1794512624/
+/docs/implementation/placeholder-browser/1794512702/
+/docs/implementation/placeholder-browser/1794513852/
+/docs/implementation/placeholder-browser/1794513940/
+/docs/implementation/placeholder-browser/1794514055/
+/docs/implementation/placeholder-browser/1794514333/
+/docs/implementation/settings-browser/1794518730/
+/docs/implementation/settings-browser/1794519197/
+/docs/implementation/settings-browser/1794519523/
+/docs/implementation/simple-farm-browser/1794515565/
+/docs/implementation/simple-farm-browser/1794515711/
+/docs/implementation/simple-farm-browser/1794515981/
+/docs/implementation/weather-ui-preview/chrome-profile/

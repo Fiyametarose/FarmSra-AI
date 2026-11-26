@@ -43,6 +43,9 @@
               {% for case in cases %}
                 <tr style="border-bottom: 1px solid var(--border);">
                   <td style="padding: 1rem 0.75rem;">
+                    {% if case.image %}
+                      <img src="{% url 'case-image' case.id %}" alt="{% blocktrans with crop=case.get_crop_display %}Uploaded {{ crop }} leaf{% endblocktrans %}" loading="lazy" width="64" height="64" style="object-fit: cover; border-radius: 8px; float: left; margin-right: 0.75rem;">
+                    {% endif %}
                     <strong style="color: var(--text); display: block; font-size: 0.95rem;">{{ case.get_crop_display }}</strong>
                     <span style="font-size: 0.75rem; color: var(--muted); font-family: monospace;">#{{ case.reference }}</span>
                     {% if case.registered_crop %}
@@ -53,7 +56,7 @@
                   </td>
                   <td style="padding: 1rem 0.75rem;">
                     {% if case.status == 'completed' %}
-                      <span style="font-weight: 600; color: var(--text); display: block;">{{ case.display_prediction }}</span>
+                      <span style="font-weight: 600; color: var(--text); display: block;">{{ case.localized_prediction }}</span>
                       <small style="color: var(--muted); font-size: 0.75rem;">{{ case.model_identifier }}</small>
                     {% elif case.status == 'failed' %}
                       <span style="color: var(--danger); font-weight: 600;">{% trans "Inference Failed" %}</span>
@@ -75,7 +78,7 @@
                   </td>
                   <td style="padding: 1rem 0.75rem;">
                     <span class="badge badge-{% if case.status == 'completed' %}success{% elif case.status == 'failed' %}danger{% else %}info{% endif %}" style="font-size: 0.75rem; padding: 0.2rem 0.55rem; border-radius: 9999px;">
-                      {{ case.status|upper }}
+                      {{ case.get_status_display|upper }}
                     </span>
                   </td>
                   <td style="padding: 1rem 0.75rem; text-align: right;">

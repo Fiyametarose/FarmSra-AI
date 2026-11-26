@@ -1,0 +1,18 @@
+{% load i18n static %}
+<form class="follow-up-form" data-follow-up-form method="post" enctype="multipart/form-data" action="{% url 'case-follow-up' case.id %}">
+  {% csrf_token %}{{ follow_up_form.request_token }}
+  {% if follow_up_form.errors %}<div class="callout callout-danger follow-up-wide" role="alert">
+    {% trans "Please correct the follow-up fields below." %}
+    {{ follow_up_form.non_field_errors }}{{ follow_up_form.request_token.errors }}
+  </div>{% endif %}
+  <div><label for="{{ follow_up_form.condition.id_for_label }}">{{ follow_up_form.condition.label }}</label>{{ follow_up_form.condition }}{{ follow_up_form.condition.errors }}</div>
+  <div><label for="{{ follow_up_form.observed_at.id_for_label }}">{{ follow_up_form.observed_at.label }}</label>{{ follow_up_form.observed_at }}{{ follow_up_form.observed_at.errors }}</div>
+  <div class="follow-up-wide"><label for="{{ follow_up_form.symptoms.id_for_label }}">{{ follow_up_form.symptoms.label }}</label>{{ follow_up_form.symptoms }}{{ follow_up_form.symptoms.errors }}</div>
+  <div class="follow-up-wide"><label for="{{ follow_up_form.actions_taken.id_for_label }}">{{ follow_up_form.actions_taken.label }}</label>{{ follow_up_form.actions_taken }}{{ follow_up_form.actions_taken.errors }}</div>
+  <div class="follow-up-wide follow-up-photo-field"><label for="{{ follow_up_form.image.id_for_label }}">{{ follow_up_form.image.label }}</label>{{ follow_up_form.image }}{{ follow_up_form.image.errors }}
+    <figure class="follow-up-preview" hidden><img alt="{% trans 'Selected crop photo preview' %}"><figcaption>{% trans "Preview only. Save the follow-up to upload this photo." %}</figcaption></figure>
+  </div>
+  <p class="follow-up-wide help-text">{% trans "Saving an observation does not change the original diagnosis." %}</p>
+  <div class="follow-up-wide follow-up-submit"><button type="submit" class="btn-primary" data-saving-label="{% trans 'Saving follow-up...' %}">{% trans "Save Follow-up" %}</button><span role="status" class="help-text" data-follow-up-status></span></div>
+</form>
+<script src="{% static 'js/crop-follow-up.js' %}" defer></script>

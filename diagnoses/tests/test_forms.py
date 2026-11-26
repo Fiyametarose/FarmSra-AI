@@ -1,19 +1,23 @@
-from io import BytesIO
 
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import SimpleTestCase, override_settings
+from django.utils import translation
 from PIL import Image
 
 from diagnoses.forms import DiagnosisUploadForm
 
 
-def image_upload(image_format="PNG", size=(20, 20), name="leaf.png"):
-    content = BytesIO()
-    Image.new("RGB", size, "green").save(content, image_format)
-    return SimpleUploadedFile(name, content.getvalue(), content_type=f"image/{image_format.lower()}")
+from diagnoses.tests.fixtures import image_upload
 
 
 class ImageValidationTests(SimpleTestCase):
+    def setUp(self):
+        # These assertions intentionally inspect English validation text. Do not
+        # inherit a previous multilingual request's thread-local active language.
+        language = translation.override('en')
+        language.__enter__()
+        self.addCleanup(language.__exit__, None, None, None)
+
     def test_accepts_decoded_supported_image(self):
         form = DiagnosisUploadForm(
             data={"symptoms": "spots", "location": "Nakuru"},

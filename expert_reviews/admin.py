@@ -73,6 +73,8 @@ class ExpertReferralAdmin(admin.ModelAdmin):
                 old_state = old_instance.state
             except ExpertReferral.DoesNotExist:
                 pass
+        if obj.state == ExpertReferral.State.ASSIGNED and obj.assigned_expert_id and not obj.assigned_at:
+            obj.assigned_at = timezone.now()
         super().save_model(request, obj, form, change)
         new_expert = obj.assigned_expert
         expert_changed = (new_expert is not None and new_expert.id != old_expert_id)
@@ -105,7 +107,8 @@ class ExpertReviewAdmin(admin.ModelAdmin):
 
 @admin.register(ExpertProfile)
 class ExpertProfileAdmin(admin.ModelAdmin):
-    list_display = ("user", "specialization", "availability", "verification_status")
+    list_display = ("user", "specialization", "availability", "verification_status", "verification_scope")
+    readonly_fields = ('verification_scope',)
     list_filter = ("availability", "verification_status")
     search_fields = ("user__email", "user__first_name", "user__last_name", "specialization")
 

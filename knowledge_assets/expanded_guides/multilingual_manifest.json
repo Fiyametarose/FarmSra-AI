@@ -1,0 +1,1985 @@
+[
+  {
+    "file": "maize_common_rust.md",
+    "topic_id": "expanded_maize_common_rust",
+    "topic_type": "disease",
+    "crop": "maize",
+    "condition": "Corn_(maize)___Common_rust_",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://cropprotectionnetwork.org/encyclopedia/common-rust-of-corn"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "maize_common_rust_am.md",
+    "topic_id": "expanded_maize_common_rust",
+    "topic_type": "disease",
+    "crop": "maize",
+    "condition": "Corn_(maize)___Common_rust_",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://cropprotectionnetwork.org/encyclopedia/common-rust-of-corn"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "maize_common_rust_sw.md",
+    "topic_id": "expanded_maize_common_rust",
+    "topic_type": "disease",
+    "crop": "maize",
+    "condition": "Corn_(maize)___Common_rust_",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://cropprotectionnetwork.org/encyclopedia/common-rust-of-corn"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "maize_gray_leaf_spot.md",
+    "topic_id": "expanded_maize_gray_leaf_spot",
+    "topic_type": "disease",
+    "crop": "maize",
+    "condition": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://cropprotectionnetwork.org/encyclopedia/gray-leaf-spot-of-corn"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "maize_gray_leaf_spot_am.md",
+    "topic_id": "expanded_maize_gray_leaf_spot",
+    "topic_type": "disease",
+    "crop": "maize",
+    "condition": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://cropprotectionnetwork.org/encyclopedia/gray-leaf-spot-of-corn"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "maize_gray_leaf_spot_sw.md",
+    "topic_id": "expanded_maize_gray_leaf_spot",
+    "topic_type": "disease",
+    "crop": "maize",
+    "condition": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://cropprotectionnetwork.org/encyclopedia/gray-leaf-spot-of-corn"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "maize_northern_leaf_blight.md",
+    "topic_id": "expanded_maize_northern_leaf_blight",
+    "topic_type": "disease",
+    "crop": "maize",
+    "condition": "Corn_(maize)___Northern_Leaf_Blight",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://cropprotectionnetwork.org/publications/an-overview-of-northern-corn-leaf-blight"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "maize_northern_leaf_blight_am.md",
+    "topic_id": "expanded_maize_northern_leaf_blight",
+    "topic_type": "disease",
+    "crop": "maize",
+    "condition": "Corn_(maize)___Northern_Leaf_Blight",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://cropprotectionnetwork.org/publications/an-overview-of-northern-corn-leaf-blight"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "maize_northern_leaf_blight_sw.md",
+    "topic_id": "expanded_maize_northern_leaf_blight",
+    "topic_type": "disease",
+    "crop": "maize",
+    "condition": "Corn_(maize)___Northern_Leaf_Blight",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://cropprotectionnetwork.org/publications/an-overview-of-northern-corn-leaf-blight"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "maize_symptom_brown_leaf_edges.md",
+    "topic_id": "expanded_symptom_maize_brown_leaf_edges",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/corn/leavesdiscolored.html",
+      "https://cropprotectionnetwork.org/encyclopedia/gray-leaf-spot-of-corn",
+      "https://extension.umn.edu/agriculture/crop-production/corn/flooded-corn"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "maize_symptom_brown_leaf_edges_am.md",
+    "topic_id": "expanded_symptom_maize_brown_leaf_edges",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/corn/leavesdiscolored.html",
+      "https://cropprotectionnetwork.org/encyclopedia/gray-leaf-spot-of-corn",
+      "https://extension.umn.edu/agriculture/crop-production/corn/flooded-corn"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "maize_symptom_brown_leaf_edges_sw.md",
+    "topic_id": "expanded_symptom_maize_brown_leaf_edges",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/corn/leavesdiscolored.html",
+      "https://cropprotectionnetwork.org/encyclopedia/gray-leaf-spot-of-corn",
+      "https://extension.umn.edu/agriculture/crop-production/corn/flooded-corn"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "maize_symptom_cigar_lesions.md",
+    "topic_id": "expanded_symptom_maize_cigar_lesions",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://cropprotectionnetwork.org/encyclopedia/northern-corn-leaf-blight-of-corn",
+      "https://cropprotectionnetwork.org/encyclopedia/southern-corn-leaf-blight-of-corn",
+      "https://cropprotectionnetwork.org/encyclopedia/gray-leaf-spot-of-corn"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "maize_symptom_cigar_lesions_am.md",
+    "topic_id": "expanded_symptom_maize_cigar_lesions",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://cropprotectionnetwork.org/encyclopedia/northern-corn-leaf-blight-of-corn",
+      "https://cropprotectionnetwork.org/encyclopedia/southern-corn-leaf-blight-of-corn",
+      "https://cropprotectionnetwork.org/encyclopedia/gray-leaf-spot-of-corn"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "maize_symptom_cigar_lesions_sw.md",
+    "topic_id": "expanded_symptom_maize_cigar_lesions",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://cropprotectionnetwork.org/encyclopedia/northern-corn-leaf-blight-of-corn",
+      "https://cropprotectionnetwork.org/encyclopedia/southern-corn-leaf-blight-of-corn",
+      "https://cropprotectionnetwork.org/encyclopedia/gray-leaf-spot-of-corn"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "maize_symptom_rectangular_gray.md",
+    "topic_id": "expanded_symptom_maize_rectangular_gray",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://cropprotectionnetwork.org/encyclopedia/gray-leaf-spot-of-corn",
+      "https://cropprotectionnetwork.org/encyclopedia/bacterial-leaf-streak-of-corn",
+      "https://cropprotectionnetwork.org/encyclopedia/northern-corn-leaf-blight-of-corn"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "maize_symptom_rectangular_gray_am.md",
+    "topic_id": "expanded_symptom_maize_rectangular_gray",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://cropprotectionnetwork.org/encyclopedia/gray-leaf-spot-of-corn",
+      "https://cropprotectionnetwork.org/encyclopedia/bacterial-leaf-streak-of-corn",
+      "https://cropprotectionnetwork.org/encyclopedia/northern-corn-leaf-blight-of-corn"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "maize_symptom_rectangular_gray_sw.md",
+    "topic_id": "expanded_symptom_maize_rectangular_gray",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://cropprotectionnetwork.org/encyclopedia/gray-leaf-spot-of-corn",
+      "https://cropprotectionnetwork.org/encyclopedia/bacterial-leaf-streak-of-corn",
+      "https://cropprotectionnetwork.org/encyclopedia/northern-corn-leaf-blight-of-corn"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "maize_symptom_rust_pustules.md",
+    "topic_id": "expanded_symptom_maize_rust_pustules",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://cropprotectionnetwork.org/encyclopedia/common-rust-of-corn",
+      "https://cropprotectionnetwork.org/encyclopedia/gray-leaf-spot-of-corn"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "maize_symptom_rust_pustules_am.md",
+    "topic_id": "expanded_symptom_maize_rust_pustules",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://cropprotectionnetwork.org/encyclopedia/common-rust-of-corn",
+      "https://cropprotectionnetwork.org/encyclopedia/gray-leaf-spot-of-corn"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "maize_symptom_rust_pustules_sw.md",
+    "topic_id": "expanded_symptom_maize_rust_pustules",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://cropprotectionnetwork.org/encyclopedia/common-rust-of-corn",
+      "https://cropprotectionnetwork.org/encyclopedia/gray-leaf-spot-of-corn"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "maize_symptom_stripe_mosaic.md",
+    "topic_id": "expanded_symptom_maize_stripe_mosaic",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://cropprotectionnetwork.org/encyclopedia/bacterial-leaf-streak-of-corn",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/corn/leavesdiscolored.html",
+      "https://cropprotectionnetwork.org/publications/bacterial-leaf-streak-of-corn"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "maize_symptom_stripe_mosaic_am.md",
+    "topic_id": "expanded_symptom_maize_stripe_mosaic",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://cropprotectionnetwork.org/encyclopedia/bacterial-leaf-streak-of-corn",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/corn/leavesdiscolored.html",
+      "https://cropprotectionnetwork.org/publications/bacterial-leaf-streak-of-corn"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "maize_symptom_stripe_mosaic_sw.md",
+    "topic_id": "expanded_symptom_maize_stripe_mosaic",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://cropprotectionnetwork.org/encyclopedia/bacterial-leaf-streak-of-corn",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/corn/leavesdiscolored.html",
+      "https://cropprotectionnetwork.org/publications/bacterial-leaf-streak-of-corn"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "maize_symptom_stunted_purple.md",
+    "topic_id": "expanded_symptom_maize_stunted_purple",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/corn/leavesdiscolored.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/corn/plantstunted.html"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "maize_symptom_stunted_purple_am.md",
+    "topic_id": "expanded_symptom_maize_stunted_purple",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/corn/leavesdiscolored.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/corn/plantstunted.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "maize_symptom_stunted_purple_sw.md",
+    "topic_id": "expanded_symptom_maize_stunted_purple",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/corn/leavesdiscolored.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/corn/plantstunted.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "maize_symptom_tiny_brown_spots.md",
+    "topic_id": "expanded_symptom_maize_tiny_brown_spots",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://cropprotectionnetwork.org/encyclopedia/common-rust-of-corn",
+      "https://cropprotectionnetwork.org/encyclopedia/gray-leaf-spot-of-corn",
+      "https://cropprotectionnetwork.org/publications/spots-on-corn-disease-or-something-different"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "maize_symptom_tiny_brown_spots_am.md",
+    "topic_id": "expanded_symptom_maize_tiny_brown_spots",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://cropprotectionnetwork.org/encyclopedia/common-rust-of-corn",
+      "https://cropprotectionnetwork.org/encyclopedia/gray-leaf-spot-of-corn",
+      "https://cropprotectionnetwork.org/publications/spots-on-corn-disease-or-something-different"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "maize_symptom_tiny_brown_spots_sw.md",
+    "topic_id": "expanded_symptom_maize_tiny_brown_spots",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://cropprotectionnetwork.org/encyclopedia/common-rust-of-corn",
+      "https://cropprotectionnetwork.org/encyclopedia/gray-leaf-spot-of-corn",
+      "https://cropprotectionnetwork.org/publications/spots-on-corn-disease-or-something-different"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "maize_symptom_wilting_lodging.md",
+    "topic_id": "expanded_symptom_maize_wilting_lodging",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.psu.edu/scouting-for-stalk-rots-in-corn",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/corn/plantstunted.html"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "maize_symptom_wilting_lodging_am.md",
+    "topic_id": "expanded_symptom_maize_wilting_lodging",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.psu.edu/scouting-for-stalk-rots-in-corn",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/corn/plantstunted.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "maize_symptom_wilting_lodging_sw.md",
+    "topic_id": "expanded_symptom_maize_wilting_lodging",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.psu.edu/scouting-for-stalk-rots-in-corn",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/corn/plantstunted.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "maize_symptom_yellow_v_tips.md",
+    "topic_id": "expanded_symptom_maize_yellow_v_tips",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/corn/leavesdiscolored.html",
+      "https://extension.umn.edu/agriculture/crop-production/corn/flooded-corn",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/corn/plantstunted.html"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "maize_symptom_yellow_v_tips_am.md",
+    "topic_id": "expanded_symptom_maize_yellow_v_tips",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/corn/leavesdiscolored.html",
+      "https://extension.umn.edu/agriculture/crop-production/corn/flooded-corn",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/corn/plantstunted.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "maize_symptom_yellow_v_tips_sw.md",
+    "topic_id": "expanded_symptom_maize_yellow_v_tips",
+    "topic_type": "symptom",
+    "crop": "maize",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/corn/leavesdiscolored.html",
+      "https://extension.umn.edu/agriculture/crop-production/corn/flooded-corn",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/corn/plantstunted.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "potato_early_blight.md",
+    "topic_id": "expanded_potato_early_blight",
+    "topic_type": "disease",
+    "crop": "potato",
+    "condition": "Potato___Early_blight",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "potato_early_blight_am.md",
+    "topic_id": "expanded_potato_early_blight",
+    "topic_type": "disease",
+    "crop": "potato",
+    "condition": "Potato___Early_blight",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "potato_early_blight_sw.md",
+    "topic_id": "expanded_potato_early_blight",
+    "topic_type": "disease",
+    "crop": "potato",
+    "condition": "Potato___Early_blight",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "potato_late_blight.md",
+    "topic_id": "expanded_potato_late_blight",
+    "topic_type": "disease",
+    "crop": "potato",
+    "condition": "Potato___Late_blight",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
+      "https://ishpotato.cipotato.org/wp-content/uploads/2018/05/PS-farmers-manual.pdf"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "potato_late_blight_am.md",
+    "topic_id": "expanded_potato_late_blight",
+    "topic_type": "disease",
+    "crop": "potato",
+    "condition": "Potato___Late_blight",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
+      "https://ishpotato.cipotato.org/wp-content/uploads/2018/05/PS-farmers-manual.pdf"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "potato_late_blight_sw.md",
+    "topic_id": "expanded_potato_late_blight",
+    "topic_type": "disease",
+    "crop": "potato",
+    "condition": "Potato___Late_blight",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
+      "https://ishpotato.cipotato.org/wp-content/uploads/2018/05/PS-farmers-manual.pdf"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "potato_symptom_black_stem_base.md",
+    "topic_id": "expanded_symptom_potato_black_stem_base",
+    "topic_type": "symptom",
+    "crop": "potato",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/stemspots.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/tuberwatery.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/seedlingnoemergence.html"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "potato_symptom_black_stem_base_am.md",
+    "topic_id": "expanded_symptom_potato_black_stem_base",
+    "topic_type": "symptom",
+    "crop": "potato",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/stemspots.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/tuberwatery.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/seedlingnoemergence.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "potato_symptom_black_stem_base_sw.md",
+    "topic_id": "expanded_symptom_potato_black_stem_base",
+    "topic_type": "symptom",
+    "crop": "potato",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/stemspots.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/tuberwatery.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/seedlingnoemergence.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "potato_symptom_curl_mosaic.md",
+    "topic_id": "expanded_symptom_potato_curl_mosaic",
+    "topic_type": "symptom",
+    "crop": "potato",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/leavesdistorted.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-viruses"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "potato_symptom_curl_mosaic_am.md",
+    "topic_id": "expanded_symptom_potato_curl_mosaic",
+    "topic_type": "symptom",
+    "crop": "potato",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/leavesdistorted.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-viruses"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "potato_symptom_curl_mosaic_sw.md",
+    "topic_id": "expanded_symptom_potato_curl_mosaic",
+    "topic_type": "symptom",
+    "crop": "potato",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/leavesdistorted.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-viruses"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "potato_symptom_dark_ringed_spots.md",
+    "topic_id": "expanded_symptom_potato_dark_ringed_spots",
+    "topic_type": "symptom",
+    "crop": "potato",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/leavesspots.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "potato_symptom_dark_ringed_spots_am.md",
+    "topic_id": "expanded_symptom_potato_dark_ringed_spots",
+    "topic_type": "symptom",
+    "crop": "potato",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/leavesspots.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "potato_symptom_dark_ringed_spots_sw.md",
+    "topic_id": "expanded_symptom_potato_dark_ringed_spots",
+    "topic_type": "symptom",
+    "crop": "potato",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/leavesspots.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "potato_symptom_rough_scab.md",
+    "topic_id": "expanded_symptom_potato_rough_scab",
+    "topic_type": "symptom",
+    "crop": "potato",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/tuberspots.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/seedlingnoemergence.html"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "potato_symptom_rough_scab_am.md",
+    "topic_id": "expanded_symptom_potato_rough_scab",
+    "topic_type": "symptom",
+    "crop": "potato",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/tuberspots.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/seedlingnoemergence.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "potato_symptom_rough_scab_sw.md",
+    "topic_id": "expanded_symptom_potato_rough_scab",
+    "topic_type": "symptom",
+    "crop": "potato",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/tuberspots.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/seedlingnoemergence.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "potato_symptom_soft_rotten_tuber.md",
+    "topic_id": "expanded_symptom_potato_soft_rotten_tuber",
+    "topic_type": "symptom",
+    "crop": "potato",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/tuberwatery.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/leaveswilted.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/tuberspots.html"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "potato_symptom_soft_rotten_tuber_am.md",
+    "topic_id": "expanded_symptom_potato_soft_rotten_tuber",
+    "topic_type": "symptom",
+    "crop": "potato",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/tuberwatery.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/leaveswilted.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/tuberspots.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "potato_symptom_soft_rotten_tuber_sw.md",
+    "topic_id": "expanded_symptom_potato_soft_rotten_tuber",
+    "topic_type": "symptom",
+    "crop": "potato",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/tuberwatery.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/leaveswilted.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/tuberspots.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "potato_symptom_tuber_sunken_spots.md",
+    "topic_id": "expanded_symptom_potato_tuber_sunken_spots",
+    "topic_type": "symptom",
+    "crop": "potato",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/tuberspots.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/seedlingnoemergence.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "potato_symptom_tuber_sunken_spots_am.md",
+    "topic_id": "expanded_symptom_potato_tuber_sunken_spots",
+    "topic_type": "symptom",
+    "crop": "potato",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/tuberspots.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/seedlingnoemergence.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "potato_symptom_tuber_sunken_spots_sw.md",
+    "topic_id": "expanded_symptom_potato_tuber_sunken_spots",
+    "topic_type": "symptom",
+    "crop": "potato",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/tuberspots.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/seedlingnoemergence.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "potato_symptom_water_soaked_blots.md",
+    "topic_id": "expanded_symptom_potato_water_soaked_blots",
+    "topic_type": "symptom",
+    "crop": "potato",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/leavesspots.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "potato_symptom_water_soaked_blots_am.md",
+    "topic_id": "expanded_symptom_potato_water_soaked_blots",
+    "topic_type": "symptom",
+    "crop": "potato",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/leavesspots.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "potato_symptom_water_soaked_blots_sw.md",
+    "topic_id": "expanded_symptom_potato_water_soaked_blots",
+    "topic_type": "symptom",
+    "crop": "potato",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/leavesspots.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "potato_symptom_yellow_wilt.md",
+    "topic_id": "expanded_symptom_potato_yellow_wilt",
+    "topic_type": "symptom",
+    "crop": "potato",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/leaveswilted.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/stemspots.html"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "potato_symptom_yellow_wilt_am.md",
+    "topic_id": "expanded_symptom_potato_yellow_wilt",
+    "topic_type": "symptom",
+    "crop": "potato",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/leaveswilted.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/stemspots.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "potato_symptom_yellow_wilt_sw.md",
+    "topic_id": "expanded_symptom_potato_yellow_wilt",
+    "topic_type": "symptom",
+    "crop": "potato",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/leaveswilted.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/potato/stemspots.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_bacterial_spot.md",
+    "topic_id": "expanded_tomato_bacterial_spot",
+    "topic_type": "disease",
+    "crop": "tomato",
+    "condition": "Tomato_Bacterial_spot",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/bacterial-spot-of-tomato-and-pepper"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "tomato_bacterial_spot_am.md",
+    "topic_id": "expanded_tomato_bacterial_spot",
+    "topic_type": "disease",
+    "crop": "tomato",
+    "condition": "Tomato_Bacterial_spot",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/bacterial-spot-of-tomato-and-pepper"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_bacterial_spot_sw.md",
+    "topic_id": "expanded_tomato_bacterial_spot",
+    "topic_type": "disease",
+    "crop": "tomato",
+    "condition": "Tomato_Bacterial_spot",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/bacterial-spot-of-tomato-and-pepper"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_early_blight.md",
+    "topic_id": "expanded_tomato_early_blight",
+    "topic_type": "disease",
+    "crop": "tomato",
+    "condition": "Tomato_Early_blight",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "tomato_early_blight_am.md",
+    "topic_id": "expanded_tomato_early_blight",
+    "topic_type": "disease",
+    "crop": "tomato",
+    "condition": "Tomato_Early_blight",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_early_blight_sw.md",
+    "topic_id": "expanded_tomato_early_blight",
+    "topic_type": "disease",
+    "crop": "tomato",
+    "condition": "Tomato_Early_blight",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_late_blight.md",
+    "topic_id": "expanded_tomato_late_blight",
+    "topic_type": "disease",
+    "crop": "tomato",
+    "condition": "Tomato_Late_blight",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "tomato_late_blight_am.md",
+    "topic_id": "expanded_tomato_late_blight",
+    "topic_type": "disease",
+    "crop": "tomato",
+    "condition": "Tomato_Late_blight",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_late_blight_sw.md",
+    "topic_id": "expanded_tomato_late_blight",
+    "topic_type": "disease",
+    "crop": "tomato",
+    "condition": "Tomato_Late_blight",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_leaf_mold.md",
+    "topic_id": "expanded_tomato_leaf_mold",
+    "topic_type": "disease",
+    "crop": "tomato",
+    "condition": "Tomato_Leaf_Mold",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "tomato_leaf_mold_am.md",
+    "topic_id": "expanded_tomato_leaf_mold",
+    "topic_type": "disease",
+    "crop": "tomato",
+    "condition": "Tomato_Leaf_Mold",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_leaf_mold_sw.md",
+    "topic_id": "expanded_tomato_leaf_mold",
+    "topic_type": "disease",
+    "crop": "tomato",
+    "condition": "Tomato_Leaf_Mold",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_mosaic_virus.md",
+    "topic_id": "expanded_tomato_mosaic_virus",
+    "topic_type": "disease",
+    "crop": "tomato",
+    "condition": "Tomato__Tomato_mosaic_virus",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-viruses"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "tomato_mosaic_virus_am.md",
+    "topic_id": "expanded_tomato_mosaic_virus",
+    "topic_type": "disease",
+    "crop": "tomato",
+    "condition": "Tomato__Tomato_mosaic_virus",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-viruses"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_mosaic_virus_sw.md",
+    "topic_id": "expanded_tomato_mosaic_virus",
+    "topic_type": "disease",
+    "crop": "tomato",
+    "condition": "Tomato__Tomato_mosaic_virus",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-viruses"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_septoria_leaf_spot.md",
+    "topic_id": "expanded_tomato_septoria_leaf_spot",
+    "topic_type": "disease",
+    "crop": "tomato",
+    "condition": "Tomato_Septoria_leaf_spot",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesspots.html",
+      "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/tomato-leaf-spot-diseases"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "tomato_septoria_leaf_spot_am.md",
+    "topic_id": "expanded_tomato_septoria_leaf_spot",
+    "topic_type": "disease",
+    "crop": "tomato",
+    "condition": "Tomato_Septoria_leaf_spot",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesspots.html",
+      "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/tomato-leaf-spot-diseases"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_septoria_leaf_spot_sw.md",
+    "topic_id": "expanded_tomato_septoria_leaf_spot",
+    "topic_type": "disease",
+    "crop": "tomato",
+    "condition": "Tomato_Septoria_leaf_spot",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesspots.html",
+      "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/tomato-leaf-spot-diseases"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_black_dots_leaves.md",
+    "topic_id": "expanded_symptom_tomato_black_dots_leaves",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesspots.html",
+      "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/tomato-leaf-spot-diseases",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/bacterial-spot-of-tomato-and-pepper",
+      "https://ipm.ucanr.edu/agriculture/tomato/bacterial-speck/",
+      "https://ask.ifas.ufl.edu/publication/PP351"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "tomato_symptom_black_dots_leaves_am.md",
+    "topic_id": "expanded_symptom_tomato_black_dots_leaves",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesspots.html",
+      "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/tomato-leaf-spot-diseases",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/bacterial-spot-of-tomato-and-pepper",
+      "https://ipm.ucanr.edu/agriculture/tomato/bacterial-speck/",
+      "https://ask.ifas.ufl.edu/publication/PP351"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_black_dots_leaves_sw.md",
+    "topic_id": "expanded_symptom_tomato_black_dots_leaves",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesspots.html",
+      "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/tomato-leaf-spot-diseases",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/bacterial-spot-of-tomato-and-pepper",
+      "https://ipm.ucanr.edu/agriculture/tomato/bacterial-speck/",
+      "https://ask.ifas.ufl.edu/publication/PP351"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_black_fruit_spots.md",
+    "topic_id": "expanded_symptom_tomato_black_fruit_spots",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/fruitspots.html",
+      "https://ipm.ucanr.edu/agriculture/tomato/general-pests-harvest-fruit-damage/",
+      "https://ipm.ucanr.edu/agriculture/tomato/bacterial-speck/",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+      "https://ask.ifas.ufl.edu/publication/PP351"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "tomato_symptom_black_fruit_spots_am.md",
+    "topic_id": "expanded_symptom_tomato_black_fruit_spots",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/fruitspots.html",
+      "https://ipm.ucanr.edu/agriculture/tomato/general-pests-harvest-fruit-damage/",
+      "https://ipm.ucanr.edu/agriculture/tomato/bacterial-speck/",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+      "https://ask.ifas.ufl.edu/publication/PP351"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_black_fruit_spots_sw.md",
+    "topic_id": "expanded_symptom_tomato_black_fruit_spots",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/fruitspots.html",
+      "https://ipm.ucanr.edu/agriculture/tomato/general-pests-harvest-fruit-damage/",
+      "https://ipm.ucanr.edu/agriculture/tomato/bacterial-speck/",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+      "https://ask.ifas.ufl.edu/publication/PP351"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_dark_stem_lesions.md",
+    "topic_id": "expanded_symptom_tomato_dark_stem_lesions",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/stemsspots.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/stemsrot.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "tomato_symptom_dark_stem_lesions_am.md",
+    "topic_id": "expanded_symptom_tomato_dark_stem_lesions",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/stemsspots.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/stemsrot.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_dark_stem_lesions_sw.md",
+    "topic_id": "expanded_symptom_tomato_dark_stem_lesions",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/stemsspots.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/stemsrot.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_fruit_black_bottom.md",
+    "topic_id": "expanded_symptom_tomato_fruit_black_bottom",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://ipm.ucanr.edu/home-and-landscape/blossom-end-rot/",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/fruitspots.html",
+      "https://ipm.ucanr.edu/agriculture/tomato/general-pests-harvest-fruit-damage/"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "tomato_symptom_fruit_black_bottom_am.md",
+    "topic_id": "expanded_symptom_tomato_fruit_black_bottom",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://ipm.ucanr.edu/home-and-landscape/blossom-end-rot/",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/fruitspots.html",
+      "https://ipm.ucanr.edu/agriculture/tomato/general-pests-harvest-fruit-damage/"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_fruit_black_bottom_sw.md",
+    "topic_id": "expanded_symptom_tomato_fruit_black_bottom",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://ipm.ucanr.edu/home-and-landscape/blossom-end-rot/",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/fruitspots.html",
+      "https://ipm.ucanr.edu/agriculture/tomato/general-pests-harvest-fruit-damage/"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_general_yellowing.md",
+    "topic_id": "expanded_symptom_tomato_general_yellowing",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesdiscolored.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesspots.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "tomato_symptom_general_yellowing_am.md",
+    "topic_id": "expanded_symptom_tomato_general_yellowing",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesdiscolored.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesspots.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_general_yellowing_sw.md",
+    "topic_id": "expanded_symptom_tomato_general_yellowing",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesdiscolored.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesspots.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_holes_in_leaves.md",
+    "topic_id": "expanded_symptom_tomato_holes_in_leaves",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesspots.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/bacterial-spot-of-tomato-and-pepper",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/plantfalls.html"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "tomato_symptom_holes_in_leaves_am.md",
+    "topic_id": "expanded_symptom_tomato_holes_in_leaves",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesspots.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/bacterial-spot-of-tomato-and-pepper",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/plantfalls.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_holes_in_leaves_sw.md",
+    "topic_id": "expanded_symptom_tomato_holes_in_leaves",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesspots.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/bacterial-spot-of-tomato-and-pepper",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/plantfalls.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_mosaic_mottling.md",
+    "topic_id": "expanded_symptom_tomato_mosaic_mottling",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-viruses",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavescurled.html"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "tomato_symptom_mosaic_mottling_am.md",
+    "topic_id": "expanded_symptom_tomato_mosaic_mottling",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-viruses",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavescurled.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_mosaic_mottling_sw.md",
+    "topic_id": "expanded_symptom_tomato_mosaic_mottling",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-viruses",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavescurled.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_seedling_collapse.md",
+    "topic_id": "expanded_symptom_tomato_seedling_collapse",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/stemsrot.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/plantfalls.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/plantwilt.html"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "tomato_symptom_seedling_collapse_am.md",
+    "topic_id": "expanded_symptom_tomato_seedling_collapse",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/stemsrot.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/plantfalls.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/plantwilt.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_seedling_collapse_sw.md",
+    "topic_id": "expanded_symptom_tomato_seedling_collapse",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/stemsrot.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/plantfalls.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/plantwilt.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_stippling_webbing.md",
+    "topic_id": "expanded_symptom_tomato_stippling_webbing",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/spider-mites",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesdiscolored.html"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "tomato_symptom_stippling_webbing_am.md",
+    "topic_id": "expanded_symptom_tomato_stippling_webbing",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/spider-mites",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesdiscolored.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_stippling_webbing_sw.md",
+    "topic_id": "expanded_symptom_tomato_stippling_webbing",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/spider-mites",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesdiscolored.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_stunted_poor_fruit.md",
+    "topic_id": "expanded_symptom_tomato_stunted_poor_fruit",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/plantstunted.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-viruses",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavescurled.html"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "tomato_symptom_stunted_poor_fruit_am.md",
+    "topic_id": "expanded_symptom_tomato_stunted_poor_fruit",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/plantstunted.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-viruses",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavescurled.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_stunted_poor_fruit_sw.md",
+    "topic_id": "expanded_symptom_tomato_stunted_poor_fruit",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/plantstunted.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-viruses",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavescurled.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_target_rings.md",
+    "topic_id": "expanded_symptom_tomato_target_rings",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesspots.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/bacterial-spot-of-tomato-and-pepper",
+      "https://ask.ifas.ufl.edu/publication/PP351"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "tomato_symptom_target_rings_am.md",
+    "topic_id": "expanded_symptom_tomato_target_rings",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesspots.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/bacterial-spot-of-tomato-and-pepper",
+      "https://ask.ifas.ufl.edu/publication/PP351"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_target_rings_sw.md",
+    "topic_id": "expanded_symptom_tomato_target_rings",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesspots.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/bacterial-spot-of-tomato-and-pepper",
+      "https://ask.ifas.ufl.edu/publication/PP351"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_tiny_gray_spots.md",
+    "topic_id": "expanded_symptom_tomato_tiny_gray_spots",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesspots.html",
+      "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/tomato-leaf-spot-diseases"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "tomato_symptom_tiny_gray_spots_am.md",
+    "topic_id": "expanded_symptom_tomato_tiny_gray_spots",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesspots.html",
+      "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/tomato-leaf-spot-diseases"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_tiny_gray_spots_sw.md",
+    "topic_id": "expanded_symptom_tomato_tiny_gray_spots",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesspots.html",
+      "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/tomato-leaf-spot-diseases"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_wet_dark_blotches.md",
+    "topic_id": "expanded_symptom_tomato_wet_dark_blotches",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesspots.html"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "tomato_symptom_wet_dark_blotches_am.md",
+    "topic_id": "expanded_symptom_tomato_wet_dark_blotches",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesspots.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_wet_dark_blotches_sw.md",
+    "topic_id": "expanded_symptom_tomato_wet_dark_blotches",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesspots.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_wilt_yellow_one_side.md",
+    "topic_id": "expanded_symptom_tomato_wilt_yellow_one_side",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/plantwilt.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesdiscolored.html"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "tomato_symptom_wilt_yellow_one_side_am.md",
+    "topic_id": "expanded_symptom_tomato_wilt_yellow_one_side",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/plantwilt.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesdiscolored.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_wilt_yellow_one_side_sw.md",
+    "topic_id": "expanded_symptom_tomato_wilt_yellow_one_side",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/plantwilt.html",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesdiscolored.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_yellow_curl.md",
+    "topic_id": "expanded_symptom_tomato_yellow_curl",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavescurled.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-viruses",
+      "https://extension.uga.edu/publications/detail.html?number=B1507",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/plantstunted.html"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "tomato_symptom_yellow_curl_am.md",
+    "topic_id": "expanded_symptom_tomato_yellow_curl",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavescurled.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-viruses",
+      "https://extension.uga.edu/publications/detail.html?number=B1507",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/plantstunted.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_yellow_curl_sw.md",
+    "topic_id": "expanded_symptom_tomato_yellow_curl",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavescurled.html",
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-viruses",
+      "https://extension.uga.edu/publications/detail.html?number=B1507",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/plantstunted.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_yellow_patches_fuzzy_undersides.md",
+    "topic_id": "expanded_symptom_tomato_yellow_patches_fuzzy_undersides",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesdiscolored.html"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "tomato_symptom_yellow_patches_fuzzy_undersides_am.md",
+    "topic_id": "expanded_symptom_tomato_yellow_patches_fuzzy_undersides",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesdiscolored.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_symptom_yellow_patches_fuzzy_undersides_sw.md",
+    "topic_id": "expanded_symptom_tomato_yellow_patches_fuzzy_undersides",
+    "topic_type": "symptom",
+    "crop": "tomato",
+    "condition": "general",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold",
+      "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesdiscolored.html"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_target_spot.md",
+    "topic_id": "expanded_tomato_target_spot",
+    "topic_type": "disease",
+    "crop": "tomato",
+    "condition": "Tomato__Target_Spot",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://ask.ifas.ufl.edu/publication/PP351"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "tomato_target_spot_am.md",
+    "topic_id": "expanded_tomato_target_spot",
+    "topic_type": "disease",
+    "crop": "tomato",
+    "condition": "Tomato__Target_Spot",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://ask.ifas.ufl.edu/publication/PP351"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_target_spot_sw.md",
+    "topic_id": "expanded_tomato_target_spot",
+    "topic_type": "disease",
+    "crop": "tomato",
+    "condition": "Tomato__Target_Spot",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://ask.ifas.ufl.edu/publication/PP351"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_yellow_leaf_curl_virus.md",
+    "topic_id": "expanded_tomato_yellow_leaf_curl_virus",
+    "topic_type": "disease",
+    "crop": "tomato",
+    "condition": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+    "language": "en",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.uga.edu/publications/detail.html?number=B1507",
+      "https://extension.uga.edu/publications/detail.html?number=B1312"
+    ],
+    "translation_review": "not applicable"
+  },
+  {
+    "file": "tomato_yellow_leaf_curl_virus_am.md",
+    "topic_id": "expanded_tomato_yellow_leaf_curl_virus",
+    "topic_type": "disease",
+    "crop": "tomato",
+    "condition": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+    "language": "am",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.uga.edu/publications/detail.html?number=B1507",
+      "https://extension.uga.edu/publications/detail.html?number=B1312"
+    ],
+    "translation_review": "pending"
+  },
+  {
+    "file": "tomato_yellow_leaf_curl_virus_sw.md",
+    "topic_id": "expanded_tomato_yellow_leaf_curl_virus",
+    "topic_type": "disease",
+    "crop": "tomato",
+    "condition": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+    "language": "sw",
+    "source_language": "en",
+    "source_urls": [
+      "https://extension.uga.edu/publications/detail.html?number=B1507",
+      "https://extension.uga.edu/publications/detail.html?number=B1312"
+    ],
+    "translation_review": "pending"
+  }
+]

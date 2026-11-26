@@ -1,4 +1,7 @@
 import json
+import hashlib
+from io import BytesIO
+from pathlib import Path
 from dataclasses import dataclass
 from functools import lru_cache
 
@@ -21,12 +24,18 @@ class Prediction:
     class_index: int
     confidence: float
     model_identifier: str
+    image_sha256: str = ''
 
 
 def artifact_paths(crop):
     folder = settings.MODEL_ARTIFACTS_DIR / crop
+    expected = folder / f"{crop}_mobilenetv2_final.keras"
+    # Some supplied exports retain their original models/ directory. Use only the
+    # same final artifact basename, never substitute a different training checkpoint.
+    if not expected.is_file() and (folder / 'models' / expected.name).is_file():
+        expected = folder / 'models' / expected.name
     return (
-        folder / f"{crop}_mobilenetv2_final.keras",
+        expected,
         folder / f"{crop}_classes.json",
     )
 
@@ -34,7 +43,7 @@ def artifact_paths(crop):
 @lru_cache(maxsize=3)
 def load_artifacts(crop):
     model_path, labels_path = artifact_paths(crop)
-    metadata_path = model_path.parent / f"{crop}_model_metadata.json"
+    metadata_path = labels_path.parent / f"{crop}_model_metadata.json"
     if not model_path.is_file() or not labels_path.is_file() or not metadata_path.is_file():
         raise ModelUnavailableError(f"The {crop} model is unavailable.")
     try:
@@ -90,7 +99,17 @@ def preprocess_image(image_source):
 
 def predict(crop, image_source):
     model, labels, identifier = load_artifacts(crop)
-    batch = preprocess_image(image_source)
+    try:
+        if hasattr(image_source, 'read'):
+            position = image_source.tell()
+            image_source.seek(0)
+            raw_image = image_source.read()
+            image_source.seek(position)
+        else:
+            raw_image = Path(image_source).read_bytes()
+    except (OSError, ValueError) as exc:
+        raise InferenceError('The saved image could not be read.') from exc
+    batch = preprocess_image(BytesIO(raw_image))
     try:
         raw_output = model(batch, training=False)
         output = np.asarray(raw_output)
@@ -112,4 +131,5 @@ def predict(crop, image_source):
         class_index=class_index,
         confidence=float(probabilities[class_index]),
         model_identifier=identifier,
+        image_sha256=hashlib.sha256(raw_image).hexdigest(),
     )

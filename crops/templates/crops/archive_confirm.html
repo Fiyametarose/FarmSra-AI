@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<section class="card registration-card">
+<h1>{% trans "Remove from active registrations?" %}</h1>
+<p><strong>{{ object.name }}</strong></p>
+<p>{% trans "This archives the registration. Diagnosis history and recorded locations are preserved." %}</p>
+{% if is_farm %}<p>{% trans "Crops still assigned to this farm will also be archived. Reassign them first if they should remain active." %}</p>{% endif %}
+<form method="post">{% csrf_token %}
+<button class="btn-primary" type="submit">{% trans "Confirm archive" %}</button>
+<a class="btn-secondary" href="{% if is_farm %}{% url 'farm-list' %}{% else %}{% url 'crop-list' %}{% endif %}">{% trans "Cancel" %}</a>
+</form></section>
+{% endblock %}

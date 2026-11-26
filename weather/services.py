@@ -3,13 +3,15 @@ import urllib.parse
 import json
 import logging
 import math
+import hashlib
 from datetime import timedelta, timezone as datetime_timezone
 from django.conf import settings
 from django.core.cache import cache
 from django.db import transaction
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext as _, gettext_noop
+from .geocoding import GeocodeResults, LocationError, geographic_parts, town_options, resolve_hierarchical_address
 
 logger = logging.getLogger(__name__)
 
@@ -39,14 +41,29 @@ def normalize_region(value):
     return " ".join(word for word in words if word not in {"county", "region", "state"})
 
 def geocode_town(town, country_code=None, region=None):
+    key = 'weather_geo_' + hashlib.sha256(repr((town, country_code, region)).encode()).hexdigest()
+    cached = cache.get(key)
+    if cached is not None:
+        return cached
+    result = _geocode_town(town, country_code, region)
+    cache.set(key, result, 86400 if result else 60)
+    return result
+
+
+def _geocode_town(town, country_code=None, region=None):
     if not town:
         return []
 
     try:
-        geo_url = f"https://geocoding-api.open-meteo.com/v1/search?name={urllib.parse.quote(town)}&count=10&format=json"
+        params = {'name': town, 'count': 10, 'format': 'json'}
+        if country_code:
+            params['countryCode'] = country_code
+        geo_url = 'https://geocoding-api.open-meteo.com/v1/search?' + urllib.parse.urlencode(params)
+        logger.info('Geocode request provider=Open-Meteo query=%s country=%s region=%s', json.dumps(town[:200]), country_code, json.dumps((region or '')[:100]))
         req = urllib.request.Request(geo_url, headers={'User-Agent': 'FarmSra AI'})
-        with urllib.request.urlopen(req, timeout=5) as response:
+        with urllib.request.urlopen(req, timeout=getattr(settings, "WEATHER_REQUEST_TIMEOUT_SECONDS", 5)) as response:
             geo_data = json.loads(response.read().decode())
+            logger.info('Geocode response provider=Open-Meteo http_status=%s returned=%s', response.status, len(geo_data.get('results', [])))
 
         results = geo_data.get('results', [])
         options = []
@@ -58,6 +75,8 @@ def geocode_town(town, country_code=None, region=None):
                 'name': r.get('name'),
                 'admin1': r.get('admin1', ''),
                 'country': r.get('country', ''),
+                'country_code': r.get('country_code', ''),
+                'feature_code': r.get('feature_code', ''),
                 'lat': r.get('latitude'),
                 'lon': r.get('longitude'),
             })
@@ -71,8 +90,8 @@ def geocode_town(town, country_code=None, region=None):
             return region_matches
         return options
     except Exception as e:
-        logger.error(f"Geocoding fetch failed: {e}")
-        return []
+        logger.warning('Geocode failure provider=Open-Meteo error_type=%s http_status=%s', type(e).__name__, getattr(e, 'code', None))
+        return GeocodeResults(unavailable=True)
 
 def weather_fetched_at(data):
     return parse_datetime((data or {}).get("fetched_at") or "")
@@ -91,35 +110,58 @@ def weather_is_stale(data):
     return timezone.now() - fetched_at > limit
 
 
-def get_weather_by_coords(lat, lon, name, force_refresh=False, allow_stale=False):
-    """Fetch current weather, cached for 30 minutes.
+def weather_request_parameters(lat, lon):
+    return {'latitude':float(lat), 'longitude':float(lon),
+            'current':'temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,weather_code',
+            'daily':'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum',
+            'timezone':'auto', 'forecast_days':4, 'temperature_unit':'celsius',
+            'wind_speed_unit':'kmh', 'precipitation_unit':'mm'}
 
-    force_refresh bypasses the cache at most once per minute. allow_stale returns the last
+
+def weather_cache_keys(lat, lon, now=None):
+    params = weather_request_parameters(lat, lon)
+    signature = hashlib.sha256(json.dumps({'provider':'https://api.open-meteo.com/v1/forecast', 'parameters':params}, sort_keys=True).encode()).hexdigest()
+    window = int((now or timezone.now()).timestamp()) // settings.WEATHER_CACHE_SECONDS
+    return f'weather:v5:{signature}:{window}', f'weather:last:v5:{signature}'
+
+
+def get_weather_by_coords(lat, lon, name, force_refresh=False, allow_stale=False):
+    """Fetch current weather using the configured short cache and refresh interval.
+
+    force_refresh respects the configured minimum interval. allow_stale returns the last
     successful observation, flagged stale, when the provider fails; case capture never uses it.
     """
-    cache_key = f'weather_{lat}_{lon}'
-    last_key = f'weather_last_{lat}_{lon}'
+    lat, lon = float(lat), float(lon)
+    if not valid_coordinates(lat, lon):
+        return None
+    cache_key, last_key = weather_cache_keys(lat, lon)
     cached = cache.get(cache_key)
+    if force_refresh and cached is None:
+        last = cache.get(last_key)
+        fetched = weather_fetched_at(last)
+        if fetched and timezone.now()-fetched < timedelta(seconds=settings.WEATHER_REFRESH_MIN_SECONDS):
+            cached = last
     if cached:
         fetched_at = weather_fetched_at(cached)
-        recently_fetched = fetched_at is not None and timezone.now() - fetched_at < REFRESH_MIN_INTERVAL
-        if not force_refresh or recently_fetched:
-            return cached
+        recently_fetched = fetched_at is not None and timezone.now() - fetched_at < timedelta(seconds=settings.WEATHER_REFRESH_MIN_SECONDS)
+        observed = weather_observed_at(cached)
+        current_enough = observed is not None and abs(timezone.now() - observed) <= timedelta(minutes=getattr(settings, "WEATHER_STALE_AFTER_MINUTES", 60))
+        if current_enough and (not force_refresh or recently_fetched):
+            return {**cached, "town": name, 'cached': True, 'refresh_limited': bool(force_refresh and recently_fetched)}
 
     def failed():
+        cache.set(cache_key + "_failed", True, 60)
         last = cache.get(last_key) if allow_stale else None
-        return {**last, "stale": True} if last else None
+        return {**last, "stale": True, "town": name} if last else None
+
+    if cache.get(cache_key + "_failed"):
+        last = cache.get(last_key) if allow_stale else None
+        return {**last, "stale": True, "town": name} if last else None
 
     try:
-        weather_url = (
-            f"https://api.open-meteo.com/v1/forecast?"
-            f"latitude={lat}&longitude={lon}&"
-            f"current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,weather_code&"
-            f"daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&"
-            f"timezone=auto&forecast_days=4"
-        )
+        weather_url = 'https://api.open-meteo.com/v1/forecast?' + urllib.parse.urlencode(weather_request_parameters(lat, lon))
         req = urllib.request.Request(weather_url, headers={'User-Agent': 'FarmSra AI'})
-        with urllib.request.urlopen(req, timeout=5) as response:
+        with urllib.request.urlopen(req, timeout=getattr(settings, "WEATHER_REQUEST_TIMEOUT_SECONDS", 5)) as response:
             weather_data = json.loads(response.read().decode())
 
         current = weather_data.get('current', {})
@@ -128,29 +170,40 @@ def get_weather_by_coords(lat, lon, name, force_refresh=False, allow_stale=False
             return failed()
 
         wmo_codes = {
-            0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
-            45: "Fog", 48: "Depositing rime fog",
-            51: "Light drizzle", 53: "Moderate drizzle", 55: "Dense drizzle",
-            56: "Light freezing drizzle", 57: "Dense freezing drizzle",
-            61: "Slight rain", 63: "Moderate rain", 65: "Heavy rain",
-            66: "Light freezing rain", 67: "Heavy freezing rain",
-            71: "Slight snow", 73: "Moderate snow", 75: "Heavy snow",
-            77: "Snow grains",
-            80: "Slight rain showers", 81: "Moderate rain showers", 82: "Violent rain showers",
-            85: "Slight snow showers", 86: "Heavy snow showers",
-            95: "Thunderstorm",
-            96: "Thunderstorm with slight hail", 99: "Thunderstorm with heavy hail"
+            0: gettext_noop("Clear sky"), 1: gettext_noop("Mainly clear"), 2: gettext_noop("Partly cloudy"), 3: gettext_noop("Overcast"),
+            45: gettext_noop("Fog"), 48: gettext_noop("Depositing rime fog"),
+            51: gettext_noop("Light drizzle"), 53: gettext_noop("Moderate drizzle"), 55: gettext_noop("Dense drizzle"),
+            56: gettext_noop("Light freezing drizzle"), 57: gettext_noop("Dense freezing drizzle"),
+            61: gettext_noop("Slight rain"), 63: gettext_noop("Moderate rain"), 65: gettext_noop("Heavy rain"),
+            66: gettext_noop("Light freezing rain"), 67: gettext_noop("Heavy freezing rain"),
+            71: gettext_noop("Slight snow"), 73: gettext_noop("Moderate snow"), 75: gettext_noop("Heavy snow"),
+            77: gettext_noop("Snow grains"),
+            80: gettext_noop("Slight rain showers"), 81: gettext_noop("Moderate rain showers"), 82: gettext_noop("Violent rain showers"),
+            85: gettext_noop("Slight snow showers"), 86: gettext_noop("Heavy snow showers"),
+            95: gettext_noop("Thunderstorm"),
+            96: gettext_noop("Thunderstorm with slight hail"), 99: gettext_noop("Thunderstorm with heavy hail")
         }
+
+        def daily_value(key, index):
+            values = daily.get(key) or []
+            return values[index] if index < len(values) else None
+
+        def measurement(value, minimum=None, maximum=None):
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+                return None
+            if (minimum is not None and value < minimum) or (maximum is not None and value > maximum):
+                return None
+            return value
 
         forecast = []
         if 'time' in daily:
             for i in range(1, min(4, len(daily['time']))):
                 forecast.append({
                     'date': daily['time'][i],
-                    'temp_max': daily['temperature_2m_max'][i],
-                    'temp_min': daily['temperature_2m_min'][i],
-                    'precip': daily['precipitation_sum'][i],
-                    'condition': wmo_codes.get(daily['weather_code'][i], "Unknown")
+                    'temp_max': measurement(daily_value('temperature_2m_max', i)),
+                    'temp_min': measurement(daily_value('temperature_2m_min', i)),
+                    'precip': measurement(daily_value('precipitation_sum', i), minimum=0),
+                    'condition': wmo_codes.get(daily_value('weather_code', i), gettext_noop("Unknown"))
                 })
 
         data = {
@@ -158,7 +211,7 @@ def get_weather_by_coords(lat, lon, name, force_refresh=False, allow_stale=False
             'humidity': current.get('relative_humidity_2m'),
             'precipitation': current.get('precipitation'),
             'wind_speed': current.get('wind_speed_10m'),
-            'condition': wmo_codes.get(current.get('weather_code'), "Unknown"),
+            'condition': wmo_codes.get(current.get('weather_code'), gettext_noop("Unknown")),
             'weather_code': current.get('weather_code'),
             'town': name,
             'forecast': forecast,
@@ -169,12 +222,28 @@ def get_weather_by_coords(lat, lon, name, force_refresh=False, allow_stale=False
             'timezone_abbreviation': weather_data.get('timezone_abbreviation', ''),
             'fetched_at': timezone.now().isoformat(),
         }
-        cache.set(cache_key, data, 1800)
-        cache.set(last_key, data, LAST_GOOD_TTL)
-        return data
+        observed = weather_observed_at(data)
+        if observed is None or abs(timezone.now() - observed) > timedelta(minutes=getattr(settings, "WEATHER_STALE_AFTER_MINUTES", 60)):
+            return failed()
+        data["temperature"] = measurement(data["temperature"])
+        data["humidity"] = measurement(data["humidity"], 0, 100)
+        data["precipitation"] = measurement(data["precipitation"], minimum=0)
+        from .presentation import wind_in_kmh, WEATHER_UNITS
+        data['wind_speed'] = wind_in_kmh(data['wind_speed'], weather_data.get('current_units', {}).get('wind_speed_10m', 'km/h'))
+        data['units'] = dict(WEATHER_UNITS)
+        if all(data[field] is None for field in ("temperature", "humidity", "precipitation", "wind_speed")):
+            return failed()
+        shared_data = {field:value for field,value in data.items() if field != 'town'}
+        cache.set(cache_key, shared_data, settings.WEATHER_CACHE_SECONDS)
+        cache.set(last_key, shared_data, LAST_GOOD_TTL)
+        return {**data, 'cached': False, 'refresh_limited': False}
 
     except Exception as e:
-        logger.error(f"Weather fetch failed: {e}")
+        import socket
+        reason = getattr(e, 'reason', e)
+        cache.set(cache_key + '_failure_reason',
+                  'provider_timeout' if isinstance(reason, (TimeoutError, socket.timeout)) else 'provider_failure', 60)
+        logger.warning('Weather failure provider=Open-Meteo error_type=%s http_status=%s', type(e).__name__, getattr(e, 'code', None))
         return failed()
 
 
@@ -192,7 +261,9 @@ def resolve_location(location, country_code=None, region=None, search_name=None)
     if not location:
         return None, _("Location is unavailable. Enter the case location and try again.")
 
-    parts = [part.strip() for part in location.split(",") if part.strip()]
+    parts = geographic_parts(location)
+    if len(parts) >= 4 and not search_name:
+        return resolve_hierarchical_address(location, country_code, region, search_name)
     if len(parts) == 2:
         numeric_values = []
         for part in parts:
@@ -207,6 +278,8 @@ def resolve_location(location, country_code=None, region=None, search_name=None)
                     "name": location,
                     "lat": latitude,
                     "lon": longitude,
+                    "precision": "farm",
+                    "coordinate_source": "address_coordinates",
                 }, None
             return None, _("The supplied coordinates are invalid.")
         if any(value is not None for value in numeric_values):
@@ -226,8 +299,10 @@ def resolve_location(location, country_code=None, region=None, search_name=None)
             return None, _("The country in this location was not recognized. Enter a country name or two-letter country code.")
     parsed_region = place_parts[0] if place_parts else region
 
-    options = geocode_town(searchable_place, parsed_country_code, parsed_region)
+    options = town_options(searchable_place, parsed_country_code, parsed_region)
     if not options:
+        if getattr(options, 'unavailable', False):
+            return None, LocationError(_("Geocoding service is temporarily unavailable. Your registered location has been kept. Select your farm on the map or try again later."), 'geocoding_unavailable')
         return None, _("Location could not be found. Check the case location and try again.")
     if len(options) != 1:
         return None, _("Location is ambiguous. Enter a more specific town, region, and country.")
@@ -241,6 +316,7 @@ def resolve_location(location, country_code=None, region=None, search_name=None)
         return None, _("The supplied coordinates are invalid.")
     option["lat"] = latitude
     option["lon"] = longitude
+    option.setdefault('precision', 'town')
     return option, None
 
 
@@ -263,6 +339,8 @@ def weather_observed_at(weather_data):
 
 def case_weather_values(data, resolved, source):
     return {
+        "location_precision": resolved.get('precision', ''),
+        "coordinate_source": resolved.get('coordinate_source', 'geocoded'),
         "location_name": resolved["name"],
         "location_source": source,
         "latitude": resolved["lat"],
@@ -301,33 +379,200 @@ def persist_weather_snapshot(case, values, replace=False):
                 latitude=values["latitude"], longitude=values["longitude"],
                 defaults=history,
             )
+    case._state.fields_cache.pop('weather_context', None)
     return context, created
 
 
-def fetch_case_weather(case, force_refresh=False):
-    """Observation values for the case location (case, registered crop, then farm profile)."""
-    from .models import WeatherContext
+def administrative_farm_point(farm):
+    """A reference point within a selected boundary, never an exact farm coordinate."""
+    from .coordinates import saved_coordinates
+    stored=saved_coordinates(farm)
+    if stored and stored['precision']=='farm':
+        return stored
+    area=farm.admin_area if farm.admin_area_id else None
+    if area and area.country_code != farm.country:
+        return None
+    return administrative_weather_point(area, farm.location)
 
-    candidates = [
-        (case.location, WeatherContext.LocationSource.EXPLICIT),
-        (case.registered_crop.location if case.registered_crop else "", WeatherContext.LocationSource.REGISTERED_CROP),
-        (case.farmer.farm_location, WeatherContext.LocationSource.FARM_PROFILE),
-    ]
-    location, source = next(((value.strip(), source) for value, source in candidates if value and value.strip()), ("", None))
-    if not location:
+
+def administrative_area_point(area, name):
+    """A sourced area's reference point, explicitly approximate and never a farm pin."""
+    if not area or not area.active or area.level < 1 or not area.geometry:
         return None
-    resolved, error = resolve_location(
-        location, case.farmer.country or None,
-        case.farmer.region if source == WeatherContext.LocationSource.FARM_PROFILE else None,
-        search_name=case.farmer.town if source == WeatherContext.LocationSource.FARM_PROFILE else None,
+    from .geography import representative_point, contains
+    import hashlib
+    import json
+    digest=hashlib.sha256(json.dumps(area.geometry,sort_keys=True).encode()).hexdigest()
+    key='administrative-weather-point:'+area.pk+':'+digest
+    point=cache.get(key)
+    if point is None:
+        point=representative_point(area.geometry)
+        if point:
+            cache.set(key,point,86400)
+    if not point or not contains(area.geometry,*point):
+        return None
+    return {'lat':point[0],'lon':point[1],'name':name,'precision':'administrative',
+            'coordinate_source':'administrative_area','admin_area_id':area.pk}
+
+
+def administrative_weather_point(area, name):
+    """Use the selected boundary or its nearest verified parent, never another locality."""
+    if not area or not area.active:
+        return None
+    chain = area.ancestors()
+    if any(not node.active or node.country_code != area.country_code for node in chain):
+        return None
+    for node in reversed(chain):
+        point = administrative_area_point(node, name if node.pk == area.pk else node.name)
+        if point:
+            return {**point, 'selected_admin_area_id': area.pk,
+                    'reference_area_name': node.name, 'parent_approximation': node.pk != area.pk}
+    return None
+
+
+def weather_point_is_usable(point):
+    return bool(point and (point.get('precision')=='farm' or
+                (point.get('precision')=='administrative' and point.get('coordinate_source')=='administrative_area')))
+
+
+def current_case_coordinates(case):
+    """Registered point only; no session, geocoding or network during context reads."""
+    point, _source, error = registered_weather_location(
+        case.farmer, case.registered_crop, case, resolve_missing=False,
     )
+    return point if not error and weather_point_is_usable(point) else None
+
+
+def weather_matches_point(weather, point):
+    """A saved observation needs a usable current point, including its precision."""
+    return bool(weather and point and
+                abs(weather.latitude-point['lat']) <= 1e-7 and
+                abs(weather.longitude-point['lon']) <= 1e-7 and
+                (not weather.location_precision or weather.location_precision == point.get('precision')))
+
+
+def ensure_case_weather_location(case):
+    """Explicit advisory requests capture a corrected pin; old observations remain history."""
+    point = current_case_coordinates(case)
+    if not point or case.status != case.Status.COMPLETED:
+        return
+    from .current import current_case_weather
+    result = current_case_weather(case)
+    case._state.fields_cache.pop('weather_context',None)
+    return result
+
+
+def registered_weather_location(farmer, crop=None, case=None, farm=None, *, resolve_missing=True):
+    """Crop first, then the explicitly labeled registered-farm fallback.
+
+    Legacy manually entered case locations apply only without a crop or farm town.
+    Device coordinates and dashboard session coordinates are never candidates.
+    """
+    from .models import WeatherContext
+    from .coordinates import saved_coordinates, save_coordinates
+
+    snapshot = case.growing_location_snapshot if case else {}
+    if snapshot.get('version') == 1:
+        if case.farmer_id != farmer.pk or (case.registered_crop_id and case.registered_crop.farmer_id != farmer.pk):
+            return None, None, LocationError(_("Select one of your registered crops."), 'invalid_owner')
+        point = snapshot.get('point')
+        source = (WeatherContext.LocationSource.REGISTERED_FARM if snapshot.get('farm') else
+                  WeatherContext.LocationSource.REGISTERED_CROP if snapshot.get('crop_id') else WeatherContext.LocationSource.EXPLICIT)
+        if point and weather_point_is_usable(point) and valid_coordinates(point['lat'], point['lon']):
+            return point, source, None
+        if snapshot.get('admin_area_id') and snapshot.get('country'):
+            from .models import AdministrativeArea
+            area = AdministrativeArea.objects.filter(pk=snapshot['admin_area_id'], country_code=snapshot['country'], active=True).first()
+            point = administrative_weather_point(area, snapshot.get('name', ''))
+            if point:
+                return point, source, None
+        code = 'coordinates_unavailable' if snapshot.get('name') or snapshot.get('admin_area_id') or snapshot.get('country') else 'missing_registration'
+        return None, source, LocationError(_("Weather is unavailable because this diagnosis has no usable growing location."), code)
+
+    if crop and crop.farmer_id != farmer.pk:
+        return None, None, LocationError(_("Select one of your registered crops."), 'invalid_owner')
+    if crop and crop.archived_at:
+        return None, None, LocationError(_("Select one of your registered crops."), 'missing_registration')
+    if crop and crop.growing_location_mode == 'farm':
+        farm = crop.farm
+        if farm is None:
+            return None, None, LocationError(_("Select one of your registered farms."), 'missing_registration')
+    if farm is not None:
+        if farm.farmer_id != farmer.pk:
+            return None, None, LocationError(_("Select one of your registered farms."), 'invalid_owner')
+        if farm.archived_at:
+            return None, None, LocationError(_("Select one of your registered farms."), 'missing_registration')
+        point = administrative_farm_point(farm)
+        if point:
+            return point, WeatherContext.LocationSource.REGISTERED_FARM, None
+        return None, WeatherContext.LocationSource.REGISTERED_FARM, LocationError(_("Weather coordinates are unavailable for this administrative selection. Choose a valid location in My Farms."), 'geocoding_failed')
+
+    if not crop and farmer.farms.exists():
+        active = list(farmer.farms.filter(archived_at__isnull=True)[:2])
+        if len(active) == 1:
+            return registered_weather_location(farmer, farm=active[0], resolve_missing=resolve_missing)
+        return None, None, LocationError(_("Select one of your registered farms."), 'missing_registration')
+
+    candidates = []
+    if crop and (crop.location.strip() or saved_coordinates(crop)):
+        candidates.append((crop.location, WeatherContext.LocationSource.REGISTERED_CROP, crop))
+    if (not crop or not crop.location.strip()) and (farmer.town.strip() or saved_coordinates(farmer)):
+        candidates.append((farmer.farm_location, WeatherContext.LocationSource.FARM_PROFILE, farmer))
+    elif not crop and case and case.location_source != "browser_geolocation" and case.location.strip():
+        candidates.append((case.location.strip(), WeatherContext.LocationSource.EXPLICIT, None))
+    error = LocationError(_("Register a crop growing location or a farm town to view weather."), 'missing_registration')
+    for location, source, owner in candidates:
+        stored = saved_coordinates(owner) if owner is not None else None
+        if stored:
+            return stored, source, None
+        if not resolve_missing:
+            # Legacy explicit coordinate pairs can be checked locally. Do not
+            # geocode a name or save provenance while merely building context.
+            if owner is None:
+                parts = geographic_parts(location)
+                try:
+                    lat, lon = map(float, parts)
+                except (TypeError, ValueError):
+                    continue
+                if valid_coordinates(lat, lon):
+                    return {'name': location, 'lat': lat, 'lon': lon,
+                            'precision': 'farm', 'coordinate_source': 'address_coordinates'}, source, None
+            continue
+        farm = source == WeatherContext.LocationSource.FARM_PROFILE
+        resolved, error = resolve_location(
+            location, (farmer.country or None) if farm else None,
+            farmer.region if farm else None,
+            search_name=farmer.town if farm else None,
+        )
+        if resolved:
+            if owner is not None:
+                coordinate_pair = len(geographic_parts(location)) == 2
+                try:
+                    coordinate_pair = coordinate_pair and all(math.isfinite(float(p)) for p in geographic_parts(location))
+                except ValueError:
+                    coordinate_pair = False
+                saved = save_coordinates(owner, resolved['lat'], resolved['lon'],
+                                 'address_coordinates' if coordinate_pair else 'geocoded',
+                                 'farm' if coordinate_pair else resolved.get('precision', 'town'),
+                                 expected_address=location)
+                if not saved:
+                    owner.refresh_from_db()
+                    current = saved_coordinates(owner)
+                    if current:
+                        return current, source, None
+                    return None, None, LocationError(_("The address changed while resolving it. Please try again."))
+                resolved = {**resolved, **(saved_coordinates(owner) or {})}
+            return {**resolved, "name": location}, source, None
+    return None, None, error
+
+
+def fetch_case_weather(case, force_refresh=False):
+    resolved, source, error = registered_weather_location(case.farmer, case.registered_crop, case)
     if error or not resolved:
+        logger.warning("Weather location unavailable for case %s: %s", case.pk, error)
         return None
-    if (
-        source == WeatherContext.LocationSource.EXPLICIT
-        and case.location_source == "browser_geolocation"
-    ):
-        source = WeatherContext.LocationSource.DEVICE_GPS
+    if not weather_point_is_usable(resolved):
+        return None
     data = get_weather_by_coords(resolved["lat"], resolved["lon"], resolved["name"], force_refresh=force_refresh)
     if not data or weather_observed_at(data) is None:
         return None
@@ -344,7 +589,14 @@ def capture_automatic_case_weather(case):
         values = fetch_case_weather(case)
         if values:
             persist_weather_snapshot(case, values)
+            from .case_state import record_attempt
+            record_attempt(case, 'available')
+        else:
+            from .case_state import record_attempt, provider_failure_status
+            record_attempt(case, provider_failure_status(case))
     except Exception:
+        from .case_state import record_attempt
+        record_attempt(case, 'persistence_failure')
         logger.exception("Automatic case weather capture failed")
 
 

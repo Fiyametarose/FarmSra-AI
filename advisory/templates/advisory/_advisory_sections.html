@@ -1,0 +1,25 @@
+{% load advisory_display %}
+{% advisory_rows version as rows %}
+<div data-advisory-version="{{ version.pk }}" data-advisory-number="{{ version.version }}" style="background:var(--surface-alt); padding:1.4rem; border-radius:12px; border:1px solid var(--border); margin-bottom:1.5rem;">
+  {% for row in rows %}
+    <section style="{% if not forloop.last %}border-bottom:1px solid var(--border); margin-bottom:1rem; padding-bottom:1rem;{% endif %}">
+      {% if row.label %}<h3 style="font-size:1rem; font-weight:700; color:var(--text); margin:0 0 .35rem;">{{ row.label }}</h3>{% endif %}
+      {% for block in row.blocks %}
+        {% if block.kind == "ordered" %}
+          <ol start="{{ block.start }}" style="font-size:.94rem; line-height:1.65; padding-left:1.5rem; margin:.5rem 0;">
+            {% for item in block.items %}<li>{{ item }}</li>{% endfor %}
+          </ol>
+        {% elif block.kind == "unordered" %}
+          <ul style="font-size:.94rem; line-height:1.65; padding-left:1.5rem; margin:.5rem 0;">
+            {% for item in block.items %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+        {% elif block.kind == "heading" %}
+          <h4 style="font-size:.95rem; font-weight:700; margin:.75rem 0 .35rem;">{{ block.text }}</h4>
+        {% else %}
+          <p style="font-size:.94rem; line-height:1.65; color:var(--text); margin:.5rem 0;">{{ block.text }}</p>
+        {% endif %}
+      {% endfor %}
+    </section>
+  {% empty %}
+  {% endfor %}
+</div>
